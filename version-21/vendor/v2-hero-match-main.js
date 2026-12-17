@@ -14,7 +14,7 @@
   }
 
   function apply(){
-    if(location.hash.startsWith("#/icecream")) return;
+    if(location.hash.startsWith("#/icecream")||location.hash.startsWith("#/juice")) return;
     const hero=document.querySelector(".hero");
     const img=hero?.querySelector(":scope > img");
     if(!hero||!img)return;
