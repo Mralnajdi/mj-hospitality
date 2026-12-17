@@ -17,3 +17,20 @@ html body #app .iceExperience>.categorySwitcher{grid-template-columns:none!impor
 .juiceHealthNote a{color:#e1c795;text-decoration:underline;text-underline-offset:3px;}
 .juiceHomeCard .cardCopy p{max-width:36ch;}
 @media(max-width:520px){.juiceMachineBand{margin:12px 14px 8px;padding:12px 14px}.juiceHealthNote{padding:0 20px;margin-bottom:14px}.juiceMachineBand img{width:60px;height:72px}}
+
+#app .juiceExperience .iceIngredientsHead{align-items:flex-start;flex-wrap:wrap;gap:12px;padding:18px}
+#app .juiceExperience .iceIngredientsHead>div:first-child{display:grid;gap:5px}
+#app .juiceExperience .iceIngredientsHead h2{font-size:20px}
+#app .juiceExperience .iceIngredientsHead>div:first-child>span{font-size:12px;color:#c9b995}
+.juiceCheckActions{display:flex;gap:8px;flex-wrap:wrap}
+.juiceCheckActions button{border:1px solid rgba(201,168,106,.42);border-radius:9px;background:#17130e;color:#ead8b6;padding:9px 12px;font:inherit;font-size:12px;cursor:pointer}
+.juiceCheckProgress{margin:0;padding:10px 18px;background:rgba(201,168,106,.06);color:#d6bd94;font-size:13px;font-weight:600}
+#app .juiceExperience .iceIngredients ul{padding:0 18px}
+#app .juiceExperience .iceIngredients label{font-size:15px;gap:13px;min-height:54px}
+#app .juiceExperience .iceIngredients input{width:20px;height:20px;cursor:pointer}
+#app .juiceExperience .iceIngredients .iceIngredientRow>b{font-size:15px;max-width:42%;white-space:nowrap}
+#app .juiceExperience .iceMethod h2{font-size:24px}
+#app .juiceExperience .iceMethod li{gap:14px;padding:16px 0}
+#app .juiceExperience .iceMethod li>p{font-size:15px;line-height:2}
+#app .juiceExperience .ucRecipeImage img{object-fit:cover}
+@media(max-width:560px){.juiceCheckActions{width:100%}.juiceCheckActions button{flex:1}.juiceCheckProgress{font-size:12px}#app .juiceExperience .iceIngredients label{font-size:14px}#app .juiceExperience .iceIngredients .iceIngredientRow>b{font-size:14px}}
