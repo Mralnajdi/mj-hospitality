@@ -1,69 +1,1248 @@
 window.MJ_JUICE_DATA={
- "device":{"name":"Kuvings AUTO10S","nameAr":"عصارة كوفينغز منخفضة السرعة","finish":["أسود غير لامع","Matte black"],"image":"device-kuvings-auto10s.webp"},
- "events":{
-  "wjc2019":["بطولة العالم للعصائر 2019","World Juicing Championship 2019"],
-  "texas2022":["أفضل عصير في تكساس 2022","Best Juice in Texas 2022"]
- },
- "serves":{"cold":["بارد","Cold"],"warm":["دافئ","Warm"]},
- "flavours":{
-  "roots":["جذور","Roots"],"earthy":["ترابي","Earthy"],"bottled":["معبّأ","Bottled"],
-  "green":["أخضر","Green"],"tangy":["حامض","Tangy"],"striking":["لافت","Striking"],
-  "beet":["شمندر","Beet"],"citrus":["حمضيات","Citrus"],"sweet":["حلو","Sweet"],
-  "tropical":["استوائي","Tropical"],"sparkling":["فوّار","Sparkling"],"zero":["بدون كحول","Alcohol-free"],
-  "immune":["مناعة","Immunity"],"spicy":["حار","Spiced"],
-  "melon":["رقي","Watermelon"],"summer":["صيفي","Summer"],"mint":["نعناع","Mint"],
-  "creamy":["كريمي","Creamy"],"cinnamon":["قرفة","Cinnamon"]
- },
- "recipes":[
-  {"id":"purple-roots","title":["الجذور البنفسجية","The Purple Roots"],"image":"purple-roots","serve":"cold","event":"wjc2019",
-   "award":["أفضل عصير معبّأ","Best Bottled Juice"],"winner":["فالنتين بارو","Valentin Parent"],"from":["فرنسا","France"],
-   "desc":["ملفوف أحمر وجذور ذهبية وتفاح. لون عميق وطعم ترابي متوازن بحلاوة التفاح.","Red cabbage, golden roots and apple. Deep colour, earthy and balanced."],
-   "cardFlavours":[["ملفوف أحمر","شمندر ذهبي","تفاح"],["Red cabbage","Golden beet","Apple"]],"tags":["roots","earthy","bottled"],
-   "ingredients":[[["ملفوف أحمر","Red cabbage"],200,"g"],[["تفاح أحمر","Red apple"],300,"g"],[["فجل أبيض طويل","Daikon"],100,"g"],[["شمندر ذهبي","Golden beet"],150,"g"],[["جزر أبيض","Parsnip"],100,"g"]],
-   "steps":[["قطّع الملفوف شرائح عريضة، وقشّر الشمندر وقطّعه أرباعاً.","Cut the cabbage into wide strips; peel and quarter the beet."],["اعصر الملفوف أولاً، ثم الفجل، ثم الجزر الأبيض.","Juice the cabbage first, then the daikon, then the parsnip."],["أضف الشمندر، وبعده التفاح حتى يدفع كل البقايا.","Add the beet, then the apple to push everything through."],["قلّب العصير وقدّمه بارداً.","Stir and serve cold."]],
-   "sourceUrl":"https://www.goodnature.com/blog/goodnature-world-juicing-championship-2019-video-and-winning-recipes"},
-  {"id":"above-beyond","title":["ما وراء الأفق","Above and Beyond"],"image":"above-beyond","serve":"cold","event":"wjc2019",
-   "award":["البطل العام · عصير معبّأ","Overall Champion · Bottled Juice"],"winner":["كواي تشانغ بوبليكو","Kwai-Chang Publico"],"from":["هاواي","Hawaii"],
-   "desc":["تفاح أخضر وزنجبيل وليمون، بلون أزرق من السبيرولينا. حامض منعش بلدغة زنجبيل.","Green apple, ginger and lemon, turned blue with spirulina."],
-   "cardFlavours":[["تفاح أخضر","زنجبيل","سبيرولينا زرقاء"],["Green apple","Ginger","Blue spirulina"]],"tags":["green","tangy","striking"],
-   "ingredients":[[["تفاح أخضر","Green apple"],500,"g"],[["ليمون مقشّر","Peeled lemon"],60,"g"],[["زنجبيل طازج","Fresh ginger"],20,"g"],[["سبيرولينا زرقاء (مسحوق)","Blue spirulina powder"],2,"g"]],
-   "steps":[["قطّع التفاح أرباعاً وانزع البذور.","Quarter and core the apples."],["اعصر الزنجبيل بين قطع التفاح، وأضف الليمون في الأخير.","Juice the ginger between apple pieces; add the lemon last."],["ذوّب السبيرولينا في 50 مل من العصير، ثم أرجعها للكوب وقلّب حتى يصير لونه أزرق.","Dissolve the spirulina in 50 ml of juice, return it and stir until blue."]],
-   "sourceUrl":"https://www.goodnature.com/blog/goodnature-world-juicing-championship-2019-video-and-winning-recipes"},
-  {"id":"haka","title":["هاكا","Haka"],"image":"haka","serve":"cold","event":"wjc2019",
-   "award":["البطل العام · عصير مركّب","Overall Champion · Composed Juice"],"winner":["كواي تشانغ بوبليكو","Kwai-Chang Publico"],"from":["هاواي","Hawaii"],
-   "desc":["شمندر وبرتقال وتفاح أحمر مع لمسة فجل. حلو عميق بلون ياقوتي.","Beet, orange and red apple with a touch of daikon."],
-   "cardFlavours":[["شمندر","برتقال","تفاح أحمر"],["Beet","Orange","Red apple"]],"tags":["beet","citrus","sweet"],
-   "ingredients":[[["برتقال مقشّر","Peeled orange"],300,"g"],[["تفاح أحمر","Red apple"],250,"g"],[["شمندر","Beetroot"],200,"g"],[["فجل أبيض طويل","Daikon"],100,"g"]],
-   "steps":[["قشّر البرتقال وأزل القشرة البيضاء.","Peel the oranges and remove the pith."],["اعصر البرتقال، ثم الفجل، ثم الشمندر.","Juice the orange, then the daikon, then the beet."],["أنهِ بالتفاح وقلّب العصير.","Finish with the apple and stir."]],
-   "sourceUrl":"https://www.goodnature.com/blog/goodnature-world-juicing-championship-2019-video-and-winning-recipes"},
-  {"id":"hawaii-sunrise","title":["شروق هاواي","Hawaiian Sunrise"],"image":"hawaii-sunrise","serve":"cold","event":"wjc2019",
-   "award":["البطل العام · نسخة بدون كحول","Overall Champion · alcohol-free version"],"winner":["كواي تشانغ بوبليكو","Kwai-Chang Publico"],"from":["هاواي","Hawaii"],
-   "desc":["أناناس وكركم وزنجبيل وليم، يكمّله ماء فوّار بدل الشمبانيا الأصلية.","Pineapple, turmeric, ginger and lime, topped with sparkling water."],
-   "cardFlavours":[["أناناس","كركم","ماء فوّار"],["Pineapple","Turmeric","Sparkling water"]],"tags":["tropical","sparkling","zero"],
-   "ingredients":[[["أناناس مقشّر","Peeled pineapple"],400,"g"],[["تفاح أخضر","Green apple"],200,"g"],[["ليم مقشّر","Peeled lime"],40,"g"],[["كركم طازج","Fresh turmeric"],10,"g"],[["زنجبيل طازج","Fresh ginger"],10,"g"],[["ماء فوّار بارد","Cold sparkling water"],150,"ml"]],
-   "steps":[["قطّع الأناناس مكعبات كبيرة.","Cut the pineapple into large chunks."],["اعصر الكركم والزنجبيل بين قطع الأناناس.","Juice the turmeric and ginger between pineapple chunks."],["أضف الليم، ثم أنهِ بالتفاح.","Add the lime, then finish with the apple."],["صب العصير في كوب فيه ثلج، وأضف الماء الفوار على الوجه بهدوء.","Pour over ice and top gently with sparkling water."]],
-   "notes":["الوصفة الأصلية فيها شمبانيا، وتم استبدالها بماء فوّار.","The original uses champagne; replaced with sparkling water."],
-   "sourceUrl":"https://www.goodnature.com/blog/goodnature-world-juicing-championship-2019-video-and-winning-recipes"},
-  {"id":"immune-boost","title":["معزّز المناعة","Immune Boost"],"image":"immune-boost","serve":"cold","event":"texas2022",
-   "award":["المركز الأول","First place"],"winner":["كارلي براون","Carly Brown"],"from":["ألكمي للعصير العضوي، أوستن","Alchemy Organic Juice, Austin"],
-   "desc":["جزر وشمندر وكرفس مع كركم وزنجبيل وثوم. قوي ودافئ الطعم.","Carrot, beet and celery with turmeric, ginger and garlic."],
-   "cardFlavours":[["جزر","شمندر","كركم"],["Carrot","Beet","Turmeric"]],"tags":["immune","roots","spicy"],
-   "ingredients":[[["جزر","Carrot"],250,"g"],[["تفاح أخضر","Green apple"],200,"g"],[["كرفس","Celery"],150,"g"],[["شمندر","Beetroot"],100,"g"],[["أوراق شمندر","Beet greens"],30,"g"],[["ليمون مقشّر","Peeled lemon"],40,"g"],[["زنجبيل طازج","Fresh ginger"],10,"g"],[["كركم طازج","Fresh turmeric"],10,"g"],[["ثوم مقشّر","Peeled garlic"],4,"g"]],
-   "steps":[["ابدأ بأوراق الشمندر والكرفس.","Start with the beet greens and celery."],["أضف الثوم والزنجبيل والكركم بين قطع الجزر.","Add garlic, ginger and turmeric between carrot pieces."],["اعصر الشمندر والليمون.","Juice the beet and lemon."],["أنهِ بالتفاح وقلّب العصير.","Finish with the apple and stir."]],
-   "sourceUrl":"https://www.goodnature.com/blog/wjc-best-juice-in-texas-winning-recipes"},
-  {"id":"post-malone","title":["بوست مالون","Post Malone"],"image":"post-malone","serve":"cold","event":"texas2022",
-   "award":["المركز الثاني","Second place"],"winner":["مايكل فالكونر","Michael Falconer"],"from":["فريش، فريدريكسبيرغ","Frisch Juicerie, Fredericksburg"],
-   "desc":["رقي وأناناس وكيوي ونعناع، ورشّة ملح ترفع النكهات. صيفي منعش.","Watermelon, pineapple, kiwi and mint with flake salt."],
-   "cardFlavours":[["رقي","أناناس","نعناع"],["Watermelon","Pineapple","Mint"]],"tags":["melon","summer","mint"],
-   "ingredients":[[["رقي منزوع القشر","Watermelon, rind removed"],500,"g"],[["أناناس مقشّر","Peeled pineapple"],200,"g"],[["كيوي مقشّر","Peeled kiwi"],100,"g"],[["ليم مقشّر","Peeled lime"],30,"g"],[["نعناع طازج","Fresh mint"],8,"g"],[["ملح رقائق","Flake salt"],0.5,"g"]],
-   "steps":[["حط النعناع أولاً، وفوقه الكيوي.","Add the mint first, then the kiwi."],["اعصر الأناناس، ثم الرقي، ثم الليم.","Juice the pineapple, then the watermelon, then the lime."],["ذوّب الملح في العصير وقلّبه.","Dissolve the salt in the juice."],["قدّمه على ثلج.","Serve over ice."]],
-   "sourceUrl":"https://www.goodnature.com/blog/wjc-best-juice-in-texas-winning-recipes"},
-  {"id":"corn-latte","title":["لاتيه الذرة","Corn Latte"],"image":"corn-latte","serve":"warm","event":"wjc2019",
-   "award":["أفضل مشروب عصير مركّب","Best Composed Juice Drink"],"winner":["لوسيا كوييار","Lucia Cuellar"],"from":["المكسيك","Mexico"],
-   "desc":["عصير ذرة طازج مع حليب الكاجو والبرتقال والقرفة، يُقدَّم دافئاً.","Fresh corn juice with cashew milk, orange and cinnamon, served warm."],
-   "cardFlavours":[["ذرة","كاجو","قرفة"],["Corn","Cashew","Cinnamon"]],"tags":["creamy","cinnamon","sweet"],
-   "ingredients":[[["حبوب ذرة طازجة","Fresh corn kernels"],300,"g"],[["كاجو نيء منقوع 6 ساعات","Raw cashews, soaked 6 h"],60,"g"],[["ماء","Water"],300,"ml"],[["برتقال مقشّر","Peeled orange"],150,"g"],[["شراب القيقب","Maple syrup"],15,"ml"],[["قرفة مطحونة","Ground cinnamon"],1,"g"],[["ملح وردي","Pink salt"],0.5,"g"],[["قشر برتقال للتزيين","Orange peel to garnish"],2,"g"]],
-   "steps":[["حتى تسوي حليب الكاجو، أدخل الكاجو بالعصارة على دفعات، ومع كل دفعة صب 50 مل من الماء.","For cashew milk, feed the cashews in batches with 50 ml of water each."],["اعصر حبوب الذرة، وبعدها البرتقال.","Juice the corn, then the orange."],["اخلط حليب الكاجو وعصير الذرة وعصير البرتقال في قدر صغير.","Combine cashew milk, corn and orange juice in a small pan."],["أضف شراب القيقب والقرفة والملح.","Add maple syrup, cinnamon and salt."],["سخّنه على نار هادئة 4 دقائق وأنت تحرّك بدون ما يغلي، لأن نشا الذرة يثقّل المشروب.","Warm gently for 4 minutes, stirring, without boiling."],["صبه في كوب، وزيّنه بقشر البرتقال.","Pour and garnish with orange peel."]],
-   "sourceUrl":"https://www.goodnature.com/blog/goodnature-world-juicing-championship-2019-video-and-winning-recipes"}
- ]
+  "device": {
+    "name": "Kuvings AUTO10S",
+    "nameAr": "عصارة كوفينغز منخفضة السرعة",
+    "finish": [
+      "أسود غير لامع",
+      "Matte black"
+    ],
+    "image": "device-kuvings-auto10s.webp"
+  },
+  "events": {
+    "wjc2019": [
+      "بطولة العالم للعصائر 2019",
+      "World Juicing Championship 2019"
+    ],
+    "texas2022": [
+      "أفضل عصير في تكساس 2022",
+      "Best Juice in Texas 2022"
+    ],
+    "kuvings": [
+      "وصفات كوفينغز الرسمية",
+      "Official Kuvings recipes"
+    ]
+  },
+  "serves": {
+    "cold": [
+      "بارد",
+      "Cold"
+    ],
+    "warm": [
+      "دافئ",
+      "Warm"
+    ]
+  },
+  "flavours": {
+    "roots": [
+      "جذور",
+      "Roots"
+    ],
+    "earthy": [
+      "ترابي",
+      "Earthy"
+    ],
+    "bottled": [
+      "معبّأ",
+      "Bottled"
+    ],
+    "green": [
+      "أخضر",
+      "Green"
+    ],
+    "tangy": [
+      "حامض",
+      "Tangy"
+    ],
+    "striking": [
+      "لافت",
+      "Striking"
+    ],
+    "beet": [
+      "شمندر",
+      "Beet"
+    ],
+    "citrus": [
+      "حمضيات",
+      "Citrus"
+    ],
+    "sweet": [
+      "حلو",
+      "Sweet"
+    ],
+    "tropical": [
+      "استوائي",
+      "Tropical"
+    ],
+    "sparkling": [
+      "فوّار",
+      "Sparkling"
+    ],
+    "zero": [
+      "بدون كحول",
+      "Alcohol-free"
+    ],
+    "immune": [
+      "مغذيات تدعم المناعة",
+      "Immune-supportive nutrients"
+    ],
+    "spicy": [
+      "حار",
+      "Spiced"
+    ],
+    "melon": [
+      "رقي",
+      "Watermelon"
+    ],
+    "summer": [
+      "صيفي",
+      "Summer"
+    ],
+    "mint": [
+      "نعناع",
+      "Mint"
+    ],
+    "creamy": [
+      "كريمي",
+      "Creamy"
+    ],
+    "cinnamon": [
+      "قرفة",
+      "Cinnamon"
+    ]
+  },
+  "recipes": [
+    {
+      "id": "purple-roots",
+      "title": [
+        "الجذور البنفسجية",
+        "The Purple Roots"
+      ],
+      "image": "purple-roots",
+      "serve": "cold",
+      "event": "wjc2019",
+      "award": [
+        "أفضل عصير معبّأ",
+        "Best Bottled Juice"
+      ],
+      "winner": [
+        "فالنتين بارو",
+        "Valentin Parent"
+      ],
+      "from": [
+        "فرنسا",
+        "France"
+      ],
+      "desc": [
+        "ملفوف أحمر وجذور ذهبية وتفاح. لون عميق وطعم ترابي متوازن بحلاوة التفاح.",
+        "Red cabbage, golden roots and apple. Deep colour, earthy and balanced."
+      ],
+      "cardFlavours": [
+        [
+          "ملفوف أحمر",
+          "شمندر ذهبي",
+          "تفاح"
+        ],
+        [
+          "Red cabbage",
+          "Golden beet",
+          "Apple"
+        ]
+      ],
+      "tags": [
+        "roots",
+        "earthy",
+        "bottled"
+      ],
+      "ingredients": [
+        [
+          [
+            "ملفوف أحمر",
+            "Red cabbage"
+          ],
+          200,
+          "g"
+        ],
+        [
+          [
+            "تفاح أحمر",
+            "Red apple"
+          ],
+          300,
+          "g"
+        ],
+        [
+          [
+            "فجل أبيض طويل",
+            "Daikon"
+          ],
+          100,
+          "g"
+        ],
+        [
+          [
+            "شمندر ذهبي",
+            "Golden beet"
+          ],
+          150,
+          "g"
+        ],
+        [
+          [
+            "جزر أبيض",
+            "Parsnip"
+          ],
+          100,
+          "g"
+        ]
+      ],
+      "steps": [
+        [
+          "قطّع الملفوف شرائح عريضة، وقشّر الشمندر وقطّعه أرباعاً.",
+          "Cut the cabbage into wide strips; peel and quarter the beet."
+        ],
+        [
+          "اعصر الملفوف أولاً، ثم الفجل، ثم الجزر الأبيض.",
+          "Juice the cabbage first, then the daikon, then the parsnip."
+        ],
+        [
+          "أضف الشمندر، وبعده التفاح حتى يدفع كل البقايا.",
+          "Add the beet, then the apple to push everything through."
+        ],
+        [
+          "قلّب العصير وقدّمه بارداً.",
+          "Stir and serve cold."
+        ]
+      ],
+      "sourceUrl": "https://www.goodnature.com/blog/goodnature-world-juicing-championship-2019-video-and-winning-recipes",
+      "quantityNote": [
+        "المصدر يذكر المكونات دون أوزان؛ المقادير هنا معايرة للتجربة المنزلية على AUTO10S.",
+        "The source lists ingredients without weights; these amounts are a home adaptation for the AUTO10S."
+      ]
+    },
+    {
+      "id": "above-beyond",
+      "title": [
+        "ما وراء الأفق",
+        "Above and Beyond"
+      ],
+      "image": "above-beyond",
+      "serve": "cold",
+      "event": "wjc2019",
+      "award": [
+        "البطل العام · عصير معبّأ",
+        "Overall Champion · Bottled Juice"
+      ],
+      "winner": [
+        "كواي تشانغ بوبليكو",
+        "Kwai-Chang Publico"
+      ],
+      "from": [
+        "هاواي",
+        "Hawaii"
+      ],
+      "desc": [
+        "تفاح أخضر وزنجبيل وليمون، بلون أزرق من السبيرولينا. حامض منعش بلدغة زنجبيل.",
+        "Green apple, ginger and lemon, turned blue with spirulina."
+      ],
+      "cardFlavours": [
+        [
+          "تفاح أخضر",
+          "زنجبيل",
+          "سبيرولينا زرقاء"
+        ],
+        [
+          "Green apple",
+          "Ginger",
+          "Blue spirulina"
+        ]
+      ],
+      "tags": [
+        "green",
+        "tangy",
+        "striking"
+      ],
+      "ingredients": [
+        [
+          [
+            "تفاح أخضر",
+            "Green apple"
+          ],
+          500,
+          "g"
+        ],
+        [
+          [
+            "ليمون مقشّر",
+            "Peeled lemon"
+          ],
+          60,
+          "g"
+        ],
+        [
+          [
+            "زنجبيل طازج",
+            "Fresh ginger"
+          ],
+          20,
+          "g"
+        ],
+        [
+          [
+            "سبيرولينا زرقاء (مسحوق)",
+            "Blue spirulina powder"
+          ],
+          2,
+          "g"
+        ]
+      ],
+      "steps": [
+        [
+          "قطّع التفاح أرباعاً وانزع البذور.",
+          "Quarter and core the apples."
+        ],
+        [
+          "اعصر الزنجبيل بين قطع التفاح، وأضف الليمون في الأخير.",
+          "Juice the ginger between apple pieces; add the lemon last."
+        ],
+        [
+          "ذوّب السبيرولينا في 50 مل من العصير، ثم أرجعها للكوب وقلّب حتى يصير لونه أزرق.",
+          "Dissolve the spirulina in 50 ml of juice, return it and stir until blue."
+        ]
+      ],
+      "sourceUrl": "https://www.goodnature.com/blog/goodnature-world-juicing-championship-2019-video-and-winning-recipes",
+      "quantityNote": [
+        "المصدر يذكر المكونات دون أوزان؛ المقادير هنا معايرة للتجربة المنزلية على AUTO10S.",
+        "The source lists ingredients without weights; these amounts are a home adaptation for the AUTO10S."
+      ]
+    },
+    {
+      "id": "haka",
+      "title": [
+        "هاكا",
+        "Haka"
+      ],
+      "image": "haka",
+      "serve": "cold",
+      "event": "wjc2019",
+      "award": [
+        "البطل العام · عصير مركّب",
+        "Overall Champion · Composed Juice"
+      ],
+      "winner": [
+        "كواي تشانغ بوبليكو",
+        "Kwai-Chang Publico"
+      ],
+      "from": [
+        "هاواي",
+        "Hawaii"
+      ],
+      "desc": [
+        "شمندر وبرتقال وتفاح أحمر مع لمسة فجل. حلو عميق بلون ياقوتي.",
+        "Beet, orange and red apple with a touch of daikon."
+      ],
+      "cardFlavours": [
+        [
+          "شمندر",
+          "برتقال",
+          "تفاح أحمر"
+        ],
+        [
+          "Beet",
+          "Orange",
+          "Red apple"
+        ]
+      ],
+      "tags": [
+        "beet",
+        "citrus",
+        "sweet"
+      ],
+      "ingredients": [
+        [
+          [
+            "برتقال مقشّر",
+            "Peeled orange"
+          ],
+          300,
+          "g"
+        ],
+        [
+          [
+            "تفاح أحمر",
+            "Red apple"
+          ],
+          250,
+          "g"
+        ],
+        [
+          [
+            "شمندر",
+            "Beetroot"
+          ],
+          200,
+          "g"
+        ],
+        [
+          [
+            "فجل أبيض طويل",
+            "Daikon"
+          ],
+          100,
+          "g"
+        ]
+      ],
+      "steps": [
+        [
+          "قشّر البرتقال وأزل القشرة البيضاء.",
+          "Peel the oranges and remove the pith."
+        ],
+        [
+          "اعصر البرتقال، ثم الفجل، ثم الشمندر.",
+          "Juice the orange, then the daikon, then the beet."
+        ],
+        [
+          "أنهِ بالتفاح وقلّب العصير.",
+          "Finish with the apple and stir."
+        ]
+      ],
+      "sourceUrl": "https://www.goodnature.com/blog/goodnature-world-juicing-championship-2019-video-and-winning-recipes",
+      "quantityNote": [
+        "المصدر يذكر المكونات دون أوزان؛ المقادير هنا معايرة للتجربة المنزلية على AUTO10S.",
+        "The source lists ingredients without weights; these amounts are a home adaptation for the AUTO10S."
+      ]
+    },
+    {
+      "id": "hawaii-sunrise",
+      "title": [
+        "شروق هاواي",
+        "Hawaiian Sunrise"
+      ],
+      "image": "hawaii-sunrise",
+      "serve": "cold",
+      "event": "wjc2019",
+      "award": [
+        "البطل العام · نسخة بدون كحول",
+        "Overall Champion · alcohol-free version"
+      ],
+      "winner": [
+        "كواي تشانغ بوبليكو",
+        "Kwai-Chang Publico"
+      ],
+      "from": [
+        "هاواي",
+        "Hawaii"
+      ],
+      "desc": [
+        "أناناس وكركم وزنجبيل وليم، يكمّله ماء فوّار بدل الشمبانيا الأصلية.",
+        "Pineapple, turmeric, ginger and lime, topped with sparkling water."
+      ],
+      "cardFlavours": [
+        [
+          "أناناس",
+          "كركم",
+          "ماء فوّار"
+        ],
+        [
+          "Pineapple",
+          "Turmeric",
+          "Sparkling water"
+        ]
+      ],
+      "tags": [
+        "tropical",
+        "sparkling",
+        "zero"
+      ],
+      "ingredients": [
+        [
+          [
+            "أناناس مقشّر",
+            "Peeled pineapple"
+          ],
+          400,
+          "g"
+        ],
+        [
+          [
+            "تفاح أخضر",
+            "Green apple"
+          ],
+          200,
+          "g"
+        ],
+        [
+          [
+            "ليم مقشّر",
+            "Peeled lime"
+          ],
+          40,
+          "g"
+        ],
+        [
+          [
+            "كركم طازج",
+            "Fresh turmeric"
+          ],
+          10,
+          "g"
+        ],
+        [
+          [
+            "زنجبيل طازج",
+            "Fresh ginger"
+          ],
+          10,
+          "g"
+        ],
+        [
+          [
+            "ماء فوّار بارد",
+            "Cold sparkling water"
+          ],
+          150,
+          "ml"
+        ]
+      ],
+      "steps": [
+        [
+          "قطّع الأناناس مكعبات كبيرة.",
+          "Cut the pineapple into large chunks."
+        ],
+        [
+          "اعصر الكركم والزنجبيل بين قطع الأناناس.",
+          "Juice the turmeric and ginger between pineapple chunks."
+        ],
+        [
+          "أضف الليم، ثم أنهِ بالتفاح.",
+          "Add the lime, then finish with the apple."
+        ],
+        [
+          "صب العصير في كوب فيه ثلج، وأضف الماء الفوار على الوجه بهدوء.",
+          "Pour over ice and top gently with sparkling water."
+        ]
+      ],
+      "notes": [
+        "الوصفة الأصلية فيها شمبانيا، وتم استبدالها بماء فوّار.",
+        "The original uses champagne; replaced with sparkling water."
+      ],
+      "sourceUrl": "https://www.goodnature.com/blog/goodnature-world-juicing-championship-2019-video-and-winning-recipes",
+      "quantityNote": [
+        "المصدر يذكر المكونات دون أوزان؛ المقادير هنا معايرة للتجربة المنزلية على AUTO10S.",
+        "The source lists ingredients without weights; these amounts are a home adaptation for the AUTO10S."
+      ]
+    },
+    {
+      "id": "immune-boost",
+      "title": [
+        "معزّز المناعة",
+        "Immune Boost"
+      ],
+      "image": "immune-boost",
+      "serve": "cold",
+      "event": "texas2022",
+      "award": [
+        "المركز الأول",
+        "First place"
+      ],
+      "winner": [
+        "كارلي براون",
+        "Carly Brown"
+      ],
+      "from": [
+        "ألكمي للعصير العضوي، أوستن",
+        "Alchemy Organic Juice, Austin"
+      ],
+      "desc": [
+        "جزر وشمندر وكرفس مع كركم وزنجبيل وثوم. قوي ودافئ الطعم.",
+        "Carrot, beet and celery with turmeric, ginger and garlic."
+      ],
+      "cardFlavours": [
+        [
+          "جزر",
+          "شمندر",
+          "كركم"
+        ],
+        [
+          "Carrot",
+          "Beet",
+          "Turmeric"
+        ]
+      ],
+      "tags": [
+        "immune",
+        "roots",
+        "spicy"
+      ],
+      "ingredients": [
+        [
+          [
+            "جزر",
+            "Carrot"
+          ],
+          250,
+          "g"
+        ],
+        [
+          [
+            "تفاح أخضر",
+            "Green apple"
+          ],
+          200,
+          "g"
+        ],
+        [
+          [
+            "كرفس",
+            "Celery"
+          ],
+          150,
+          "g"
+        ],
+        [
+          [
+            "شمندر",
+            "Beetroot"
+          ],
+          100,
+          "g"
+        ],
+        [
+          [
+            "أوراق شمندر",
+            "Beet greens"
+          ],
+          30,
+          "g"
+        ],
+        [
+          [
+            "ليمون مقشّر",
+            "Peeled lemon"
+          ],
+          40,
+          "g"
+        ],
+        [
+          [
+            "زنجبيل طازج",
+            "Fresh ginger"
+          ],
+          10,
+          "g"
+        ],
+        [
+          [
+            "كركم طازج",
+            "Fresh turmeric"
+          ],
+          10,
+          "g"
+        ],
+        [
+          [
+            "ثوم مقشّر",
+            "Peeled garlic"
+          ],
+          4,
+          "g"
+        ]
+      ],
+      "steps": [
+        [
+          "ابدأ بأوراق الشمندر والكرفس.",
+          "Start with the beet greens and celery."
+        ],
+        [
+          "أضف الثوم والزنجبيل والكركم بين قطع الجزر.",
+          "Add garlic, ginger and turmeric between carrot pieces."
+        ],
+        [
+          "اعصر الشمندر والليمون.",
+          "Juice the beet and lemon."
+        ],
+        [
+          "أنهِ بالتفاح وقلّب العصير.",
+          "Finish with the apple and stir."
+        ]
+      ],
+      "sourceUrl": "https://www.goodnature.com/blog/wjc-best-juice-in-texas-winning-recipes",
+      "quantityNote": [
+        "المصدر يذكر المكونات دون أوزان؛ المقادير هنا معايرة للتجربة المنزلية على AUTO10S.",
+        "The source lists ingredients without weights; these amounts are a home adaptation for the AUTO10S."
+      ]
+    },
+    {
+      "id": "post-malone",
+      "title": [
+        "بوست مالون",
+        "Post Malone"
+      ],
+      "image": "post-malone",
+      "serve": "cold",
+      "event": "texas2022",
+      "award": [
+        "المركز الثاني",
+        "Second place"
+      ],
+      "winner": [
+        "مايكل فالكونر",
+        "Michael Falconer"
+      ],
+      "from": [
+        "فريش، فريدريكسبيرغ",
+        "Frisch Juicerie, Fredericksburg"
+      ],
+      "desc": [
+        "رقي وأناناس وكيوي ونعناع، ورشّة ملح ترفع النكهات. صيفي منعش.",
+        "Watermelon, pineapple, kiwi and mint with flake salt."
+      ],
+      "cardFlavours": [
+        [
+          "رقي",
+          "أناناس",
+          "نعناع"
+        ],
+        [
+          "Watermelon",
+          "Pineapple",
+          "Mint"
+        ]
+      ],
+      "tags": [
+        "melon",
+        "summer",
+        "mint"
+      ],
+      "ingredients": [
+        [
+          [
+            "رقي منزوع القشر",
+            "Watermelon, rind removed"
+          ],
+          500,
+          "g"
+        ],
+        [
+          [
+            "أناناس مقشّر",
+            "Peeled pineapple"
+          ],
+          200,
+          "g"
+        ],
+        [
+          [
+            "كيوي مقشّر",
+            "Peeled kiwi"
+          ],
+          100,
+          "g"
+        ],
+        [
+          [
+            "ليم مقشّر",
+            "Peeled lime"
+          ],
+          30,
+          "g"
+        ],
+        [
+          [
+            "نعناع طازج",
+            "Fresh mint"
+          ],
+          8,
+          "g"
+        ],
+        [
+          [
+            "ملح رقائق",
+            "Flake salt"
+          ],
+          0.5,
+          "g"
+        ]
+      ],
+      "steps": [
+        [
+          "حط النعناع أولاً، وفوقه الكيوي.",
+          "Add the mint first, then the kiwi."
+        ],
+        [
+          "اعصر الأناناس، ثم الرقي، ثم الليم.",
+          "Juice the pineapple, then the watermelon, then the lime."
+        ],
+        [
+          "ذوّب الملح في العصير وقلّبه.",
+          "Dissolve the salt in the juice."
+        ],
+        [
+          "قدّمه على ثلج.",
+          "Serve over ice."
+        ]
+      ],
+      "sourceUrl": "https://www.goodnature.com/blog/wjc-best-juice-in-texas-winning-recipes",
+      "quantityNote": [
+        "المصدر يذكر المكونات دون أوزان؛ المقادير هنا معايرة للتجربة المنزلية على AUTO10S.",
+        "The source lists ingredients without weights; these amounts are a home adaptation for the AUTO10S."
+      ]
+    },
+    {
+      "id": "ginger-ade",
+      "title": [
+        "زنجبيل وأعشاب",
+        "Ginger Ade"
+      ],
+      "image": "ginger-ade",
+      "serve": "cold",
+      "event": "kuvings",
+      "award": [
+        "وصفة رسمية من Kuvings",
+        "Official Kuvings recipe"
+      ],
+      "winner": [
+        "Kuvings",
+        "Kuvings"
+      ],
+      "from": [
+        "وصفة منشورة من الشركة",
+        "Published manufacturer recipe"
+      ],
+      "desc": [
+        "تفاح أخضر وخيار وأعشاب مع زنجبيل وثوم؛ نكهة خضراء حارة.",
+        "Green apple, cucumber and greens with ginger and garlic; a punchy green profile."
+      ],
+      "cardFlavours": [
+        [
+          "تفاح أخضر",
+          "زنجبيل",
+          "بقدونس"
+        ],
+        [
+          "Green apple",
+          "Ginger",
+          "Parsley"
+        ]
+      ],
+      "tags": [
+        "immune",
+        "green",
+        "tangy",
+        "spicy"
+      ],
+      "ingredients": [
+        [
+          [
+            "تفاح أخضر",
+            "Green apple"
+          ],
+          250,
+          "g"
+        ],
+        [
+          [
+            "ليمون مقشّر",
+            "Peeled lemon"
+          ],
+          30,
+          "g"
+        ],
+        [
+          [
+            "ثوم مقشّر",
+            "Peeled garlic"
+          ],
+          5,
+          "g"
+        ],
+        [
+          [
+            "خيار",
+            "Cucumber"
+          ],
+          150,
+          "g"
+        ],
+        [
+          [
+            "بقدونس",
+            "Parsley"
+          ],
+          30,
+          "g"
+        ],
+        [
+          [
+            "كرنب أجعد",
+            "Kale"
+          ],
+          30,
+          "g"
+        ],
+        [
+          [
+            "زنجبيل",
+            "Ginger"
+          ],
+          15,
+          "g"
+        ]
+      ],
+      "steps": [
+        [
+          "اغسل التفاح والخيار والبقدونس والكرنب؛ قطّع ما لا يدخل في فتحة الحوض.",
+          "Wash the apple, cucumber, parsley and kale; cut pieces to fit the hopper."
+        ],
+        [
+          "قشّر الليمون والثوم والزنجبيل، وانزع طرف الخيار.",
+          "Peel the lemon, garlic and ginger; trim the cucumber."
+        ],
+        [
+          "اعصر المكونات بالتناوب بين الأوراق والمكونات الصلبة، ثم قدّم العصير مباشرة.",
+          "Juice, alternating leafy and firm ingredients, then serve immediately."
+        ]
+      ],
+      "yield": "350 ml",
+      "sourceLabel": [
+        "وصفة Kuvings الأصلية",
+        "Original Kuvings recipe"
+      ],
+      "sourceUrl": "https://kuvings.com/blogs/recipes/ginger-ade-for-immunity-improvement"
+    },
+    {
+      "id": "green-vegetable",
+      "title": [
+        "الخضار الخضراء",
+        "Green Vegetable Juice"
+      ],
+      "image": "green-vegetable",
+      "serve": "cold",
+      "event": "kuvings",
+      "award": [
+        "وصفة رسمية من Kuvings",
+        "Official Kuvings recipe"
+      ],
+      "winner": [
+        "Kuvings",
+        "Kuvings"
+      ],
+      "from": [
+        "وصفة منشورة من الشركة",
+        "Published manufacturer recipe"
+      ],
+      "desc": [
+        "سبانخ وكرنب أجعد وكرفس مع شمام وجزر؛ مزيج خضار وفاكهة منعش.",
+        "Spinach, kale and celery with melon and carrot: a fresh fruit-and-vegetable blend."
+      ],
+      "cardFlavours": [
+        [
+          "سبانخ",
+          "شمام",
+          "ليمون"
+        ],
+        [
+          "Spinach",
+          "Melon",
+          "Lemon"
+        ]
+      ],
+      "tags": [
+        "immune",
+        "green",
+        "citrus"
+      ],
+      "ingredients": [
+        [
+          [
+            "سبانخ",
+            "Spinach"
+          ],
+          70,
+          "g"
+        ],
+        [
+          [
+            "جزر",
+            "Carrot"
+          ],
+          70,
+          "g"
+        ],
+        [
+          [
+            "كرنب أجعد",
+            "Kale"
+          ],
+          50,
+          "g"
+        ],
+        [
+          [
+            "كرفس",
+            "Celery"
+          ],
+          50,
+          "g"
+        ],
+        [
+          [
+            "شمام",
+            "Melon"
+          ],
+          250,
+          "g"
+        ],
+        [
+          [
+            "ليمون مقشّر",
+            "Peeled lemon"
+          ],
+          20,
+          "g"
+        ]
+      ],
+      "steps": [
+        [
+          "اغسل السبانخ والكرنب والكرفس وقطّعها.",
+          "Wash and cut the spinach, kale and celery."
+        ],
+        [
+          "أزل أطراف الجزر وقشّر الشمام وقطّعه؛ قشّر الليمون.",
+          "Trim the carrots, peel and cut the melon, and peel the lemon."
+        ],
+        [
+          "اعصر المكونات بالتناوب وقدّم العصير فورًا.",
+          "Juice the ingredients in alternating batches and serve immediately."
+        ]
+      ],
+      "yield": "350 ml",
+      "sourceLabel": [
+        "وصفة Kuvings الأصلية",
+        "Original Kuvings recipe"
+      ],
+      "sourceUrl": "https://kuvings.com/blogs/recipes/green-vegetable-juice"
+    },
+    {
+      "id": "multi-vitamin",
+      "title": [
+        "متعدد الخضار",
+        "Multi-Vitamin Juice"
+      ],
+      "image": "multi-vitamin",
+      "serve": "cold",
+      "event": "kuvings",
+      "award": [
+        "وصفة رسمية من Kuvings",
+        "Official Kuvings recipe"
+      ],
+      "winner": [
+        "Kuvings",
+        "Kuvings"
+      ],
+      "from": [
+        "وصفة منشورة من الشركة",
+        "Published manufacturer recipe"
+      ],
+      "desc": [
+        "ثمانية أنواع من الخضار في خلطة واحدة، بطعم نباتي صريح.",
+        "Eight vegetables in one batch, with a distinctly savory vegetable profile."
+      ],
+      "cardFlavours": [
+        [
+          "طماطم",
+          "شمندر",
+          "سبانخ"
+        ],
+        [
+          "Tomato",
+          "Beet",
+          "Spinach"
+        ]
+      ],
+      "tags": [
+        "immune",
+        "green",
+        "roots"
+      ],
+      "ingredients": [
+        [
+          [
+            "طماطم",
+            "Tomato"
+          ],
+          120,
+          "g"
+        ],
+        [
+          [
+            "جزر",
+            "Carrot"
+          ],
+          120,
+          "g"
+        ],
+        [
+          [
+            "كرفس",
+            "Celery"
+          ],
+          50,
+          "g"
+        ],
+        [
+          [
+            "ملفوف",
+            "Cabbage"
+          ],
+          100,
+          "g"
+        ],
+        [
+          [
+            "شمندر",
+            "Beetroot"
+          ],
+          50,
+          "g"
+        ],
+        [
+          [
+            "سبانخ",
+            "Spinach"
+          ],
+          30,
+          "g"
+        ],
+        [
+          [
+            "كرنب أجعد",
+            "Kale"
+          ],
+          10,
+          "g"
+        ],
+        [
+          [
+            "بقدونس",
+            "Parsley"
+          ],
+          10,
+          "g"
+        ]
+      ],
+      "steps": [
+        [
+          "أزل أعناق الطماطم.",
+          "Remove the tomato stems."
+        ],
+        [
+          "اغسل الجزر والشمندر وقشّر الشمندر؛ قطّع الخضار إلى أحجام مناسبة.",
+          "Wash the carrots and beet; peel the beet and cut the vegetables to fit."
+        ],
+        [
+          "اغسل الكرفس والملفوف والسبانخ والكرنب والبقدونس.",
+          "Wash the celery, cabbage, spinach, kale and parsley."
+        ],
+        [
+          "اعصر المكونات بالتناوب بين الصلب والأوراق، وقدّمها مباشرة.",
+          "Juice, alternating firm vegetables and leaves, then serve immediately."
+        ]
+      ],
+      "yield": "350 ml",
+      "sourceLabel": [
+        "وصفة Kuvings الأصلية",
+        "Original Kuvings recipe"
+      ],
+      "sourceUrl": "https://kuvings.com/blogs/recipes/multi-vitamin-juice"
+    },
+    {
+      "id": "gold-kiwi-carrot",
+      "title": [
+        "كيوي ذهبي وجزر",
+        "Gold Kiwi Carrot Juice"
+      ],
+      "image": "gold-kiwi-carrot",
+      "serve": "cold",
+      "event": "kuvings",
+      "award": [
+        "وصفة رسمية من Kuvings",
+        "Official Kuvings recipe"
+      ],
+      "winner": [
+        "Kuvings",
+        "Kuvings"
+      ],
+      "from": [
+        "وصفة منشورة من الشركة",
+        "Published manufacturer recipe"
+      ],
+      "desc": [
+        "كيوي ذهبي وبرتقال مع جزر؛ خيار بطعم حمضي حلو.",
+        "Golden kiwi and orange with carrot: a sweet, bright citrus blend."
+      ],
+      "cardFlavours": [
+        [
+          "كيوي ذهبي",
+          "برتقال",
+          "جزر"
+        ],
+        [
+          "Gold kiwi",
+          "Orange",
+          "Carrot"
+        ]
+      ],
+      "tags": [
+        "immune",
+        "citrus",
+        "sweet"
+      ],
+      "ingredients": [
+        [
+          [
+            "كيوي ذهبي مقشّر",
+            "Peeled gold kiwi"
+          ],
+          220,
+          "g"
+        ],
+        [
+          [
+            "جزر",
+            "Carrot"
+          ],
+          150,
+          "g"
+        ],
+        [
+          [
+            "برتقال مقشّر",
+            "Peeled orange"
+          ],
+          150,
+          "g"
+        ]
+      ],
+      "steps": [
+        [
+          "قشّر الكيوي وأزل القلب القاسي إذا وجد.",
+          "Peel the kiwi and remove any hard core."
+        ],
+        [
+          "اغسل الجزر وقطّعه، ثم قشّر البرتقال.",
+          "Wash and cut the carrot, then peel the orange."
+        ],
+        [
+          "اعصر المكونات وقدّم العصير مباشرة.",
+          "Juice the ingredients and serve immediately."
+        ]
+      ],
+      "yield": "350 ml",
+      "sourceLabel": [
+        "وصفة Kuvings الأصلية",
+        "Original Kuvings recipe"
+      ],
+      "sourceUrl": "https://kuvings.com/blogs/recipes/gold-kiwi-carrot-juice"
+    }
+  ]
 };
