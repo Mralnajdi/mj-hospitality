@@ -1,4 +1,4 @@
-const CACHE='mj-hospitality-v34';
+const CACHE='mj-hospitality-v35';
 const CORE=['./','index.html','app.css','app.js','menu-data.js','menu-extra.js','source-data.js','manifest.webmanifest','assets/icon.svg','assets/heroes-v4/home-natural-qahwa.webp','assets/heroes-v4/arabic-natural-qahwa.webp','assets/home-v2/arabic-mj.webp','assets/home-v2/specialty-mj.webp','assets/home-v2/tea-mj.webp','assets/home-v2/sparkling-mj.webp','assets/heroes-v2/specialty.webp','assets/heroes-v2/tea.webp','assets/heroes-v2/sparkling.webp','version-21/juice.css?rev=21.3.4','version-21/juice-data.js?rev=21.3.0','version-21/juice.js?rev=21.3.3','version-21/assets/juice-banner.webp','version-21/assets/juice-banner-press.svg?rev=21.3.5','version-21/assets/juice-sheet.svg?rev=21.3.5','version-21/assets/device-kuvings-auto10s.webp'];
 self.addEventListener('install',event=>event.waitUntil(caches.open(CACHE).then(cache=>cache.addAll(CORE)).then(()=>self.skipWaiting())));
 self.addEventListener('activate',event=>event.waitUntil(caches.keys().then(keys=>Promise.all(keys.filter(key=>key!==CACHE).map(key=>caches.delete(key)))).then(()=>self.clients.claim())));
