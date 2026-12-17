@@ -6,3 +6,14 @@
 #app .bottomNav .navRoundIcon path{fill:none;stroke:currentColor;stroke-width:1.4;stroke-linejoin:round}
 html body #app nav.bottomNav{grid-template-columns:repeat(7,minmax(0,1fr))!important}
 html body #app .iceExperience>.categorySwitcher{grid-template-columns:none!important;grid-auto-flow:column;grid-auto-columns:minmax(76px,1fr);scrollbar-width:none}
+
+.juiceMachineBand{display:flex;align-items:center;gap:16px;max-width:980px;margin:18px auto 10px;padding:14px 18px;border:1px solid rgba(201,168,106,.28);border-radius:18px;background:linear-gradient(135deg,rgba(201,168,106,.09),rgba(15,14,12,.94));}
+.juiceMachineBand img{width:70px;height:84px;object-fit:contain;flex:none;filter:drop-shadow(0 8px 18px rgba(0,0,0,.5));}
+.juiceMachineBand div{display:grid;gap:5px;min-width:0;}
+.juiceMachineBand small{color:#c9a86a;font-size:10px;letter-spacing:.12em;}
+.juiceMachineBand b{font-size:17px;color:#f4ede3;}
+.juiceMachineBand span{font-size:12px;color:#a79e90;}
+.juiceHealthNote{max-width:980px;margin:10px auto 16px;padding:0 16px;color:#a79e90;font-size:12px;line-height:1.8;}
+.juiceHealthNote a{color:#e1c795;text-decoration:underline;text-underline-offset:3px;}
+.juiceHomeCard .cardCopy p{max-width:36ch;}
+@media(max-width:520px){.juiceMachineBand{margin:12px 14px 8px;padding:12px 14px}.juiceHealthNote{padding:0 20px;margin-bottom:14px}.juiceMachineBand img{width:60px;height:72px}}

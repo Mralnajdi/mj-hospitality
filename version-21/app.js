@@ -192,6 +192,7 @@
       tea: ["Tea", "شاي"],
       spark: ["Sparkling", "غازية"],
       ice: ["Ice Cream", "آيسكريم"],
+      juice: ["Juice", "المعصرة"],
     };
     document
       .querySelectorAll("[data-nav-label]")
@@ -216,6 +217,7 @@
       })
       .join("");
     const iceCard=`<article class="categoryCard iceHomeCard" tabindex="0" role="button" data-go="/icecream"><img src="assets/ice-category-approved.webp" alt="${esc(t("Ice Cream","الآيسكريم"))}" loading="lazy"><div class="cardCopy"><h3>${esc(t("Ice Cream","الآيسكريم"))}</h3></div></article>`;
+    const juiceCard=`<article class="categoryCard juiceHomeCard" tabindex="0" role="button" data-go="/juice"><img src="version-21/assets/juice-banner.webp" alt="${esc(t("Fresh juice with Kuvings AUTO10S","عصائر طازجة بعصارة كوفينغز"))}" loading="lazy"><div class="cardGlow" aria-hidden="true"></div><div class="cardCopy"><div class="eyebrow">KUVINGS AUTO10S</div><h3>${esc(t("The Press","المعصرة"))}</h3><p>${esc(t("Recipes for your machine.","وصفات على مقاس عصارتك."))}</p></div></article>`;
     const moods = ["morning", "evening", "caffeine", "caffeinefree", "iced"]
       .map((k) => {
         const m = tagMeta[k];
@@ -232,7 +234,7 @@
         ),
         true,
       ) +
-      `<section class="homeMoodBar" aria-label="${esc(t("Discover by mood", "اكتشف حسب المزاج"))}"><div class="eyebrow">${esc(t("Discover by mood", "اكتشف حسب المزاج"))}</div><div class="homeMoodChoices">${moods}</div></section><section class="section" id="catalog"><div class="sectionHead"><div><div class="eyebrow">${esc(t("The collection", "المجموعة"))}</div><h2 class="title">${esc(t("Choose your experience", "اختر تجربتك"))}</h2></div></div><p class="desc">${esc(t("Enter one collection and discover every product without unnecessary steps.", "ادخل المجموعة واكتشف جميع منتجاتها من دون خطوات زائدة."))}</p><div class="categoryGrid">${cards}${iceCard}</div></section>`;
+      `<section class="homeMoodBar" aria-label="${esc(t("Discover by mood", "اكتشف حسب المزاج"))}"><div class="eyebrow">${esc(t("Discover by mood", "اكتشف حسب المزاج"))}</div><div class="homeMoodChoices">${moods}</div></section><section class="section" id="catalog"><div class="sectionHead"><div><div class="eyebrow">${esc(t("The collection", "المجموعة"))}</div><h2 class="title">${esc(t("Choose your experience", "اختر تجربتك"))}</h2></div></div><p class="desc">${esc(t("Enter one collection and discover every product without unnecessary steps.", "ادخل المجموعة واكتشف جميع منتجاتها من دون خطوات زائدة."))}</p><div class="categoryGrid">${cards}${iceCard}${juiceCard}</div></section>`;
     bindCommon();
   }
   function groupProducts(items) {
@@ -697,8 +699,9 @@
       const x = b.dataset.active;
       b.classList.toggle("active", x === "/" ? r === "/" : r.startsWith(x));
     });
-    document.documentElement.classList.remove("iceRoute");
-    if (a[0] === "icecream") window.MJ_ICE.render({lang,main,go,categorySwitcher},a[1]);
+    document.documentElement.classList.remove("iceRoute","juiceRoute");
+    if (a[0] === "juice") window.MJ_JUICE.render({lang,main,go,categorySwitcher},a[1]);
+    else if (a[0] === "icecream") window.MJ_ICE.render({lang,main,go,categorySwitcher},a[1]);
     else if (r === "/") home();
     else if (a[0] === "collection" && a[1]) collection(a[1]);
     else if (a[0] === "discover" && a[1]) all(a[1]);
