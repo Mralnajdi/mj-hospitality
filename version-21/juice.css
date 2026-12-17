@@ -1,0 +1,8 @@
+.juiceWinner{display:flex;align-items:center;gap:12px;margin:0 0 18px;padding:12px 14px;border:1px solid rgba(170,138,80,.3);border-radius:12px;background:rgba(201,168,106,.05)}
+.juiceWinnerIcon{width:40px;height:40px;flex:none;border-radius:999px;display:grid;place-items:center;background:rgba(201,168,106,.1);color:#d4b679}
+.juiceWinnerIcon svg{width:20px;height:20px}
+.juiceWinner b{display:block;font-weight:600}
+.juiceWinner small{color:#b6a589}
+#app .bottomNav .navRoundIcon path{fill:none;stroke:currentColor;stroke-width:1.4;stroke-linejoin:round}
+html body #app nav.bottomNav{grid-template-columns:repeat(7,minmax(0,1fr))!important}
+html body #app .iceExperience>.categorySwitcher{grid-template-columns:none!important;grid-auto-flow:column;grid-auto-columns:minmax(76px,1fr);scrollbar-width:none}
