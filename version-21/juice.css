@@ -34,3 +34,6 @@ html body #app .iceExperience>.categorySwitcher{grid-template-columns:none!impor
 #app .juiceExperience .iceMethod li>p{font-size:15px;line-height:2}
 #app .juiceExperience .ucRecipeImage img{object-fit:cover}
 @media(max-width:560px){.juiceCheckActions{width:100%}.juiceCheckActions button{flex:1}.juiceCheckProgress{font-size:12px}#app .juiceExperience .iceIngredients label{font-size:14px}#app .juiceExperience .iceIngredients .iceIngredientRow>b{font-size:14px}}
+
+#app .juiceExperience .juiceCheckActions>button{background:#17130e!important;background-color:#17130e!important;color:#ead8b6!important;border:1px solid rgba(201,168,106,.65)!important;border-radius:9px!important;padding:9px 13px!important;font:inherit!important;font-size:12px!important;line-height:1.5!important;box-shadow:none!important}
+#app .juiceExperience .juiceCheckActions>button:active{background:#2a2114!important;color:#fff3d8!important}
