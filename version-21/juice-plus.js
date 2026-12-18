@@ -29,6 +29,18 @@
     copy:'<rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V5a1 1 0 00-1-1H5a1 1 0 00-1 1v10a1 1 0 001 1h3"/>',
     star:'<path d="M12 3l2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1-4.4-4.3 6.1-.9z"/>',
     sun:'<circle cx="12" cy="12" r="4"/><path d="M12 2.5v2.5M12 19v2.5M2.5 12H5M19 12h2.5"/>',
+    scale:'<path d="M7 20h10M6 6l6-1 6 1M12 3v17M9 12L6 6l-3 6a3 3 0 006 0M21 12l-3-6-3 6a3 3 0 006 0"/>',
+    cup:'<path d="M5 11h14V8H5zM17.5 11L16 21H8l-1.5-10M6 8V7a2 2 0 012-2h8a2 2 0 012 2v1M15 5V3"/>',
+    count:'<circle cx="7" cy="8" r="2.4"/><circle cx="16.5" cy="8" r="2.4"/><circle cx="7" cy="16.5" r="2.4"/><circle cx="16.5" cy="16.5" r="2.4" stroke-dasharray="2 2"/>',
+    spoon:'<ellipse cx="8.5" cy="8" rx="4" ry="5" transform="rotate(-40 8.5 8)"/><path d="M11.4 11.2L20 20"/>',
+    measure:'<path d="M17 3l4 4L7 21l-4-4zM16 7l-1.5-1.5M13 10l-1.5-1.5M10 13l-1.5-1.5M7 16l-1.5-1.5"/>',
+    info:'<circle cx="12" cy="12" r="9"/><path d="M12 8.5h.01M11 12h1v4h1"/>',
+    wash:'<path d="M7.5 19.4c2.6 2.1 6.4 2.1 9 0 2.6-2.1 3.3-5.7 1.6-8.5L13.2 3.6a1.4 1.4 0 00-2.4 0L5.9 10.9c-1.7 2.8-1 6.4 1.6 8.5"/>',
+    peel:'<path d="M19 3v12h-5c0-3.7.2-7.4 5-12zm0 12v6h-1v-3M8 4v17M5 4v3a3 3 0 006 0V4"/>',
+    cut:'<circle cx="7" cy="17" r="3"/><circle cx="17" cy="17" r="3"/><path d="M9.2 14.9L18 4M6 4l8.9 10.9"/>',
+    whole:'<path d="M4 11.3c0 3.1.4 5.3 2.2 8 1.4 1.8 3.2 2.2 5.1 1a1.3 1.3 0 011.4 0c1.9 1.3 3.7.8 5.1-1 1.8-2.7 2.2-4.9 2.2-8 0-2.7-2-5.3-4.4-5.3-1.3 0-2.4.7-3.2 1.4a.5.5 0 01-.7 0C10.9 6.7 9.8 6 8.4 6 6 6 4 8.7 4 11.3zM12 7c0-1.2.9-4 3-4"/>',
+    trim:'<path d="M5 19L19 5M8 5h-3v3M16 19h3v-3"/>',
+    arils:'<circle cx="8" cy="9" r="2.2"/><circle cx="14" cy="7" r="2.2"/><circle cx="16" cy="13" r="2.2"/><circle cx="10" cy="15" r="2.2"/>',
     store:'<path d="M4 9l1.5-5h13L20 9M5 9v11h14V9M4 9h16"/>', plus:'<path d="M12 5v14M5 12h14"/>', minus:'<path d="M5 12h14"/>'
   };
   const svg = (n, s = 20) => `<svg width="${s}" height="${s}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${SVG[n]}</svg>`;
@@ -37,20 +49,101 @@
   const parseAmt = t => { const m = String(t).replace(/,/g,'.').match(/([\d.]+)\s*(غ|g|مل|ml)?/); return m ? { n: parseFloat(m[1]), u: /مل|ml/.test(m[2]||'') ? 'ml' : 'g', raw: t } : null; };
   const fmtN = n => (Math.round(n * 10) / 10).toString();
   const unitWord = u => u === 'ml' ? T('مل','ml') : T('غرام','g');
-  /* Exact equivalents only — same dimension, fixed definitions. Grams never become millilitres here: that needs each ingredient's density. */
-  const OZ = 28.349523125;
-  function units(n, u) {
-    if (u === 'g') return [[n, T('غرام','g')], [n / OZ, T('أونصة','oz')]];
-    const out = [[n, T('مل','ml')]];
-    if (n < 15) out.push([n / 5, T('ملعقة صغيرة','tsp')]);
-    else if (n <= 90) out.push([n / 15, T('ملعقة كبيرة','tbsp')]);
-    else out.push([n / 250, T('كوب قياس','cup')]);
+  /* Studied measures. Every equivalent comes from the USDA National Nutrient Database (SR28, table WEIGHT): grams of the
+     edible part per published household measure. Grams are the reference; a count or a volume is shown only where SR28
+     publishes one for that exact produce, with the size it assumes. US cup/spoon volumes are converted to millilitres,
+     then to the metric 15 ml / 5 ml spoons. No measure is shown where none is published. */
+  const SRC = 'https://fdc.nal.usda.gov/';
+  const USCUP = 236.5882365;
+  const M = {
+    'orange':      { count:[131,'برتقالة|برتقالات','قطرها ٦٫٧ سم','fruit','2.6 in'] },
+    'carrot':      { count:[61,'جزرة|جزرات','متوسطة','medium',''] },
+    'green-apple': { count:[182,'تفاحة|تفاحات','قطرها ٧٫٦ سم','apple','3 in'] },
+    'red-apple':   { count:[182,'تفاحة|تفاحات','قطرها ٧٫٦ سم','apple','3 in'] },
+    'lemon':       { count:[58,'ليمونة|ليمونات','مقشّرة · قطرها ٥٫٤ سم','lemon','peeled · 2.1 in'] },
+    'beet':        { count:[82,'شمندرة|حبات شمندر','قطرها ٥ سم','beet','2 in'] },
+    'pomegranate': { count:[282,'رمانة|رمانات','قطرها ١٠ سم','pomegranate','4 in'], cup:[174,'حبوب','arils'], prefer:'cup' },
+    'ginger':      { count:[2.2,'شريحة|شرائح','قطرها ٢٫٥ سم','slice','1 in'] },
+    'garlic':      { count:[3,'فص|فصوص','متوسط','clove',''] },
+    'cucumber':    { count:[301,'خيارة|خيارات','طولها ٢١ سم','cucumber','8.25 in'] },
+    'celery':      { count:[40,'عود|أعواد','طوله ١٩ سم','stalk','7.5 in'] },
+    'tomato':      { count:[123,'طماطة|حبات طماطم','قطرها ٦٫٦ سم','tomato','2.6 in'] },
+    'gold-kiwi':   { count:[81,'كيوية|حبات كيوي','ذهبية','fruit','gold'] },
+    'spinach':     { count:[10,'ورقة|أوراق','','leaf',''], cup:[30,'أوراق غير مضغوطة','leaves'] },
+    'kale':        { cup:[16,'قطع ٢٫٥ سم غير مضغوطة','1 in pieces, loosely packed'] },
+    'parsley':     { cup:[60,'مفروم','chopped'] },
+    'cabbage':     { count:[23,'ورقة|أوراق','متوسطة','leaf','medium'], cup:[89,'مفروم','chopped'] },
+    'melon':       { cup:[160,'مكعبات','cubes'] }
+  };
+  const NONE = { 'turmeric':['ما فيه وزن معياري منشور للكركم الطازج، فيُوزن بالميزان فقط.','No published household measure for fresh turmeric; weigh it.'] };
+  const FR = [[0,''],[.25,'¼'],[.5,'½'],[.75,'¾'],[1,'']];
+  const fmtQ = v => { const w = Math.floor(v), f = v - w; const [q, g] = FR.reduce((b, x) => Math.abs(x[0] - f) < Math.abs(b[0] - f) ? x : b); const W = w + (q === 1 ? 1 : 0); return (W ? String(W) : '') + g || '¼'; };
+  const fmtU = v => { const r = v >= 10 ? Math.round(v) : Math.round(v * 10) / 10; return String(r); };
+  function measures(slug, n, u) {
+    const out = [];
+    if (u === 'ml') {
+      out.push({ k:'cup', ic:'cup', t:T('كوب','Cup'), v:`${fmtU(n)} ${T('مل','ml')}`, s: n >= 60 ? `${fmtQ(n / 250)} ${T('كوب ٢٥٠ مل','× 250 ml cup')}` : '' });
+      if (n < 60) out.push(spoons(n));
+      return out;
+    }
+    out.push({ k:'scale', ic:'scale', t:T('ميزان','Scale'), v:`${fmtU(n)} ${T('غرام','g')}`, s:T('المرجع الأدق','Most exact') });
+    const m = M[slug];
+    if (m && m.count) out.push({ k:'count', ic:'count', t:T('عدد','Count'), v:(c => `≈ ${fmtQ(c)} ${T(noun(m.count[1], c), m.count[3])}`)(n / m.count[0]), s:T(m.count[2], m.count[4]) });
+    if (m && m.cup) { const ml = n / m.cup[0] * USCUP; out.push({ k:'cup', ic:'cup', t:T('كوب','Cup'), v:`≈ ${fmtU(Math.round(ml / 5) * 5)} ${T('مل','ml')}`, s:T(m.cup[1], m.cup[2]) }); if (ml < 60) out.push(spoons(ml)); }
     return out;
   }
-  const fmtU = v => { const r = v >= 10 ? Math.round(v) : Math.round(v * 10) / 10; return String(r); };
-  const amtHTML = (n, u) => { const list = units(n, u); return `<span class="jpAmt" data-n="${n}" data-u="${u}" role="button" tabindex="0" title="${T('اضغط لتبديل الوحدة','Tap to switch unit')}"><b>${fmtU(list[0][0])}</b><small>${list[0][1]}</small>${list.slice(1).map(([v, w]) => `<i>${fmtU(v)} ${w}</i>`).join('')}</span>`; };
-  document.addEventListener('click', e => { const a = e.target.closest('.jpAmt'); if (!a || document.documentElement.classList.contains('mjNotesOn')) return; const list = units(Number(a.dataset.n), a.dataset.u); const k = ((Number(a.dataset.k) || 0) + 1) % list.length; a.dataset.k = k; const order = list.slice(k).concat(list.slice(0, k)); a.innerHTML = `<b>${fmtU(order[0][0])}</b><small>${order[0][1]}</small>${order.slice(1).map(([v, w]) => `<i>${fmtU(v)} ${w}</i>`).join('')}`; });
+  const noun = (f, v) => { const [one, many] = f.split('|'); const r = Math.round(v * 4) / 4; return r >= 2 && r < 11 ? (many || one) : one; };
+  function spoons(ml) {
+    const tb = Math.floor(ml / 15 + 1e-6), ts = Math.round((ml - tb * 15) / 5 * 4) / 4;
+    const parts = []; if (tb) parts.push(`${tb} ${T('كبيرة','tbsp')}`); if (ts) parts.push(`${fmtQ(ts)} ${T('صغيرة','tsp')}`);
+    return { k:'spoon', ic:'spoon', t:T('ملعقة','Spoon'), v: parts.join(' + ') || `${fmtQ(ml / 5)} ${T('صغيرة','tsp')}`, s:T('١٥ مل و٥ مل','15 ml & 5 ml') };
+  }
+  const hint = (slug, n, u) => { const l = measures(slug, n, u).filter(x => x.k !== 'scale'); const pf = M[slug] && M[slug].prefer; const h = (pf && l.find(x => x.k === pf)) || l[0]; return h ? h.v : ''; };
+  const amtHTML = (n, u, slug) => { const h = u === 'g' ? hint(slug, n, u) : ''; return `<span class="jpAmt" data-n="${n}" data-u="${u}" data-slug="${slug || ''}" role="button" tabindex="0" aria-expanded="false" title="${T('المكاييل','Measures')}"><b>${fmtU(n)}</b><small>${unitWord(u)}</small>${h ? `<i>${h}</i>` : ''}<span class="jpMeasIc">${svg('measure',14)}</span></span>`; };
+  function drawer(slug, n, u, name) {
+    const list = measures(slug, n, u), none = NONE[slug];
+    return `<div class="jpMeas" role="region" aria-label="${T('مكاييل','Measures')} ${esc(name)}"><div class="jpMeasGrid">${list.map(x => `<div class="jpMeasCard${x.k === 'scale' ? ' ref' : ''}"><span class="ic">${svg(x.ic,20)}</span><small>${x.t}</small><b>${x.v}</b>${x.s ? `<em>${x.s}</em>` : ''}</div>`).join('')}</div>${none ? `<p class="jpMeasNote">${svg('info',14)} ${L(none)}</p>` : ''}${u === 'g' && !none ? `<p class="jpMeasNote">${svg('info',14)} ${T('الأوزان المعيارية للجزء المأكول من','Standard edible-portion weights from')} <a href="${SRC}" target="_blank" rel="noopener">${T('قاعدة بيانات الأغذية — وزارة الزراعة الأمريكية','USDA FoodData Central (SR28)')}</a>${M[slug] ? '' : T(' · ما نشرت مكيالاً لهذا المكوّن',' · no household measure published for this item')}</p>` : ''}</div>`;
+  }
+  document.addEventListener('click', e => {
+    const a = e.target.closest('.jpAmt'); if (!a || document.documentElement.classList.contains('mjNotesOn')) return;
+    const row = a.closest('.iceIngredientRow, .jpShopRow'); if (!row) return;
+    const next = row.nextElementSibling;
+    if (next && next.classList.contains('jpMeas')) { next.remove(); a.setAttribute('aria-expanded','false'); return; }
+    document.querySelectorAll('.jpMeas').forEach(x => x.remove()); document.querySelectorAll('.jpAmt[aria-expanded="true"]').forEach(x => x.setAttribute('aria-expanded','false'));
+    row.insertAdjacentHTML('afterend', drawer(a.dataset.slug, Number(a.dataset.n), a.dataset.u, row.querySelector('label, .nm')?.textContent || ''));
+    a.setAttribute('aria-expanded','true');
+    if (row.classList.contains('jpShopRow')) e.preventDefault();
+  });
   document.addEventListener('keydown', e => { if ((e.key === 'Enter' || e.key === ' ') && e.target.classList?.contains('jpAmt')) { e.preventDefault(); e.target.click(); } });
+
+  /* Prep details read only from the recipe's own name and steps — never added. */
+  const FAMILY = { 'green-apple':['تفاح'], 'red-apple':['تفاح'], 'pomegranate':['رمان'], 'gold-kiwi':['كيوي'], 'golden-beet':['شمندر'], 'beet':['شمندر'], 'kale':['كرنب'], 'lemon':['ليمون','حمضيات'], 'lime':['ليم','حمضيات'], 'orange':['برتقال','حمضيات'], 'carrot':['جزر'], 'ginger':['زنجبيل'], 'turmeric':['كركم'], 'garlic':['ثوم'], 'cucumber':['خيار'], 'parsley':['بقدونس'], 'celery':['كرفس'], 'spinach':['سبانخ'], 'melon':['شمام'], 'tomato':['طماطم'], 'cabbage':['ملفوف'], 'red-cabbage':['ملفوف'], 'pineapple':['أناناس'], 'watermelon':['رقي'], 'mint':['نعناع'], 'daikon':['فجل'], 'parsnip':['جزر أبيض'] };
+  const bare = t => String(t || '').replace(/[\u064B-\u0652\u0640]/g, '');
+  const TAGS = { wash:['غسل','Wash'], peel:['تقشير','Peel'], whole:['بقشره','Skin on'], trim:['إزالة','Trim'], cut:['تقطيع','Cut'], arils:['حبوب','Arils'] };
+  function prepTags(r) {
+    const ings = r.ingredients.map(i => { const slug = iconFor(i[0][0]); return { slug, name: i[0][0], keys: FAMILY[slug] || [], tags: new Set(/مقشر/.test(bare(i[0][0])) ? ['peel'] : []) }; });
+    const has = (cl, k) => new RegExp('(^|[\\sو])(ب|ل)?(ال)?' + k + '(?=$|[\\s.،؛:]|ه|ها)').test(cl);
+    (r.steps || []).forEach(st => {
+      let prev = [];
+      bare(st[0] || st).split(/[.،؛]|\s+(?=و(?:اغسل|قش|قط|أزل|افصل))/).forEach(raw => {
+        const cl = raw.trim().replace(/^و/, ''); if (!cl) return;
+        let who = ings.filter(x => x.keys.some(k => has(cl, k)));
+        if (/^اغسل\s+(ال)?مكونات/.test(cl)) who = ings;
+        if (!who.length) who = prev;
+        const v = [];
+        if (/^اغسل/.test(cl)) v.push('wash');
+        if (/كما هو|بقشره/.test(cl)) v.push('whole');
+        else if (/^قشر/.test(cl)) v.push('peel');
+        if (/^أزل/.test(cl)) v.push('trim');
+        if (/^قطع/.test(cl) || /\sوقطع/.test(' ' + cl)) v.push('cut');
+        if (/^افصل حبوب/.test(cl)) v.push('arils');
+        who.forEach(x => v.forEach(t => x.tags.add(t)));
+        ings.forEach(x => x.keys.forEach(k => { if (new RegExp('(ال)?' + k + '\\s+المقشر').test(cl)) x.tags.add('peel'); }));
+        if (/^(اغسل|قشر|أزل|قطع|افصل|استخدم)/.test(cl) || who.length) prev = who;
+      });
+    });
+    return ings.map(x => ['wash','peel','whole','trim','cut','arils'].filter(t => x.tags.has(t) && !(t === 'peel' && x.tags.has('whole')) && !(t === 'arils' && /حبوب/.test(x.name))));
+  }
 
   let guests = 1;
   const mineKey = id => 'mj-juice-mine-' + id;
@@ -58,17 +151,25 @@
   function enhanceIngredients(r) {
     const rows = [...document.querySelectorAll('.iceIngredients .iceIngredientRow')];
     const mine = read(mineKey(r.id), null);
+    const tags = prepTags(r);
+    document.querySelectorAll('.jpMeas').forEach(x => x.remove());
     rows.forEach((row, j) => {
       const label = row.querySelector('label'), b = row.querySelector('b');
       const nameAr = (r.ingredients[j] && r.ingredients[j][0][0]) || label.textContent;
       const ic = iconFor(nameAr);
       if (ic && !row.querySelector('.jpIcon')) label.insertAdjacentHTML('afterbegin', `<span class="jpIcon" aria-hidden="true"><span style="background-image:url(${ROOT}${ic}.webp)"></span></span>`);
+      if (!row.querySelector('.jpPrep') && tags[j] && tags[j].length) {
+        const txt = [...label.childNodes].filter(n => (n.nodeType === 3 && n.textContent.trim()) || (n.nodeType === 1 && n.tagName === 'SPAN' && !n.className));
+        const nm = document.createElement('span'); nm.className = 'jpName'; label.appendChild(nm);
+        txt.forEach(n => { const t = document.createElement('span'); t.className = 'jpNameT'; t.textContent = n.textContent; n.remove(); nm.appendChild(t); });
+        nm.insertAdjacentHTML('beforeend', `<span class="jpPrep">${tags[j].map(t => `<span>${svg(t,13)}${L(TAGS[t])}</span>`).join('')}</span>`);
+      }
       if (!b) return;
       if (!b.dataset.base) b.dataset.base = b.textContent;
       const a = parseAmt(b.dataset.base);
       if (!a) return;
       const own = mine && mine.amounts && mine.amounts[j] != null ? mine.amounts[j] : null;
-      b.innerHTML = (own != null && own !== a.n ? `<s class="jpWas">${fmtN(a.n * guests)}</s>` : '') + amtHTML((own ?? a.n) * guests, a.u);
+      b.innerHTML = (own != null && own !== a.n ? `<s class="jpWas">${fmtN(a.n * guests)}</s>` : '') + amtHTML((own ?? a.n) * guests, a.u, ic);
       b.classList.add('jpAmtCell');
     });
   }
@@ -131,13 +232,13 @@
         rec.ingredients.forEach((ing, j) => { const a = am[j]; if (!a) return; const name = L(ing[0]).replace(/^عصير\s+/, '').replace(/\s*juice$/i,''); const key = name + '|' + a.u; const t = totals.get(key) || { name, u: a.u, n: 0, ar: ing[0][0] }; t.n += a.n * cups; totals.set(key, t); });
       });
       const recs = Object.entries(list.items).map(([id, c]) => { const rec = D.recipes.find(x => x.id === id); return rec ? `<span class="jpChip">${esc(L(rec.title))} × ${c}<button type="button" data-rm="${id}" aria-label="${T('إزالة','Remove')}">${svg('x',12)}</button></span>` : ''; }).join('');
-      const rows = [...totals.values()].map(t => { const ic = iconFor(t.ar), k = t.name + t.u; return `<label class="jpShopRow"><input type="checkbox" data-done="${esc(k)}" ${list.done[k] ? 'checked' : ''}>${ic ? `<span class="jpIcon sm"><span style="background-image:url(${ROOT}${ic}.webp)"></span></span>` : ''}<span class="nm">${esc(t.name)}</span>${amtHTML(t.n, t.u)}</label>`; }).join('');
+      const rows = [...totals.values()].map(t => { const ic = iconFor(t.ar), k = t.name + t.u; return `<label class="jpShopRow"><input type="checkbox" data-done="${esc(k)}" ${list.done[k] ? 'checked' : ''}>${ic ? `<span class="jpIcon sm"><span style="background-image:url(${ROOT}${ic}.webp)"></span></span>` : ''}<span class="nm">${esc(t.name)}</span>${amtHTML(t.n, t.u, ic)}</label>`; }).join('');
       const p = panel(head(T('قائمة التسوق','Shopping list'), T('اختر الوصفات وعدد الأكواب','Pick recipes and glasses')) +
         `<div class="jpChips">${recs}</div><div class="jpShop">${rows || `<p class="jpEmpty">${T('ما فيه مقادير منشورة لهذي الوصفات.','No published amounts for these recipes.')}</p>`}</div><p class="jpHint">${svg('store',15)} ${T('الأساسيات من الجمعية · النادرة من مركز سلطان','Staples at the co-op · rarer items at Sultan Center')}</p><div class="jpNav"><button type="button" data-clear>${T('مسح القائمة','Clear list')}</button><button type="button" class="pri" data-copy>${svg('copy',16)}${T('نسخ القائمة','Copy list')}</button></div>`, btn);
       p.querySelectorAll('[data-rm]').forEach(b => b.onclick = () => { delete list.items[b.dataset.rm]; write(shopKey, list); draw(); });
       p.querySelectorAll('[data-done]').forEach(c => c.onchange = () => { list.done[c.dataset.done] = c.checked; write(shopKey, list); });
       p.querySelector('[data-clear]').onclick = () => { list.items = {}; list.done = {}; write(shopKey, list); draw(); };
-      p.querySelector('[data-copy]').onclick = async e => { const txt = [...totals.values()].map(t => `${t.name}: ${fmtU(t.n)} ${unitWord(t.u)}`).join('\n'); try { await navigator.clipboard.writeText(txt); e.currentTarget.lastChild.textContent = T('تم النسخ','Copied'); } catch {} };
+      p.querySelector('[data-copy]').onclick = async e => { const txt = [...totals.values()].map(t => { const h = t.u === 'g' ? hint(iconFor(t.ar), t.n, t.u) : ''; return `${t.name}: ${fmtU(t.n)} ${unitWord(t.u)}${h ? ` (${h})` : ''}`; }).join('\n'); try { await navigator.clipboard.writeText(txt); e.currentTarget.lastChild.textContent = T('تم النسخ','Copied'); } catch {} };
     };
     draw();
   }

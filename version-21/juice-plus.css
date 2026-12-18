@@ -10,7 +10,6 @@
 .juiceExperience .jpAmt small{font-size:12px;font-weight:500;color:#9c8c72}
 .juiceExperience .jpAmt{cursor:pointer;border-radius:8px;padding:2px 4px;margin:-2px -4px}
 .juiceExperience .jpAmt:hover{background:rgba(201,168,106,.08)}
-.juiceExperience .jpAmt i{font-style:normal;font-size:11.5px;font-weight:500;color:#7d6f58;padding-inline-start:8px;margin-inline-start:4px;border-inline-start:1px solid #2e261a}
 .juiceExperience .jpWas{font-size:12px;color:#7d6f58}
 @media (prefers-reduced-motion:no-preference){.juiceExperience .jpIcon{animation:jpIn .5s ease-out both}@keyframes jpIn{from{opacity:0;transform:translateY(4px) scale(.96)}to{opacity:1;transform:none}}}
 
@@ -58,3 +57,29 @@
 .jpMineRow input{width:76px;min-height:38px;border:1px solid #4e402b;border-radius:8px;background:#0b0a08;color:#edcf9d;font:600 16px Cairo,sans-serif;text-align:center}
 .jpMineRow small{font-size:12px;color:#9c8c72}
 .jpPanel textarea{width:100%;margin-top:12px;border:1px solid #4e402b;border-radius:10px;background:#0b0a08;color:#f6eee1;font:16px/1.6 Cairo,sans-serif;padding:8px 10px;resize:vertical}
+
+/* 22.0.2 · studied measures + prep details */
+.juiceExperience .jpAmt{flex-wrap:wrap;justify-content:flex-end;row-gap:0}
+.juiceExperience .jpAmt i{flex-basis:100%;text-align:end;font-style:normal;font-size:11.5px;font-weight:500;color:#8f7f64;line-height:1.5}
+.juiceExperience .jpAmt i{order:3}
+.juiceExperience .jpMeasIc{order:2;display:inline-grid;place-items:center;width:22px;height:22px;margin-inline-start:4px;border-radius:50%;color:#a88b5c;border:1px solid #3a2f20;align-self:center}
+.juiceExperience .jpAmt[aria-expanded="true"] .jpMeasIc{background:#d9bd8b;color:#17120b;border-color:#d9bd8b}
+.juiceExperience .jpName{display:flex;flex-direction:column;gap:5px;min-width:0}
+.juiceExperience .jpPrep{display:flex;flex-wrap:wrap;gap:5px}
+.juiceExperience .jpPrep>span{display:inline-flex;align-items:center;gap:4px;font:500 11px/1 Cairo,sans-serif;color:#b39a72;background:rgba(201,168,106,.07);border:1px solid #33291c;border-radius:20px;padding:4px 8px 4px 9px}
+.juiceExperience .jpPrep svg{color:#c9a86a;flex:none}
+.juiceExperience .jpMeas{margin:2px 0 14px;padding:12px;border:1px solid #3a2f20;border-radius:12px;background:linear-gradient(180deg,#19150f,#131009);animation:jpIn .22s ease}
+@keyframes jpIn{from{opacity:0;transform:translateY(-4px)}to{opacity:1;transform:none}}
+@media(prefers-reduced-motion:reduce){.juiceExperience .jpMeas{animation:none}}
+.juiceExperience .jpMeasGrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(96px,1fr));gap:8px}
+.juiceExperience .jpMeasCard{display:grid;grid-template-columns:auto 1fr;grid-template-areas:"ic t" "v v" "s s";align-items:center;column-gap:7px;row-gap:3px;padding:10px 11px;border:1px solid #2e261a;border-radius:10px;background:#16120c}
+.juiceExperience .jpMeasCard.ref{border-color:#7a6440;background:#1d170e}
+.juiceExperience .jpMeasCard .ic{grid-area:ic;color:#d4b47e;display:grid}
+.juiceExperience .jpMeasCard small{grid-area:t;font:500 11.5px Cairo,sans-serif;color:#9c8c72}
+.juiceExperience .jpMeasCard b{grid-area:v;font:600 15px Cairo,sans-serif;color:#edcf9d;font-variant-numeric:tabular-nums}
+.juiceExperience .jpMeasCard em{grid-area:s;font:400 11px Cairo,sans-serif;font-style:normal;color:#7f715a;line-height:1.5}
+.juiceExperience .jpMeasNote{display:flex;gap:6px;align-items:flex-start;margin:10px 2px 0;font:400 11px/1.7 Cairo,sans-serif;color:#86775e}
+.juiceExperience .jpMeasNote svg{flex:none;margin-top:3px;color:#a88b5c}
+.juiceExperience .jpMeasNote a{color:#c9a86a;text-decoration:underline;text-underline-offset:3px}
+.juiceExperience .jpShop .jpMeas{margin:0 0 8px}
+@media print{.juiceExperience .jpMeasIc,.juiceExperience .jpMeas{display:none}}
