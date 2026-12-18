@@ -1,0 +1,11 @@
+.mjNotesBtn{position:fixed;z-index:9998;bottom:96px;left:6px;display:flex;flex-direction:column;align-items:center;gap:1px;width:48px;padding:6px 2px;font-size:10px!important;border-radius:14px;border:1px solid rgba(201,168,106,.55);background:rgba(15,13,9,.94);color:#d4b679;font:600 11px Cairo,sans-serif;cursor:pointer}
+.mjNotesBtn.on{background:#d4b679;color:#1a140a}
+.mjNotesOn,.mjNotesOn *{cursor:crosshair!important}
+.mjNotesBar{position:fixed;z-index:9998;top:10px;inset-inline:10px;display:none;align-items:center;gap:8px;padding:9px 12px;border:1px solid #d4b679;border-radius:12px;background:#17130c;color:#edcf9d;font:13px Cairo,sans-serif}
+.mjNotesOn .mjNotesBar{display:flex}
+.mjNotesBar span{flex:1}
+.mjNotesBar button,.mjPin button{min-height:34px;padding:4px 10px;border-radius:8px;border:1px solid #4e402b;background:none;color:#d4b679;font:600 12px Cairo,sans-serif;cursor:pointer!important}
+.mjPin{position:absolute;z-index:9997;width:240px;padding:8px;border:1px solid #d4b679;border-radius:10px;background:#17130c;box-shadow:0 10px 30px rgba(0,0,0,.6);cursor:auto!important}
+.mjPin textarea{width:100%;min-height:72px;border:1px solid #4e402b;border-radius:7px;background:#0d0b07;color:#f6eee1;font:16px/1.5 Cairo,sans-serif;padding:6px;cursor:text!important}
+.mjPin .row{display:flex;justify-content:space-between;margin-top:6px}
+.mjPin .dot{position:absolute;top:-9px;inset-inline-start:-9px;width:20px;height:20px;border-radius:99px;background:#d4b679;color:#1a140a;font:700 11px Cairo;display:grid;place-items:center}
