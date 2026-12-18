@@ -52,6 +52,71 @@ html body #app .iceExperience>.categorySwitcher{grid-template-columns:none!impor
 #app .juiceExperience .juiceDetailAward.isWinner{background:linear-gradient(120deg,#553e16,#241a0b);border-color:#dfb95e;color:#ffe4a0;box-shadow:0 0 24px rgba(211,166,75,.14)}
 @media(max-width:560px){#app .juiceExperience .juiceAwardBadge{top:9px;right:9px;max-width:91%;font-size:10px;padding:6px 9px}}
 
+/* The Press / editorial recipe atelier refinement */
+#app .juiceExperience .juiceMixer{max-width:1240px;margin:0 auto 46px;padding:clamp(22px,3.4vw,44px);border-radius:4px;border:1px solid rgba(201,168,106,.34);background:radial-gradient(ellipse at 12% 0%,rgba(121,83,30,.2),transparent 44%),linear-gradient(135deg,#15120d,#0c0b09 72%);box-shadow:0 24px 70px #0006}
+#app .juiceExperience .juiceMixerHead{display:grid;grid-template-columns:minmax(0,1fr) minmax(260px,.75fr);column-gap:32px;align-items:end;margin-bottom:25px;padding-bottom:22px;border-bottom:1px solid rgba(201,168,106,.2)}
+#app .juiceExperience .juiceMixerHead .iceKicker{grid-column:1/-1;font-size:9px;letter-spacing:.22em}
+#app .juiceExperience .juiceMixerHead h2{margin:7px 0 0;font-size:clamp(27px,3vw,38px);font-weight:500}
+#app .juiceExperience .juiceMixerHead p{align-self:end;max-width:44ch;font-size:13px;line-height:1.9}
+.juiceMixQuick{display:flex;align-items:center;gap:9px;flex-wrap:wrap;margin:0 0 23px}
+.juiceMixQuick>span,.juiceCollectionFilters>span{margin-inline-end:5px;color:#aa987b;font-size:10px;letter-spacing:.12em;font-weight:700}
+.juiceMixQuick button{min-height:38px;padding:8px 14px;border:1px solid #493b27;border-radius:3px;background:#11100d;color:#d9c9ab;font:inherit;font-size:12px;cursor:pointer;transition:.2s}
+.juiceMixQuick button:hover,.juiceMixQuick button[aria-pressed=true]{border-color:#d0ad69;background:linear-gradient(115deg,#443318,#20190e);color:#f7e5bd}
+.juiceMixSteps{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:16px}
+#app .juiceExperience .juiceMixField{grid-column:auto;padding:18px;border:1px solid #30291f;border-radius:3px;background:rgba(4,4,3,.38)}
+#app .juiceExperience .juiceMixField legend{display:flex;align-items:center;gap:10px;width:100%;margin-bottom:14px;color:#f0e4ce}
+.juiceMixField legend>b,.juiceMixAmount>span>b{display:grid;place-items:center;width:27px;height:27px;flex:none;border:1px solid #806741;border-radius:50%;color:#e2c382;font:12px Georgia,serif}
+.juiceMixField legend>span{font-size:14px;font-weight:700}
+.juiceMixField legend>small{margin-inline-start:auto;color:#a99a83;font-size:10px}
+#app .juiceExperience .juiceMixTasteGrid{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+#app .juiceExperience .juiceMixTaste span{min-height:50px;justify-content:flex-start;padding-inline:13px;border-radius:3px;background:#100f0c;font-size:13px}
+#app .juiceExperience .juiceMixTaste span:before{content:"";display:inline-block;width:6px;height:6px;margin-inline-end:8px;border:1px solid #9d7e48;border-radius:50%;background:#5f4822}
+#app .juiceExperience .juiceMixIngredients{grid-template-columns:repeat(4,minmax(0,1fr));gap:7px}
+#app .juiceExperience .juiceMixItem span{position:relative;min-height:49px;justify-content:space-between;padding:8px 11px;border-radius:3px;font-size:12px}
+#app .juiceExperience .juiceMixItem span i{display:block;width:8px;height:8px;border:1px solid #8f7549;border-radius:50%;background:#211a10}
+#app .juiceExperience .juiceMixItem input:checked+span i{background:#e0bf7a;box-shadow:0 0 10px #d8b56680}
+.juiceMixAmountStep{grid-column:1/-1;display:grid;grid-template-columns:minmax(200px,1fr) auto auto;align-items:center;gap:16px;padding:16px 18px;border:1px solid #30291f;background:rgba(4,4,3,.38)}
+#app .juiceExperience .juiceMixAmount{display:flex;align-items:center;gap:12px}
+#app .juiceExperience .juiceMixAmount>span:first-child{display:flex;align-items:center;gap:10px;margin:0;color:#f0e4ce;font-size:14px;font-weight:700}
+#app .juiceExperience .juiceMixAmountInput{width:150px;max-width:100%;border-radius:3px}
+.juiceMixYieldPresets{display:flex;gap:6px}
+.juiceMixYieldPresets button{width:53px;height:39px;border:1px solid #403521;background:#11100d;color:#c9b995;font:inherit;font-size:12px;cursor:pointer}
+.juiceMixYieldPresets button.active{border-color:#d0ad69;background:#332613;color:#ffedc9}
+.juiceMixAmountStep>small{color:#9e917b;font-size:10px;text-align:end}
+#app .juiceExperience .juiceMixLive{margin-top:16px;padding:0;border:1px solid rgba(201,168,106,.38);border-radius:3px;background:linear-gradient(110deg,rgba(34,26,14,.82),rgba(9,9,7,.9))}
+#app .juiceExperience .juiceMixLiveEmpty{display:grid;grid-template-columns:40px 1fr;align-items:center;gap:0 13px;min-height:92px;padding:18px 22px}
+.juiceMixLiveEmpty>span{grid-row:span 2;color:#d9b66d;font-size:25px}
+.juiceMixLiveEmpty>b{color:#ead7b2;font-size:15px}
+.juiceMixLiveEmpty>p{margin:4px 0 0;color:#aa9d87;font-size:12px;line-height:1.8}
+#app .juiceExperience .juiceMixResultTop{padding-bottom:13px}
+#app .juiceExperience .juiceMixAmounts{grid-template-columns:repeat(4,minmax(0,1fr));gap:0 18px;margin:10px 0 16px}
+#app .juiceExperience .juiceMixAmounts li{border-bottom-color:#ffffff14}
+#app .juiceExperience .juiceMixDisclaimer{max-width:100ch;margin-top:13px;font-size:10px;color:#9e917b}
+#app .juiceExperience .juiceSmartFilterDock{display:grid;gap:12px;margin-block:25px 17px!important;padding:17px 18px;border-block:1px solid rgba(201,168,106,.24);background:linear-gradient(90deg,rgba(18,15,10,.86),rgba(8,8,7,.56))}
+.juiceCollectionFilters>div{display:flex;gap:7px;flex-wrap:wrap;margin-top:8px}
+.juiceCollectionFilters button{min-height:39px;padding:8px 13px;border:1px solid #403521;border-radius:2px;background:#0e0d0a;color:#c9baa0;font:inherit;font-size:12px;cursor:pointer;transition:.18s}
+.juiceCollectionFilters button.active{border-color:#c9a86a;background:linear-gradient(115deg,#55401f,#21190e);color:#ffe9bc}
+.juiceCollectionFilters button small{margin-inline-start:5px;color:#b5a17d}
+.juiceSmartFilterDock .hfMain{gap:8px}
+.juiceSmartFilterDock .hfFacet>summary,.juiceSmartFilterDock .hfMore>summary{min-height:42px;border-radius:2px}
+.juiceSmartFilterDock .hfExtra{z-index:50}
+#app .juiceExperience .iceSectionHead{max-width:1240px;margin:0 auto 25px;padding-top:30px}
+#app .juiceExperience .iceSectionHead h2{font-size:clamp(30px,4vw,44px);font-weight:600}
+#app .juiceExperience .iceSectionHead>p{max-width:62ch;font-size:14px;line-height:1.9}
+#app .juiceExperience .ucRecipeImage{aspect-ratio:1.43/1;background:#17130e}
+#app .juiceExperience .ucRecipeImage>img{transition:transform .65s cubic-bezier(.2,.7,.2,1),filter .35s}
+#app .juiceExperience .iceCardLink:hover .ucRecipeImage>img{transform:scale(1.035)}
+#app .juiceExperience .iceCard{overflow:hidden;border:1px solid rgba(201,168,106,.18);border-radius:4px;background:linear-gradient(180deg,#14110d,#0c0b09);transition:border-color .2s,transform .25s}
+#app .juiceExperience .iceCard:hover{border-color:rgba(201,168,106,.6);transform:translateY(-3px)}
+#app .juiceExperience .iceCardLink{grid-template-columns:1fr}
+#app .juiceExperience .ucCard .productBody{padding:18px 19px 16px}
+#app .juiceExperience .ucCard .ucTitle{min-height:0;margin:3px 0 10px;font-size:22px;line-height:1.5}
+#app .juiceExperience .juiceAwardBadge{max-width:calc(100% - 28px);border-radius:2px;font-size:11px}
+#app .juiceExperience .iceTools{align-items:center;gap:9px;margin:15px 0 10px}
+#app .juiceExperience .iceListHead{padding:9px 0;border-bottom:1px solid #31291d}
+@media(max-width:760px){#app .juiceExperience .juiceMixerHead{grid-template-columns:1fr;gap:8px}#app .juiceExperience .juiceMixerHead p{max-width:none}.juiceMixSteps{grid-template-columns:1fr}.juiceMixAmountStep{grid-column:auto;grid-template-columns:1fr auto;gap:12px}.juiceMixAmountStep>small{grid-column:1/-1;text-align:start}.juiceMixYieldPresets{justify-content:flex-end}.juiceMixYieldPresets button{width:46px}#app .juiceExperience .juiceMixIngredients{grid-template-columns:repeat(2,minmax(0,1fr))}#app .juiceExperience .juiceMixAmounts{grid-template-columns:repeat(2,minmax(0,1fr))}.juiceCollectionFilters>div{flex-wrap:nowrap;overflow-x:auto;padding-bottom:5px;scrollbar-width:thin}.juiceCollectionFilters button{white-space:nowrap}#app .juiceExperience .iceGrid{gap:15px!important}}
+@media(max-width:520px){#app .juiceExperience .juiceMixer{margin-inline:14px;padding:19px 14px}#app .juiceExperience .juiceMixerHead h2{font-size:25px}.juiceMixQuick{gap:6px}.juiceMixQuick>span{width:100%;margin-bottom:3px}.juiceMixQuick button{flex:1 1 calc(50% - 6px);font-size:11px;padding:7px 8px}#app .juiceExperience .juiceMixField{padding:13px}#app .juiceExperience .juiceMixTaste span{min-height:44px;font-size:12px}#app .juiceExperience .juiceMixItem span{min-height:44px;padding:7px 9px;font-size:12px}.juiceMixAmountStep{padding:13px;grid-template-columns:1fr}.juiceMixYieldPresets{justify-content:flex-start}.juiceMixAmountStep>small{grid-column:auto}.juiceCollectionFilters>span{font-size:9px}.juiceSmartFilterDock .hfMain{display:flex;flex-wrap:wrap}.juiceSmartFilterDock .hfFacet{flex:1 1 calc(50% - 5px);max-width:none}.juiceSmartFilterDock .hfMore{flex:1 1 100%}.juiceSmartFilterDock .hfExtra{width:calc(100vw - 36px);inset-inline-start:0;inset-inline-end:auto}.juiceSmartFilterDock .hfPopover{z-index:60}#app .juiceExperience .ucCard .productBody{padding:15px}.juiceMixLiveEmpty>p{font-size:11px}}
+
 #app .juiceExperience .iceJuiceDetailImage{position:relative}
 #app .juiceExperience .iceJuiceDetailImage>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
 

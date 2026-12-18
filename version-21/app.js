@@ -217,7 +217,7 @@
       })
       .join("");
     const iceCard=`<article class="categoryCard iceHomeCard" tabindex="0" role="button" data-go="/icecream"><img src="assets/ice-category-approved.webp" alt="${esc(t("Ice Cream","الآيسكريم"))}" loading="lazy"><div class="cardCopy"><h3>${esc(t("Ice Cream","الآيسكريم"))}</h3></div></article>`;
-    const juiceCard=`<article class="categoryCard juiceHomeCard" tabindex="0" role="button" data-go="/juice"><img src="version-21/assets/juice-banner.webp?rev=21.3.8" alt="${esc(t("Fresh juice with Kuvings AUTO10S","عصائر طازجة بعصارة كوفينغز"))}" loading="lazy"><div class="cardGlow" aria-hidden="true"></div><div class="cardCopy"><div class="eyebrow">KUVINGS AUTO10S</div><h3>${esc(t("The Press","المعصرة"))}</h3><p>${esc(t("Recipes for your machine.","وصفات على مقاس عصارتك."))}</p></div></article>`;
+    const juiceCard=`<article class="categoryCard juiceHomeCard" tabindex="0" role="button" data-go="/juice"><img src="version-21/assets/juice-banner-press-v4.webp?rev=21.4.0" alt="${esc(t("Fresh juice with Kuvings AUTO10S","عصائر طازجة بعصارة كوفينغز"))}" loading="lazy"><div class="cardGlow" aria-hidden="true"></div><div class="cardCopy"><div class="eyebrow">KUVINGS AUTO10S</div><h3>${esc(t("The Press","المعصرة"))}</h3><p>${esc(t("Recipes for your machine.","وصفات على مقاس عصارتك."))}</p></div></article>`;
     const moods = ["morning", "evening", "caffeine", "caffeinefree", "iced"]
       .map((k) => {
         const m = tagMeta[k];
