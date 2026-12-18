@@ -82,3 +82,18 @@
 .mjOrder li.on .mjGo{background:none;border:1px solid #5d4a2e;color:#c9a86a;font-weight:500}
 .mjActs a{display:flex;justify-content:center;align-items:center;gap:8px;min-height:46px;border-radius:3px;text-decoration:none;font:700 13.5px Cairo,sans-serif}
 .mjActs a.pri{background:linear-gradient(180deg,#e8cf9e,#c9a86a);color:#17120b;box-shadow:0 8px 24px rgba(201,168,106,.25)}
+/* 22.3.3 · delivery address step */
+.mjAddr{list-style:none;margin:0 0 10px;padding:0;display:grid;gap:8px}
+.mjAddr button{width:100%;display:flex;align-items:center;gap:12px;padding:13px 14px;border:1px solid #2e261a;border-radius:12px;background:linear-gradient(180deg,#17130d,#110e09);color:#e9dcc2;text-align:start;font:500 14px Cairo,sans-serif;cursor:pointer}
+.mjAddr button>svg{color:#c9a86a;flex:none}.mjAddr span{flex:1;display:flex;flex-direction:column}.mjAddr b{font-weight:700}.mjAddr small{color:#9c8a6a;font-size:12px}
+.mjAddr em{font:600 11px Cairo,sans-serif;font-style:normal;color:#17120b;background:#c9a86a;border-radius:20px;padding:2px 9px}
+.mjAddr i{width:24px;height:24px;border-radius:50%;border:1.5px solid #5d4a2e;display:grid;place-items:center;color:transparent;flex:none}
+.mjAddr button[aria-pressed=true]{border-color:#c9a86a;box-shadow:0 0 0 1px #c9a86a inset}.mjAddr button[aria-pressed=true] i{background:#d9bd8b;border-color:#d9bd8b;color:#17120b}
+.mjAddrPlus{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;min-height:44px;margin:0 0 12px;border:1px dashed #5d4a2e;border-radius:12px;background:none;color:#c9a86a;font:600 13px Cairo,sans-serif;cursor:pointer}
+.mjAddrNew{display:grid;gap:10px;margin:0 0 12px;padding:12px;border:1px solid #2e261a;border-radius:12px;background:#120f0a}
+.mjAddrNew label{display:grid;gap:5px;font:600 12px Cairo,sans-serif;color:#9c8a6a}
+.mjAddrNew input{appearance:none;width:100%;box-sizing:border-box;min-height:42px;padding:0 12px;border:1px solid #3a3020;border-radius:10px;background:#0c0a07;color:#efe3cb;font:500 14px Cairo,sans-serif}
+.mjAddrNew div{display:flex;gap:8px}.mjAddrNew div button{flex:1;min-height:42px;border-radius:3px;border:1px solid #5d4a2e;background:none;color:#c9a86a;font:600 13px Cairo,sans-serif;display:flex;align-items:center;justify-content:center;gap:6px;cursor:pointer}
+.mjAddrNew div button.pri{background:linear-gradient(180deg,#e8cf9e,#c9a86a);color:#17120b;border:0}
+.mjTo{display:inline-flex;align-items:center;gap:7px;margin-top:8px;padding:6px 11px;border:1px solid #3a3020;border-radius:20px;background:#15110b;color:#cdbb98;font:500 12.5px Cairo,sans-serif;cursor:pointer}
+.mjTo svg{color:#c9a86a}.mjTo b{color:#efe3cb}.mjTo u{color:#c9a86a;text-decoration:none;font-weight:700;margin-inline-start:4px}
