@@ -18,6 +18,31 @@
     ['شمندر','beet'],['جزر','carrot'],['كرفس','celery'],['ثوم','garlic'],['رقي','watermelon'],['كيوي','kiwi'],['نعناع','mint'],['ملح','salt'],
     ['فراولة','strawberry'],['خيار','cucumber'],['بقدونس','parsley'],['سبانخ','spinach'],['شمام','melon'],['طماطم','tomato'],['ملفوف','cabbage'],['تفاح','red-apple']
   ];
+  /* Loading order from the AUTO10S card «Quick Guide to Layering Ingredients»: 01 leafy → 02 soft → 03 semi-hard → 04 hard.
+     The card names kale, spinach · orange, grapefruit · apple, celery · carrot, beet; other produce is placed by texture. */
+  const LAYERS = [['ورقيات','Leafy'],['طري','Soft'],['نص قاسي','Semi-hard'],['قاسي','Hard']];
+  const LAYER_OF = { 'spinach':1,'kale':1,'beet-greens':1,'parsley':1,'mint':1,'cabbage':1,'red-cabbage':1,
+    'orange':2,'lemon':2,'lime':2,'pomegranate':2,'strawberry':2,'kiwi':2,'gold-kiwi':2,'pineapple':2,'watermelon':2,'melon':2,'tomato':2,'cucumber':2,
+    'green-apple':3,'red-apple':3,'celery':3,
+    'carrot':4,'beet':4,'golden-beet':4,'parsnip':4,'daikon':4,'ginger':4,'turmeric':4,'garlic':4 };
+  const CARD = ['spinach','kale','orange','green-apple','red-apple','celery','carrot','beet'];
+  const GUIDE = 'version-21/assets/kuvings-layering-guide.jpg';
+  function layerBlock(list) {
+    const by = [[], [], [], []], none = [];
+    list.forEach(x => { const l = LAYER_OF[x.slug] || ({ '~green':1, '=lemon':2, '~sweet':2, '=ginger':4 })[x.like]; (l ? by[l - 1] : none).push(x); });
+    if (!list.length) return '';
+    const guessed = list.some(x => x.slug && LAYER_OF[x.slug] && !CARD.includes(x.slug));
+    return `<div class="jpLayer"><div class="jpLayerHead"><b>${T('ترتيب التعبئة في الماكينة','Loading order')}</b><button type="button" class="jpLayerCard" data-guide aria-label="${T('دليل الماكينة','Machine guide')}"><img src="${GUIDE}" alt="" width="40" height="53" loading="lazy"><span>${T('دليل الماكينة','Guide')}</span></button></div>
+      <ol class="jpLayerSteps">${by.map((xs, i) => `<li class="${xs.length ? '' : 'off'}"><em>0${i + 1}</em><small>${T(LAYERS[i][0], LAYERS[i][1])}</small><div>${xs.map(x => `<span title="${esc(x.name)}">${x.custom || !x.slug ? `<span class="jpIcon sm jpIconC">${svg('leafx',14)}</span>` : `<span class="jpIcon sm"><span style="background-image:url(${ROOT}${x.slug}.webp)"></span></span>`}<i>${esc(x.name)}</i></span>`).join('') || '<i class="none">—</i>'}</div></li>`).join('')}</ol>
+      <p class="jpMeasNote">${svg('info',13)} ${T('حط المكونات بهالترتيب من ٠١ إلى ٠٤ ولا تتعدّى خط التعبئة.','Load 01 → 04 and stay below the fill line.')}${guessed ? T(' المكونات اللي مو مذكورة في الدليل مرتبة حسب قوامها.',' Items not named on the card are placed by texture.') : ''}${none.length ? T(' بدون تصنيف: ',' Unplaced: ') + none.map(x => esc(x.name)).join('، ') : ''}</p></div>`;
+  }
+  document.addEventListener('click', e => {
+    const g = e.target.closest('[data-guide]'); if (!g || document.documentElement.classList.contains('mjNotesOn')) return;
+    e.preventDefault();
+    const d = document.createElement('div'); d.className = 'jpGuide juiceExperience'; d.setAttribute('role', 'dialog'); d.setAttribute('aria-label', T('دليل ترتيب المكونات','Layering guide'));
+    d.innerHTML = `<button type="button" aria-label="${T('إغلاق','Close')}">${svg('x',20)}</button><img src="${GUIDE}" alt="${T('دليل كوفينغز لترتيب المكونات','Kuvings layering guide')}">`;
+    d.onclick = () => d.remove(); document.body.appendChild(d);
+  });
   const iconFor = arName => { const n = String(arName || ''); const hit = ICONS.find(([k]) => n.includes(k)); return hit ? hit[1] : null; };
 
   const SVG = {
@@ -283,6 +308,11 @@
     }
   });
 
+  const recipeItems = r => r.ingredients.map(i => ({ slug: iconFor(i[0][0]), name: L(i[0]).replace(/^عصير\s+/, '').replace(/\s*juice$/i, '') })).filter(x => x.slug && !['salt','spirulina'].includes(x.slug));
+  function recipeLayer(r) {
+    const box = document.querySelector('.iceIngredients'); if (!box || document.querySelector('.jpLayer')) return;
+    box.insertAdjacentHTML('afterend', layerBlock(recipeItems(r)));
+  }
   function toolbar(r) {
     const h1 = document.querySelector('.iceDetailMain h1') || document.querySelector('.iceDetail h1');
     if (!h1 || document.querySelector('.jpTools')) return;
@@ -308,13 +338,13 @@
   function prep(r, btn) {
     const steps = (r.steps || []).map(s => L(s));
     if (!steps.length) {
-      panel(head(T('وضع التحضير','Prep mode')) + `<p class="jpEmpty">${esc(L(r.methodNote || ['المصدر ما نشر خطوات تحضير لهذي الوصفة، فما نضيف خطوات من عندنا.','The source publishes no method for this recipe, so none is added.']))}</p>`, btn);
+      panel(head(T('وضع التحضير','Prep mode')) + layerBlock(recipeItems(r)) + `<p class="jpEmpty">${esc(L(r.methodNote || ['المصدر ما نشر خطوات تحضير لهذي الوصفة، فما نضيف خطوات من عندنا.','The source publishes no method for this recipe, so none is added.']))}</p>`, btn);
       return;
     }
     let i = 0; holdWake();
     const draw = () => {
       const p = panel(head(T('وضع التحضير','Prep mode'), `${svg('sun',14)} ${wake ? T('الشاشة تبقى مفتوحة','Screen stays on') : T('خطوات المصدر حرفياً','Source steps, verbatim')}`) +
-        `<div class="jpBar">${steps.map((_, k) => `<span class="${k <= i ? 'on' : ''}"></span>`).join('')}</div><div class="jpStep"><em>${i + 1}</em><small>${T(`الخطوة ${i + 1} من ${steps.length}`,`Step ${i + 1} of ${steps.length}`)}</small><p>${esc(steps[i])}</p></div><div class="jpNav"><button type="button" data-k="-1" ${i === 0 ? 'disabled' : ''}>${svg('prev',17)}${T('السابقة','Previous')}</button><button type="button" class="pri" data-k="1">${i === steps.length - 1 ? T('تم','Done') : T('التالية','Next')}${svg('next',17)}</button></div>`, btn);
+        `<div class="jpBar">${steps.map((_, k) => `<span class="${k <= i ? 'on' : ''}"></span>`).join('')}</div>${i === 0 ? layerBlock(recipeItems(r)) : ''}<div class="jpStep"><em>${i + 1}</em><small>${T(`الخطوة ${i + 1} من ${steps.length}`,`Step ${i + 1} of ${steps.length}`)}</small><p>${esc(steps[i])}</p></div><div class="jpNav"><button type="button" data-k="-1" ${i === 0 ? 'disabled' : ''}>${svg('prev',17)}${T('السابقة','Previous')}</button><button type="button" class="pri" data-k="1">${i === steps.length - 1 ? T('تم','Done') : T('التالية','Next')}${svg('next',17)}</button></div>`, btn);
       p.querySelectorAll('[data-k]').forEach(b => b.onclick = () => { const k = Number(b.dataset.k); if (i + k >= steps.length) { p.hidden = true; releaseWake(); btn.classList.remove('on'); return; } i = Math.max(0, i + k); draw(); });
     };
     draw();
@@ -521,6 +551,7 @@
       GROUPS.map(([g]) => { const its = items.filter(it => catOf(it.k) === g); return its.length ? `<small class="jpXResG">${catName(g)}</small>` + its.map(it => xRow(L(it.name), q[it.k] + T(' مل', ' ml'), it.k)).join('') : ''; }).join('') +
       (hint.length ? '<p>' + T('لذوقك جرّب إضافة ', 'Try adding ') + hint.map(k => L(BUILT[k])).join(' + ') + '</p>' : '') +
       (extra.length ? `<p class="jpXNote">${svg('info',13)} ${T('المضاف محسوب بنفس قاعدة الخلاط بوزن أقرب مكوّن له: ', 'Added items use the builder rule with the weight of: ')}${esc(borrowed)}</p>` : '') +
+      layerBlock(items.map(it => BUILT[it.k] ? { slug: BIC[it.k], name: L(it.name) } : (x => ({ slug: x.custom ? null : x.slug, like: x.like, custom: x.custom, name: L(it.name) }))(getX(it.k)))) +
       '<ol style="line-height:2;padding-inline-start:22px"><li>' + T('جهّز عصير كل مكوّن بروحه. خلّ أي إضافات جافة أو فوّارة للنهاية.', 'Prepare juices separately. Add powders, salt or sparkling water last.') + '</li><li>' + T('قِس كل عصير بكوب مدرّج، والكميات الصغيرة بسرنجة قياس.', 'Measure each juice in a jug, small amounts by measuring syringe.') + '</li><li>' + T('اخلط المقادير وقدّمها باردة.', 'Mix and serve chilled.') + '</li></ol>' +
       '<p style="color:#eac786;font-size:14px"><a href="https://kuvings-europe.com/products/auto10s" target="_blank" rel="noopener" style="color:inherit">AUTO10S ↗</a> · ' + T('حاوية المكونات 3 لتر. لا تتعدّى علامة التعبئة، وقسّم الكمية إذا زادت.', '3 L hopper. Stay below the fill mark and split larger batches.') + '</p>';
   }
@@ -531,7 +562,7 @@
       BASE.render(context, id);
       guests = 1; releaseWake();
       const r = D.recipes.find(x => x.id === id);
-      if (r) { toolbar(r); enhanceIngredients(r); }
+      if (r) { toolbar(r); enhanceIngredients(r); recipeLayer(r); }
       if (document.querySelector('.juiceMixer')) mixer();
     }
   };

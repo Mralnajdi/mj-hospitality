@@ -200,3 +200,24 @@
 #app .juiceExperience .juiceMixItem span.jpIcon{display:inline-block;position:relative;border-radius:999px;background:radial-gradient(circle at 50% 60%,rgba(212,182,121,.16),transparent 66%)}
 #app .juiceExperience .juiceMixItem span.jpIcon>span{position:absolute;inset:0;display:block;border-radius:0;background-color:transparent;background-position:center;background-size:112%;background-repeat:no-repeat}
 #app .juiceExperience .juiceMixItem span.jpIconC{display:inline-grid;place-items:center;background:#241c11;border:1px solid #5d4a2e}
+/* 22.0.9 · loading order from the machine card */
+.juiceExperience .jpLayer{margin:16px 0;padding:14px;border:1px solid #3a2f20;border-radius:12px;background:linear-gradient(180deg,#18140d,#110e09)}
+.juiceExperience .jpLayerHead{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:10px}
+.juiceExperience .jpLayerHead b{font:600 14px Cairo,sans-serif;color:#edcf9d}
+.juiceExperience .jpLayerCard{display:inline-flex;align-items:center;gap:7px;padding:3px 10px 3px 4px;border:1px solid #4a3c28;border-radius:8px;background:#16120c;color:#c9a86a;font:500 11.5px Cairo,sans-serif;cursor:zoom-in}
+.juiceExperience .jpLayerCard img{width:24px;height:32px;object-fit:cover;border-radius:4px;display:block}
+.juiceExperience .jpLayerSteps{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;counter-reset:none}
+.juiceExperience .jpLayerSteps li{display:grid;grid-template-rows:auto auto 1fr;gap:4px;padding:9px 8px;border:1px solid #2e261a;border-radius:10px;background:#16120c;min-width:0}
+.juiceExperience .jpLayerSteps li.off{opacity:.42}
+.juiceExperience .jpLayerSteps em{font:600 15px Cairo,sans-serif;font-style:normal;color:#d9bd8b;line-height:1}
+.juiceExperience .jpLayerSteps small{font:500 11px Cairo,sans-serif;color:#9c8c72}
+.juiceExperience .jpLayerSteps li>div{display:flex;flex-direction:column;gap:5px}
+.juiceExperience .jpLayerSteps li>div>span{display:flex;align-items:center;gap:6px;min-width:0}
+.juiceExperience .jpLayerSteps .jpIcon.sm{width:24px;height:24px;margin:0}
+.juiceExperience .jpLayerSteps i{font:500 11.5px Cairo,sans-serif;font-style:normal;color:#e3cfa9;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.juiceExperience .jpLayerSteps i.none{color:#5f5444}
+.jpGuide{position:fixed;inset:0;z-index:9999;display:grid;place-items:center;background:rgba(6,5,3,.9);padding:20px;cursor:zoom-out}
+.jpGuide img{max-width:min(92vw,620px);max-height:88vh;border-radius:12px;box-shadow:0 20px 60px #000}
+.jpGuide button{position:absolute;top:16px;inset-inline-end:16px;width:40px;height:40px;border-radius:50%;border:1px solid #6b5838;background:#16120c;color:#edcf9d;display:grid;place-items:center;cursor:pointer}
+@media(max-width:520px){.juiceExperience .jpLayerSteps{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media print{.jpGuide,.juiceExperience .jpLayerCard{display:none}}
