@@ -136,7 +136,7 @@
 .juiceExperience .jpXTabs button{flex:none;display:inline-flex;align-items:center;gap:5px;padding:6px 11px;border:1px solid #3a2f20;border-radius:20px;background:none;color:#a8977a;font:500 12px Cairo,sans-serif;cursor:pointer}
 .juiceExperience .jpXTabs button[aria-selected="true"]{background:#d9bd8b;border-color:#d9bd8b;color:#17120b}
 .juiceExperience .jpXTabs button[aria-selected="true"] em{background:#17120b;color:#d9bd8b}
-.juiceExperience .jpXGrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(118px,1fr));gap:6px;padding-top:9px;max-height:184px;overflow-y:auto}
+.juiceExperience .jpXGrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:6px;padding-top:9px;max-height:200px;overflow-y:auto}
 .juiceExperience .jpXItem{display:flex;align-items:center;gap:7px;padding:5px 8px 5px 6px;border:1px solid #2e261a;border-radius:10px;background:#19150f;color:#d8c4a0;font:500 12px Cairo,sans-serif;cursor:pointer;text-align:start;min-height:42px}
 .juiceExperience .jpXItem .jpIcon.sm{width:30px;height:30px;flex:none}
 .juiceExperience .jpXItem>span:nth-child(2){flex:1;min-width:0}
@@ -161,3 +161,19 @@
 .juiceExperience .jpXAdd{border-style:solid}
 .juiceExperience .jpXChip{border-radius:3px;border-color:#5d4a2e;background:#1a150d}
 .juiceExperience .jpXChip .jpIcon.sm{border-radius:2px}
+/* 22.0.6 · search + add your own */
+.juiceExperience .jpXSearch{display:flex;align-items:center;gap:8px;margin-bottom:9px;padding:0 11px;border:1px solid #4a3c28;border-radius:8px;background:#1d170e;color:#a88b5c}
+.juiceExperience .jpXSearch:focus-within{border-color:#bd9e68}
+#app .juiceExperience .jpXSearch input{flex:1;min-width:0;width:auto!important;height:auto!important;min-height:40px;margin:0;-webkit-appearance:none;appearance:none;border:0!important;background:none!important;color:#f2dcb4;font:500 13.5px Cairo,sans-serif;outline:none;cursor:text}
+.juiceExperience .jpXSearch input::placeholder{color:#7f715a}
+.juiceExperience .jpXTabs.dim{opacity:.45}
+.juiceExperience .jpXItem>span:nth-child(2){white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.juiceExperience .jpIconC{display:inline-grid!important;place-items:center;background:#241c11;border:1px solid #5d4a2e;color:#c9a86a;border-radius:50%}
+.juiceExperience .jpXNew{grid-column:1/-1;display:grid;gap:8px;padding:10px 12px;border:1px dashed #7a6440;border-radius:10px;background:#1a150d}
+.juiceExperience .jpXNew b{display:flex;align-items:center;gap:6px;font:600 13px Cairo,sans-serif;color:#edcf9d}
+.juiceExperience .jpXNew>div{display:flex;flex-wrap:wrap;gap:6px}
+.juiceExperience .jpXNew button{padding:7px 12px;border:1px solid #5d4a2e;border-radius:3px;background:#16120c;color:#e3cfa9;font:500 12px Cairo,sans-serif;cursor:pointer}
+.juiceExperience .jpXNew button:hover,.juiceExperience .jpXNew button:focus-visible{background:#d9bd8b;color:#17120b;border-color:#d9bd8b}
+.juiceExperience .jpXNew small{font:400 11px Cairo,sans-serif;color:#86775e}
+.juiceExperience .jpXEmpty{grid-column:1/-1;margin:6px 2px;font:400 12px Cairo,sans-serif;color:#86775e}
+.juiceExperience .jpXSearch input::-webkit-search-cancel-button{-webkit-appearance:none;display:none}

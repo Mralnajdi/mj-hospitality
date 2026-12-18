@@ -46,6 +46,8 @@
     spread:'<path d="M12 4v16M5 9l-2 3 2 3M19 9l2 3-2 3M3 12h6M15 12h6"/>',
     miss:'<circle cx="12" cy="12" r="8"/><path d="M6.5 17.5l11-11"/>',
     spark:'<path d="M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8zM19 16l.8 2.2L22 19l-2.2.8L19 22l-.8-2.2L16 19l2.2-.8z"/>',
+    search:'<circle cx="10.5" cy="10.5" r="6.5"/><path d="M20 20l-4.8-4.8"/>',
+    leafx:'<path d="M5 19c0-8 5-13 14-14-1 9-6 14-14 14zM5 19l7-7"/>',
     store:'<path d="M4 9l1.5-5h13L20 9M5 9v11h14V9M4 9h16"/>', plus:'<path d="M12 5v14M5 12h14"/>', minus:'<path d="M5 12h14"/>'
   };
   const svg = (n, s = 20) => `<svg width="${s}" height="${s}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${SVG[n]}</svg>`;
@@ -390,7 +392,8 @@
     ['citrus','حمضيات','Citrus',[['lime','ليم','Lime','=lemon']]],
     ['roots','جذور','Roots',[['golden-beet','شمندر ذهبي','Golden beet','beet'],['parsnip','جزر أبيض','Parsnip','carrot'],['daikon','فجل أبيض','Daikon','beet']]],
     ['greens','ورقيات وخضار','Greens',[['cucumber','خيار','Cucumber','~green'],['celery','كرفس','Celery','~green'],['spinach','سبانخ','Spinach','~green'],['kale','كرنب أجعد','Kale','~green'],['beet-greens','أوراق شمندر','Beet greens','~green'],['cabbage','ملفوف','Cabbage','~green'],['red-cabbage','ملفوف أحمر','Red cabbage','~green'],['tomato','طماطم','Tomato','carrot']]],
-    ['herbs','أعشاب ونكهات','Herbs',[['mint','نعناع','Mint','=herb'],['parsley','بقدونس','Parsley','=herb'],['garlic','ثوم','Garlic','=garlic']]]
+    ['herbs','أعشاب ونكهات','Herbs',[['mint','نعناع','Mint','=herb'],['parsley','بقدونس','Parsley','=herb'],['garlic','ثوم','Garlic','=garlic']]],
+    ['other','شي ثاني','Other',[]]
   ];
   const XALL = Object.fromEntries(XCATS.flatMap(c => c[3].map(x => [x[0], { slug:x[0], ar:x[1], en:x[2], like:x[3], cat:c[0] }])));
   const BUILT = { orange:['برتقال','Orange'], ginger:['زنجبيل','Ginger'], beet:['شمندر','Beetroot'], turmeric:['كركم','Turmeric'], carrot:['جزر','Carrot'], greenApple:['تفاح أخضر','Green apple'], lemon:['ليمون','Lemon'], pomegranate:['رمان','Pomegranate'] };
@@ -400,6 +403,27 @@
   const xKey = 'mj-mix-extra';
   let xOpen = false, xCat = 'fruit';
   const xSel = () => read(xKey, []);
+  const cKey = 'mj-mix-custom';
+  const getX = k => XALL[k] || (String(k).startsWith('c:') ? (c => c ? { slug: k, ar: c.ar, en: c.ar, like: c.like, custom: true } : null)(read(cKey, {})[k]) : null);
+  const xIcon = x => x.custom ? `<span class="jpIcon sm jpIconC">${svg('leafx',16)}</span>` : `<span class="jpIcon sm"><span style="background-image:url(${ROOT}${x.slug}.webp)"></span></span>`;
+  const norm = t => bare(t).toLowerCase().replace(/[أإآ]/g,'ا').replace(/ة/g,'ه').replace(/ى/g,'ي').replace(/^ال/,'').replace(/\s+/g,' ').trim();
+  const ROLES = [['~sweet','أساس حلو','Sweet base'],['=lemon','حامض','Sour'],['=ginger','حار','Hot'],['~green','خضار','Greens']];
+  let xq = '';
+  function xItems(sel) {
+    const q0 = norm(xq), q = q0.replace(/ه$/, '');
+    const hit = x => { const n = norm(x.ar); return n.includes(q) || n.split(' ').some(w => w.startsWith(q)) || x.en.toLowerCase().includes(q0); };
+    const BIC = { orange:'orange', ginger:'ginger', beet:'beet', turmeric:'turmeric', carrot:'carrot', greenApple:'green-apple', lemon:'lemon', pomegranate:'pomegranate' };
+    const builtHits = q ? Object.entries(BUILT).filter(([k, n]) => hit({ ar: n[0], en: n[1] })) : [];
+    const builtHTML = builtHits.map(([k, n]) => { const on = !!document.querySelector(`[data-mix-ingredient][value="${k}"]:checked`); return `<button type="button" class="jpXItem${on ? ' on' : ''}" data-x-built="${k}" aria-pressed="${on}"><span class="jpIcon sm"><span style="background-image:url(${ROOT}${BIC[k]}.webp)"></span></span><span>${T(n[0], n[1])}</span><i>${svg('plus',12)}</i></button>`; }).join('');
+    const list = q ? Object.values(XALL).filter(hit)
+      .concat(Object.keys(read(cKey, {})).map(getX).filter(x => x && hit(x)))
+      : XCATS.find(c => c[0] === xCat)[3].map(x => XALL[x[0]]).concat(xCat === 'other' ? Object.keys(read(cKey, {})).map(getX).filter(Boolean) : []);
+    let html = builtHTML + list.map(x => `<button type="button" class="jpXItem${sel.includes(x.slug) ? ' on' : ''}" data-x-item="${esc(x.slug)}" aria-pressed="${sel.includes(x.slug)}">${xIcon(x)}<span>${esc(T(x.ar, x.en))}</span><i>${svg('plus',12)}</i></button>`).join('');
+    const exact = q && (list.some(x => norm(x.ar).replace(/ه$/, '') === q) || builtHits.some(([k, n]) => norm(n[0]).replace(/ه$/, '') === q));
+    if (q && !exact) html += `<div class="jpXNew"><b>${svg('plus',14)} ${T('أضف','Add')} «${esc(xq.trim())}» ${T('كـ','as')}</b><div>${ROLES.map(([r, a, e]) => `<button type="button" data-x-new="${r}">${T(a, e)}</button>`).join('')}</div><small>${T('الدور يحدد كيف ينحسب بالخلطة','The role sets how it is measured')}</small></div>`;
+    if (!html) html = `<p class="jpXEmpty">${T('اكتب اسم المكوّن بالبحث وأضفه','Type a name in search to add it')}</p>`;
+    return html;
+  }
   function mixer() {
     const field = document.querySelector('.juiceMixIngredientsStep'); if (!field || field.querySelector('.jpX')) return;
     const grid = field.querySelector('.juiceMixIngredients');
@@ -414,30 +438,38 @@
   function drawX() {
     const host = document.querySelector('.jpX'); if (!host) return;
     const sel = xSel();
-    const chips = sel.map(k => XALL[k]).filter(Boolean).map(x => `<span class="jpXChip"><span class="jpIcon sm"><span style="background-image:url(${ROOT}${x.slug}.webp)"></span></span>${T(x.ar, x.en)}<button type="button" data-x-rm="${x.slug}" aria-label="${T('إزالة','Remove')}">${svg('x',12)}</button></span>`).join('');
-    const cat = XCATS.find(c => c[0] === xCat);
+    const chips = sel.map(getX).filter(Boolean).map(x => `<span class="jpXChip">${xIcon(x)}${esc(T(x.ar, x.en))}<button type="button" data-x-rm="${esc(x.slug)}" aria-label="${T('إزالة','Remove')}">${svg('x',12)}</button></span>`).join('');
     const wrap = document.querySelector('.jpXAddWrap');
     if (wrap) wrap.innerHTML = `<button type="button" class="jpXAct jpXAdd${xOpen ? ' on' : ''}" data-x-toggle aria-expanded="${xOpen}">${svg(xOpen ? 'x' : 'plus',16)}<span>${T('مكونات أخرى','More ingredients')}</span>${sel.length ? `<em>${sel.length}</em>` : ''}</button>`;
     host.innerHTML = (chips ? `<div class="jpXBar">${chips}</div>` : '') +
-      (xOpen ? `<div class="jpXPanel"><div class="jpXTabs" role="tablist">${XCATS.map(c => { const n = c[3].filter(x => sel.includes(x[0])).length; return `<button type="button" role="tab" aria-selected="${c[0] === xCat}" data-x-cat="${c[0]}">${T(c[1], c[2])}${n ? `<em>${n}</em>` : ''}</button>`; }).join('')}</div>` +
-      `<div class="jpXGrid">${cat[3].map(([k, a, e]) => `<button type="button" class="jpXItem${sel.includes(k) ? ' on' : ''}" data-x-item="${k}" aria-pressed="${sel.includes(k)}"><span class="jpIcon sm"><span style="background-image:url(${ROOT}${k}.webp)"></span></span><span>${T(a, e)}</span><i>${svg('plus',12)}</i></button>`).join('')}</div>` +
+      (xOpen ? `<div class="jpXPanel"><label class="jpXSearch">${svg('search',16)}<input type="search" data-x-q placeholder="${T('ابحث أو اكتب مكوّن غير موجود','Search or type a new ingredient')}" value="${esc(xq)}" enterkeyhint="search"></label><div class="jpXTabs${xq.trim() ? ' dim' : ''}" role="tablist">${XCATS.map(c => { const n = c[0] === 'other' ? sel.filter(k => String(k).startsWith('c:')).length : c[3].filter(x => sel.includes(x[0])).length; return `<button type="button" role="tab" aria-selected="${c[0] === xCat}" data-x-cat="${c[0]}">${T(c[1], c[2])}${n ? `<em>${n}</em>` : ''}</button>`; }).join('')}</div>` +
+      `<div class="jpXGrid">${xItems(sel)}</div>` +
       `<div class="jpXFoot"><small>${svg('info',13)} ${T('تختار أكثر من مكوّن، ويدخلون الحسبة مباشرة','Pick several; they join the blend at once')}</small><button type="button" data-x-toggle class="jpXDone">${T('تم','Done')}</button></div></div>` : '');
   }
   document.addEventListener('click', e => {
     const x = e.target.closest('.jpX, .jpXAddWrap'); if (!x || document.documentElement.classList.contains('mjNotesOn')) return;
-    const t = e.target.closest('[data-x-toggle],[data-x-cat],[data-x-item],[data-x-rm]'); if (!t) return;
+    const bt = e.target.closest('[data-x-built]');
+    if (bt) { e.preventDefault(); const inp = document.querySelector(`[data-mix-ingredient][value="${bt.dataset.xBuilt}"]`); if (inp) { inp.checked = !inp.checked; inp.dispatchEvent(new Event('change', { bubbles: true })); } const g = document.querySelector('.jpXGrid'); if (g) g.innerHTML = xItems(xSel()); return; }
+    const t = e.target.closest('[data-x-toggle],[data-x-cat],[data-x-item],[data-x-rm],[data-x-new]'); if (!t) return;
     e.preventDefault();
     let sel = xSel();
     if (t.dataset.xToggle !== undefined) xOpen = !xOpen;
-    if (t.dataset.xCat) xCat = t.dataset.xCat;
+    if (t.dataset.xCat) { xCat = t.dataset.xCat; xq = ''; }
+    if (t.dataset.xNew) { const name = xq.trim().slice(0, 40); if (name) { const c = read(cKey, {}); const k = 'c:' + name; c[k] = { ar: name, like: t.dataset.xNew }; write(cKey, c); if (!sel.includes(k)) sel = sel.concat(k); write(xKey, sel); xq = ''; xCat = 'other'; } }
     if (t.dataset.xItem) { const k = t.dataset.xItem; sel = sel.includes(k) ? sel.filter(v => v !== k) : sel.concat(k); write(xKey, sel); }
     if (t.dataset.xRm) { sel = sel.filter(v => v !== t.dataset.xRm); write(xKey, sel); }
     drawX(); xMix();
   });
+  document.addEventListener('input', e => {
+    const q = e.target.closest && e.target.closest('[data-x-q]'); if (!q) return;
+    xq = q.value; const g = document.querySelector('.jpXGrid'); if (g) g.innerHTML = xItems(xSel());
+    document.querySelector('.jpXTabs')?.classList.toggle('dim', !!xq.trim());
+  });
+  document.addEventListener('keydown', e => { if (e.key === 'Enter' && e.target.matches && e.target.matches('[data-x-q]')) e.preventDefault(); });
   const xRow = (n, v) => '<span style="display:flex;align-items:center;gap:7px;padding:8px 0;border-bottom:1px solid #493b27;font-size:14px;color:#fff2dc"><input type="checkbox" style="accent-color:#cfab65">' + esc(n) + '<strong style="margin-inline-start:auto;color:#f2ca81;white-space:nowrap">' + esc(v) + '</strong></span>';
   function xMix() {
     const mx = document.querySelector('.juiceMixer'); if (!mx) return;
-    const extra = xSel().filter(k => XALL[k]);
+    const extra = xSel().filter(k => getX(k));
     const built = [...mx.querySelectorAll('[data-mix-ingredient]:checked')].map(i => i.value);
     const cnt = mx.querySelector('#juiceMixSelectedCount'); const total = built.length + extra.length;
     if (cnt) cnt.textContent = total ? T(`${total} مكونات محددة`, `${total} selected`) : T('اختر مكوّنين أو أكثر', 'Choose 2 or more');
@@ -446,17 +478,18 @@
     if (total < 2 || !Number.isInteger(requested) || requested < 150 || requested > 1000) return;
     const goal = (mx.querySelector('[name=juiceGoal]:checked') || {}).value || 'refresh';
     const tastes = [...mx.querySelectorAll('[data-juice-taste]:checked')].map(i => i.value);
-    const items = built.map(k => ({ k, name: BUILT[k], like: k })).concat(extra.map(k => ({ k, name: [XALL[k].ar, XALL[k].en], like: XALL[k].like })));
-    const fixed = { ginger: tastes.includes('spicy') ? 10 : goal === 'meal' ? 1 : 4, turmeric: 2, '=lemon': tastes.includes('tart') ? 40 : goal === 'meal' ? 5 : 15, lemon: tastes.includes('tart') ? 40 : goal === 'meal' ? 5 : 15, '=herb': 2, '=garlic': 1 };
+    const items = built.map(k => ({ k, name: BUILT[k], like: k })).concat(extra.map(k => ({ k, name: [getX(k).ar, getX(k).en], like: getX(k).like })));
+    const fixed = { ginger: tastes.includes('spicy') ? 10 : goal === 'meal' ? 1 : 4, turmeric: 2, '=lemon': tastes.includes('tart') ? 40 : goal === 'meal' ? 5 : 15, lemon: tastes.includes('tart') ? 40 : goal === 'meal' ? 5 : 15, '=herb': 2, '=garlic': 1, '=ginger': tastes.includes('spicy') ? 10 : goal === 'meal' ? 1 : 4 };
     const q = {}; let left = requested;
     items.forEach(it => { const f = ['ginger','turmeric','lemon'].includes(it.k) ? fixed[it.k] : String(it.like).startsWith('=') ? fixed[it.like] : undefined; if (f !== undefined) { q[it.k] = Math.max(1, Math.round(f * requested / 500)); left -= q[it.k]; } });
     const base = items.filter(it => q[it.k] === undefined);
     if (!base.length) return;
-    const w = base.map(it => { const like = it.like === '~green' ? 'carrot' : it.like; const sc = it.like === '~green' ? .35 : 1; return tastes.reduce((n, v) => n + ((XT[v] || {})[like] || 30), 0) * ((XG[goal] || {})[like] || 1) * sc; });
+    const w = base.map(it => { const like = it.like === '~green' ? 'carrot' : it.like === '~sweet' ? 'greenApple' : it.like; const sc = it.like === '~green' ? .35 : 1; return tastes.reduce((n, v) => n + ((XT[v] || {})[like] || 30), 0) * ((XG[goal] || {})[like] || 1) * sc; });
     const sw = w.reduce((a, b) => a + b, 0); let rem = left;
     base.forEach((it, i) => { q[it.k] = i === base.length - 1 ? rem : Math.round(left * w[i] / sw); rem -= q[it.k]; });
     const main = base.slice().sort((a, b) => q[b.k] - q[a.k])[0];
-    const borrowed = extra.map(k => XALL[k]).map(x => `${T(x.ar, x.en)} ← ${x.like.startsWith('=') || x.like === '~green' ? T({ '=lemon':'قاعدة الليمون', '=herb':'لمسة ثابتة', '=garlic':'لمسة ثابتة', '~green':'وزن خفيف للخضار' }[x.like], { '=lemon':'lemon rule', '=herb':'fixed touch', '=garlic':'fixed touch', '~green':'light greens weight' }[x.like]) : L(BUILT[x.like])}`).join(' · ');
+    const RN = { '=lemon':['قاعدة الليمون','lemon rule'], '=ginger':['قاعدة الزنجبيل','ginger rule'], '=herb':['لمسة ثابتة','fixed touch'], '=garlic':['لمسة ثابتة','fixed touch'], '~green':['وزن خفيف للخضار','light greens weight'], '~sweet':['وزن التفاح الأخضر','green-apple weight'] };
+    const borrowed = extra.map(getX).map(x => `${T(x.ar, x.en)} ← ${RN[x.like] ? L(RN[x.like]) : L(BUILT[x.like])}`).join(' · ');
     out.innerHTML = '<b>' + T('اقتراح منزلي · بعد العصر', 'House suggestion · after pressing') + ' · ' + requested + T(' مل', ' ml') + '</b><p>' + T('النكهة الغالبة ', 'Dominant flavour ') + L(main.name) + '</p>' +
       items.map(it => xRow(L(it.name), q[it.k] + T(' مل', ' ml'))).join('') +
       `<p class="jpXNote">${svg('info',13)} ${T('المضاف محسوب بنفس قاعدة الخلاط بوزن أقرب مكوّن له: ', 'Added items use the builder rule with the weight of: ')}${esc(borrowed)}</p>` +
