@@ -403,6 +403,7 @@
   const xKey = 'mj-mix-extra';
   let xOpen = false, xCat = 'fruit';
   const xSel = () => read(xKey, []);
+  const BIC = { orange:'orange', ginger:'ginger', beet:'beet', turmeric:'turmeric', carrot:'carrot', greenApple:'green-apple', lemon:'lemon', pomegranate:'pomegranate' };
   const cKey = 'mj-mix-custom';
   const getX = k => XALL[k] || (String(k).startsWith('c:') ? (c => c ? { slug: k, ar: c.ar, en: c.ar, like: c.like, custom: true } : null)(read(cKey, {})[k]) : null);
   const xIcon = x => x.custom ? `<span class="jpIcon sm jpIconC">${svg('leafx',16)}</span>` : `<span class="jpIcon sm"><span style="background-image:url(${ROOT}${x.slug}.webp)"></span></span>`;
@@ -412,7 +413,6 @@
   function xItems(sel) {
     const q0 = norm(xq), q = q0.replace(/ه$/, '');
     const hit = x => { const n = norm(x.ar); return n.includes(q) || n.split(' ').some(w => w.startsWith(q)) || x.en.toLowerCase().includes(q0); };
-    const BIC = { orange:'orange', ginger:'ginger', beet:'beet', turmeric:'turmeric', carrot:'carrot', greenApple:'green-apple', lemon:'lemon', pomegranate:'pomegranate' };
     const builtHits = q ? Object.entries(BUILT).filter(([k, n]) => hit({ ar: n[0], en: n[1] })) : [];
     const builtHTML = builtHits.map(([k, n]) => { const on = !!document.querySelector(`[data-mix-ingredient][value="${k}"]:checked`); return `<button type="button" class="jpXItem${on ? ' on' : ''}" data-x-built="${k}" aria-pressed="${on}"><span class="jpIcon sm"><span style="background-image:url(${ROOT}${BIC[k]}.webp)"></span></span><span>${T(n[0], n[1])}</span><i>${svg('plus',12)}</i></button>`; }).join('');
     const list = q ? Object.values(XALL).filter(hit)
@@ -435,6 +435,12 @@
     GROUPS.forEach(([g, keys]) => keys.forEach(k => { const inp = grid.querySelector(`[data-mix-ingredient][value="${k}"]`); if (inp) field.querySelector(`[data-grp="${g}"] .jpXGrpGrid`).appendChild(inp.closest('label')); }));
     [...grid.querySelectorAll('label')].forEach(l => field.querySelector('[data-grp="other"] .jpXGrpGrid').appendChild(l));
     grid.hidden = true;
+    field.querySelectorAll('.jpXGrpGrid label.juiceMixItem').forEach(l => {
+      const inp = l.querySelector('input'), sp = l.querySelector('span'); if (!sp || sp.querySelector('.jpIcon')) return;
+      const t = [...sp.childNodes].find(n => n.nodeType === 3 && n.textContent.trim());
+      if (t) { const em = document.createElement('em'); em.className = 'jpMixT'; em.textContent = t.textContent.trim(); t.replaceWith(em); }
+      sp.insertAdjacentHTML('afterbegin', `<span class="jpIcon sm" aria-hidden="true"><span style="background-image:url(${ROOT}${BIC[inp.value]}.webp)"></span></span>`);
+    });
     grid.insertAdjacentHTML('afterend', '<div class="jpXActions"><span class="jpXAddWrap"></span></div><div class="jpX"></div>');
     const sug = field.querySelector('#mjSuggest');
     if (sug) { sug.removeAttribute('style'); sug.className = 'jpXAct jpXSuggest'; sug.innerHTML = `${svg('spark',16)}<span>${T('اقترح مكونات','Suggest ingredients')}</span>`; field.querySelector('.jpXActions').appendChild(sug); }
@@ -450,7 +456,7 @@
     document.querySelectorAll('.jpXTile').forEach(t => t.remove());
     xSel().map(getX).filter(Boolean).forEach(x => {
       const host = document.querySelector(`[data-grp="${catOf(x.slug)}"] .jpXGrpGrid`); if (!host) return;
-      host.insertAdjacentHTML('beforeend', `<button type="button" class="juiceMixItem jpXTile" data-x-rm="${esc(x.slug)}" aria-label="${T('إزالة','Remove')} ${esc(T(x.ar, x.en))}"><span>${esc(T(x.ar, x.en))}<b>${svg('x',12)}</b></span></button>`);
+      host.insertAdjacentHTML('beforeend', `<button type="button" class="juiceMixItem jpXTile" data-x-rm="${esc(x.slug)}" aria-label="${T('إزالة','Remove')} ${esc(T(x.ar, x.en))}"><span>${xIcon(x)}<em class="jpMixT">${esc(T(x.ar, x.en))}</em><b>${svg('x',12)}</b></span></button>`);
     });
     document.querySelectorAll('.jpXGrp').forEach(g => { g.hidden = !g.querySelector('.juiceMixItem'); });
   }
@@ -486,7 +492,7 @@
     document.querySelector('.jpXTabs')?.classList.toggle('dim', !!xq.trim());
   });
   document.addEventListener('keydown', e => { if (e.key === 'Enter' && e.target.matches && e.target.matches('[data-x-q]')) e.preventDefault(); });
-  const xRow = (n, v) => '<span style="display:flex;align-items:center;gap:7px;padding:8px 0;border-bottom:1px solid #493b27;font-size:14px;color:#fff2dc"><input type="checkbox" style="accent-color:#cfab65">' + esc(n) + '<strong style="margin-inline-start:auto;color:#f2ca81;white-space:nowrap">' + esc(v) + '</strong></span>';
+  const xRow = (n, v, k) => { const x = k && (BUILT[k] ? { slug: BIC[k] } : getX(k)); return '<span style="display:flex;align-items:center;gap:7px;padding:8px 0;border-bottom:1px solid #493b27;font-size:14px;color:#fff2dc"><input type="checkbox" style="accent-color:#cfab65">' + (x ? xIcon(x) : '') + esc(n) + '<strong style="margin-inline-start:auto;color:#f2ca81;white-space:nowrap">' + esc(v) + '</strong></span>' };
   function xMix() {
     const mx = document.querySelector('.juiceMixer'); if (!mx) return;
     const extra = xSel().filter(k => getX(k));
@@ -512,7 +518,7 @@
     const has = k => items.some(it => it.k === k);
     const hint = [...new Set([goal === 'citrus' && !has('orange') && !has('lemon') ? 'orange' : null, goal === 'carrot' && !has('carrot') ? 'carrot' : null, tastes.includes('spicy') && !has('ginger') ? 'ginger' : null, tastes.includes('tart') && !has('lemon') ? 'lemon' : null].filter(Boolean))];
     out.innerHTML = '<span class="jpXRes" hidden></span><b>' + T('اقتراح منزلي · بعد العصر', 'House suggestion · after pressing') + ' · ' + requested + T(' مل', ' ml') + '</b><p>' + T('النكهة الغالبة ', 'Dominant flavour ') + L(main.name) + '</p>' +
-      GROUPS.map(([g]) => { const its = items.filter(it => catOf(it.k) === g); return its.length ? `<small class="jpXResG">${catName(g)}</small>` + its.map(it => xRow(L(it.name), q[it.k] + T(' مل', ' ml'))).join('') : ''; }).join('') +
+      GROUPS.map(([g]) => { const its = items.filter(it => catOf(it.k) === g); return its.length ? `<small class="jpXResG">${catName(g)}</small>` + its.map(it => xRow(L(it.name), q[it.k] + T(' مل', ' ml'), it.k)).join('') : ''; }).join('') +
       (hint.length ? '<p>' + T('لذوقك جرّب إضافة ', 'Try adding ') + hint.map(k => L(BUILT[k])).join(' + ') + '</p>' : '') +
       (extra.length ? `<p class="jpXNote">${svg('info',13)} ${T('المضاف محسوب بنفس قاعدة الخلاط بوزن أقرب مكوّن له: ', 'Added items use the builder rule with the weight of: ')}${esc(borrowed)}</p>` : '') +
       '<ol style="line-height:2;padding-inline-start:22px"><li>' + T('جهّز عصير كل مكوّن بروحه. خلّ أي إضافات جافة أو فوّارة للنهاية.', 'Prepare juices separately. Add powders, salt or sparkling water last.') + '</li><li>' + T('قِس كل عصير بكوب مدرّج، والكميات الصغيرة بسرنجة قياس.', 'Measure each juice in a jug, small amounts by measuring syringe.') + '</li><li>' + T('اخلط المقادير وقدّمها باردة.', 'Mix and serve chilled.') + '</li></ol>' +

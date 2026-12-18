@@ -188,3 +188,15 @@
 #app .juiceExperience .jpXTile:hover>span{border-color:#efd4a5}
 .juiceExperience .jpXResG{display:block;margin:14px 0 2px;font:600 12px Cairo,sans-serif;color:#c9a86a}
 .juiceExperience .jpXGrp[hidden]{display:none}
+/* 22.0.8 · produce icons in the blend builder */
+#app .juiceExperience .jpXGrpGrid .juiceMixItem>span{display:flex;align-items:center;gap:9px;justify-content:flex-start}
+#app .juiceExperience .jpXGrpGrid .juiceMixItem>span .jpIcon.sm{width:32px;height:32px;flex:none}
+#app .juiceExperience .jpXGrpGrid .juiceMixItem>span>i,#app .juiceExperience .jpXGrpGrid .juiceMixItem>span>b{margin-inline-start:auto;flex:none}
+.juiceExperience .jpMixT{font-style:normal;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#juiceMixResult .jpIcon.sm{width:28px;height:28px;flex:none}
+@media(max-width:520px){#app .juiceExperience .jpXGrpGrid .juiceMixItem>span .jpIcon.sm{width:28px;height:28px}#app .juiceExperience .jpXGrpGrid .juiceMixItem>span{gap:7px}}
+#app .juiceExperience .jpXGrpGrid .jpIcon.sm,#juiceMixResult .jpIcon.sm{margin-inline-end:0}
+#app .juiceExperience .juiceMixItem span.jpIcon,#app .juiceExperience .juiceMixItem span.jpIcon>span{min-height:0;padding:0;border:0;box-shadow:none;transition:none}
+#app .juiceExperience .juiceMixItem span.jpIcon{display:inline-block;position:relative;border-radius:999px;background:radial-gradient(circle at 50% 60%,rgba(212,182,121,.16),transparent 66%)}
+#app .juiceExperience .juiceMixItem span.jpIcon>span{position:absolute;inset:0;display:block;border-radius:0;background-color:transparent;background-position:center;background-size:112%;background-repeat:no-repeat}
+#app .juiceExperience .juiceMixItem span.jpIconC{display:inline-grid;place-items:center;background:#241c11;border:1px solid #5d4a2e}
