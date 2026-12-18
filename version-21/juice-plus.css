@@ -122,3 +122,32 @@
 .juiceExperience .jpActBtn{white-space:nowrap}
 .juiceExperience .jpSub{max-width:100%;white-space:normal;line-height:1.4}
 #app .juiceExperience .jpSwapOpt.other input[data-other]{-webkit-appearance:none;appearance:none;width:100%!important;height:auto!important;min-height:40px;margin:0;border-radius:8px!important;background:#221c13!important;border:1px solid #4a3c28!important}
+/* 22.0.4 · more ingredients in the blend builder */
+.juiceExperience .jpX{margin-top:8px}
+.juiceExperience .jpXBar{display:flex;flex-wrap:nowrap;gap:6px;align-items:center;overflow-x:auto;scrollbar-width:none;padding-bottom:2px}.juiceExperience .jpXBar::-webkit-scrollbar{display:none}.juiceExperience .jpXAdd,.juiceExperience .jpXChip{flex:none;white-space:nowrap}
+.juiceExperience .jpXAdd{display:inline-flex;align-items:center;gap:6px;padding:7px 12px;border:1px dashed #80663e;border-radius:20px;background:none;color:#efd094;font:500 12.5px Cairo,sans-serif;cursor:pointer}
+.juiceExperience .jpXAdd.on{border-style:solid;background:#2a2115}
+.juiceExperience .jpXAdd em,.juiceExperience .jpXTabs em{font-style:normal;min-width:18px;height:18px;display:inline-grid;place-items:center;border-radius:9px;background:#d9bd8b;color:#17120b;font:700 10.5px Cairo,sans-serif;padding:0 4px}
+.juiceExperience .jpXChip{display:inline-flex;align-items:center;gap:5px;padding:3px 4px 3px 9px;border:1px solid #6b5838;border-radius:20px;background:#1d170e;color:#edcf9d;font:500 12px Cairo,sans-serif}
+.juiceExperience .jpXChip .jpIcon.sm{width:22px;height:22px}
+.juiceExperience .jpXChip button{display:grid;place-items:center;width:20px;height:20px;border:0;border-radius:50%;background:none;color:#9c8c72;cursor:pointer}
+.juiceExperience .jpXChip button:hover{color:#edcf9d;background:#2e2518}
+.juiceExperience .jpXPanel{margin-top:8px;border:1px solid #3a2f20;border-radius:12px;background:#15110b;padding:10px;animation:jpIn .2s ease}
+.juiceExperience .jpXTabs{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;padding-bottom:8px;border-bottom:1px solid #2a2217}
+.juiceExperience .jpXTabs::-webkit-scrollbar{display:none}
+.juiceExperience .jpXTabs button{flex:none;display:inline-flex;align-items:center;gap:5px;padding:6px 11px;border:1px solid #3a2f20;border-radius:20px;background:none;color:#a8977a;font:500 12px Cairo,sans-serif;cursor:pointer}
+.juiceExperience .jpXTabs button[aria-selected="true"]{background:#d9bd8b;border-color:#d9bd8b;color:#17120b}
+.juiceExperience .jpXTabs button[aria-selected="true"] em{background:#17120b;color:#d9bd8b}
+.juiceExperience .jpXGrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(118px,1fr));gap:6px;padding-top:9px;max-height:184px;overflow-y:auto}
+.juiceExperience .jpXItem{display:flex;align-items:center;gap:7px;padding:5px 8px 5px 6px;border:1px solid #2e261a;border-radius:10px;background:#19150f;color:#d8c4a0;font:500 12px Cairo,sans-serif;cursor:pointer;text-align:start;min-height:42px}
+.juiceExperience .jpXItem .jpIcon.sm{width:30px;height:30px;flex:none}
+.juiceExperience .jpXItem>span:nth-child(2){flex:1;min-width:0}
+.juiceExperience .jpXItem i{display:grid;place-items:center;width:18px;height:18px;border-radius:50%;border:1px solid #5a4930;color:#9c8c72;flex:none}
+.juiceExperience .jpXItem.on{border-color:#c9a86a;background:#2a2115;color:#f2dcb4}
+.juiceExperience .jpXItem.on i{background:#d9bd8b;border-color:#d9bd8b;color:#17120b;transform:rotate(45deg)}
+.juiceExperience .jpXFoot{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:9px}
+.juiceExperience .jpXFoot small{display:flex;align-items:center;gap:5px;color:#86775e;font:400 11px Cairo,sans-serif}
+.juiceExperience .jpXDone{padding:6px 16px;border:0;border-radius:8px;background:#d9bd8b;color:#17120b;font:600 12px Cairo,sans-serif;cursor:pointer}
+.juiceExperience .jpXNote{display:flex;gap:6px;align-items:flex-start;font:400 11.5px/1.7 Cairo,sans-serif;color:#9c8c72;margin:10px 0}
+.juiceExperience .jpXNote svg{flex:none;margin-top:4px}
+@media(prefers-reduced-motion:reduce){.juiceExperience .jpXPanel{animation:none}}

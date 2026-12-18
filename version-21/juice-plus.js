@@ -16,7 +16,7 @@
     ['جزر أبيض','parsnip'],['أوراق شمندر','beet-greens'],['كيوي ذهبي','gold-kiwi'],['كرنب أجعد','kale'],['حبوب رمان','pomegranate'],
     ['سبيرولينا','spirulina'],['زنجبيل','ginger'],['كركم','turmeric'],['ليمون','lemon'],['ليم','lime'],['برتقال','orange'],['أناناس','pineapple'],
     ['شمندر','beet'],['جزر','carrot'],['كرفس','celery'],['ثوم','garlic'],['رقي','watermelon'],['كيوي','kiwi'],['نعناع','mint'],['ملح','salt'],
-    ['خيار','cucumber'],['بقدونس','parsley'],['سبانخ','spinach'],['شمام','melon'],['طماطم','tomato'],['ملفوف','cabbage'],['تفاح','red-apple']
+    ['فراولة','strawberry'],['خيار','cucumber'],['بقدونس','parsley'],['سبانخ','spinach'],['شمام','melon'],['طماطم','tomato'],['ملفوف','cabbage'],['تفاح','red-apple']
   ];
   const iconFor = arName => { const n = String(arName || ''); const hit = ICONS.find(([k]) => n.includes(k)); return hit ? hit[1] : null; };
 
@@ -77,7 +77,8 @@
     'kale':        { cup:[16,'قطع ٢٫٥ سم غير مضغوطة','1 in pieces, loosely packed'] },
     'parsley':     { cup:[60,'مفروم','chopped'] },
     'cabbage':     { count:[23,'ورقة|أوراق','متوسطة','leaf','medium'], cup:[89,'مفروم','chopped'] },
-    'melon':       { cup:[160,'مكعبات','cubes'] }
+    'melon':       { cup:[160,'مكعبات','cubes'] },
+    'strawberry':  { count:[12,'حبة|حبات','قطرها ٣٫٢ سم','berry','1.25 in'], cup:[144,'حبات كاملة','whole'] }
   };
   const NONE = { 'turmeric':['ما فيه وزن معياري منشور للكركم الطازج، فيُوزن بالميزان فقط.','No published household measure for fresh turmeric; weigh it.'] };
   const FR = [[0,''],[.25,'¼'],[.5,'½'],[.75,'¾'],[1,'']];
@@ -121,7 +122,7 @@
   document.addEventListener('keydown', e => { if ((e.key === 'Enter' || e.key === ' ') && e.target.classList?.contains('jpAmt')) { e.preventDefault(); e.target.click(); } });
 
   /* Prep details read only from the recipe's own name and steps — never added. */
-  const FAMILY = { 'green-apple':['تفاح'], 'red-apple':['تفاح'], 'pomegranate':['رمان'], 'gold-kiwi':['كيوي'], 'golden-beet':['شمندر'], 'beet':['شمندر'], 'kale':['كرنب'], 'lemon':['ليمون','حمضيات'], 'lime':['ليم','حمضيات'], 'orange':['برتقال','حمضيات'], 'carrot':['جزر'], 'ginger':['زنجبيل'], 'turmeric':['كركم'], 'garlic':['ثوم'], 'cucumber':['خيار'], 'parsley':['بقدونس'], 'celery':['كرفس'], 'spinach':['سبانخ'], 'melon':['شمام'], 'tomato':['طماطم'], 'cabbage':['ملفوف'], 'red-cabbage':['ملفوف'], 'pineapple':['أناناس'], 'watermelon':['رقي'], 'mint':['نعناع'], 'daikon':['فجل'], 'parsnip':['جزر أبيض'] };
+  const FAMILY = { 'green-apple':['تفاح'], 'red-apple':['تفاح'], 'pomegranate':['رمان'], 'gold-kiwi':['كيوي'], 'golden-beet':['شمندر'], 'beet':['شمندر'], 'kale':['كرنب'], 'lemon':['ليمون','حمضيات'], 'lime':['ليم','حمضيات'], 'orange':['برتقال','حمضيات'], 'carrot':['جزر'], 'ginger':['زنجبيل'], 'turmeric':['كركم'], 'garlic':['ثوم'], 'cucumber':['خيار'], 'parsley':['بقدونس'], 'celery':['كرفس'], 'spinach':['سبانخ'], 'melon':['شمام'], 'tomato':['طماطم'], 'cabbage':['ملفوف'], 'red-cabbage':['ملفوف'], 'pineapple':['أناناس'], 'watermelon':['رقي'], 'mint':['نعناع'], 'strawberry':['فراولة'], 'daikon':['فجل'], 'parsnip':['جزر أبيض'] };
   const bare = t => String(t || '').replace(/[\u064B-\u0652\u0640]/g, '');
   const TAGS = { wash:['غسل','Wash'], peel:['تقشير','Peel'], whole:['بقشره','Skin on'], trim:['إزالة','Trim'], cut:['تقطيع','Cut'], arils:['حبوب','Arils'] };
   function prepTags(r) {
@@ -380,6 +381,83 @@
 
   function open(k, r, btn) { ({ prep, shop, guests: guestsPanel, mine })[k](r, btn); }
 
+  /* Blend builder · more ingredients. A compact picker by category, multi-select, beside the eight built-in chips.
+     The builder's own rule is kept: fixed accents per 500 ml, the rest weighted by taste and goal. Each added item
+     borrows the weights of its closest built-in ingredient (stated under the result). */
+  const XCATS = [
+    ['fruit','فواكه','Fruit',[['strawberry','فراولة','Strawberry','pomegranate'],['red-apple','تفاح أحمر','Red apple','greenApple'],['pineapple','أناناس','Pineapple','orange'],['watermelon','رقي','Watermelon','orange'],['melon','شمام','Melon','orange'],['kiwi','كيوي','Kiwi','greenApple'],['gold-kiwi','كيوي ذهبي','Gold kiwi','orange']]],
+    ['citrus','حمضيات','Citrus',[['lime','ليم','Lime','=lemon']]],
+    ['roots','جذور','Roots',[['golden-beet','شمندر ذهبي','Golden beet','beet'],['parsnip','جزر أبيض','Parsnip','carrot'],['daikon','فجل أبيض','Daikon','beet']]],
+    ['greens','ورقيات وخضار','Greens',[['cucumber','خيار','Cucumber','~green'],['celery','كرفس','Celery','~green'],['spinach','سبانخ','Spinach','~green'],['kale','كرنب أجعد','Kale','~green'],['beet-greens','أوراق شمندر','Beet greens','~green'],['cabbage','ملفوف','Cabbage','~green'],['red-cabbage','ملفوف أحمر','Red cabbage','~green'],['tomato','طماطم','Tomato','carrot']]],
+    ['herbs','أعشاب ونكهات','Herbs',[['mint','نعناع','Mint','=herb'],['parsley','بقدونس','Parsley','=herb'],['garlic','ثوم','Garlic','=garlic']]]
+  ];
+  const XALL = Object.fromEntries(XCATS.flatMap(c => c[3].map(x => [x[0], { slug:x[0], ar:x[1], en:x[2], like:x[3], cat:c[0] }])));
+  const BUILT = { orange:['برتقال','Orange'], ginger:['زنجبيل','Ginger'], beet:['شمندر','Beetroot'], turmeric:['كركم','Turmeric'], carrot:['جزر','Carrot'], greenApple:['تفاح أخضر','Green apple'], lemon:['ليمون','Lemon'], pomegranate:['رمان','Pomegranate'] };
+  /* the builder's published-in-code rule, copied verbatim so added items follow it exactly */
+  const XT = { sweet:{orange:115,greenApple:100,carrot:80,pomegranate:80,beet:45,lemon:15,ginger:8,turmeric:3}, tart:{greenApple:125,orange:90,lemon:45,pomegranate:65,carrot:35,beet:35,ginger:12,turmeric:3}, spicy:{orange:115,greenApple:85,carrot:60,beet:35,pomegranate:40,lemon:20,ginger:22,turmeric:8}, earthy:{beet:120,carrot:100,pomegranate:85,orange:65,greenApple:50,lemon:20,ginger:12,turmeric:8} };
+  const XG = { meal:{carrot:2,greenApple:1.4,lemon:.3,ginger:.3}, citrus:{orange:1.35,lemon:1.45,pomegranate:1.15,greenApple:1.05}, carrot:{carrot:1.55,orange:1.15,turmeric:1.05}, refresh:{greenApple:1.3,lemon:1.25,orange:1.15,ginger:.9}, variety:{} };
+  const xKey = 'mj-mix-extra';
+  let xOpen = false, xCat = 'fruit';
+  const xSel = () => read(xKey, []);
+  function mixer() {
+    const field = document.querySelector('.juiceMixIngredientsStep'); if (!field || field.querySelector('.jpX')) return;
+    const grid = field.querySelector('.juiceMixIngredients');
+    grid.insertAdjacentHTML('afterend', '<div class="jpX"></div>');
+    drawX();
+    const mx = document.querySelector('.juiceMixer');
+    ['change','input','click'].forEach(ev => mx.addEventListener(ev, e => { if (e.target.closest('.jpX')) return; setTimeout(xMix, 0); }));
+    setTimeout(xMix, 0);
+  }
+  function drawX() {
+    const host = document.querySelector('.jpX'); if (!host) return;
+    const sel = xSel();
+    const chips = sel.map(k => XALL[k]).filter(Boolean).map(x => `<span class="jpXChip"><span class="jpIcon sm"><span style="background-image:url(${ROOT}${x.slug}.webp)"></span></span>${T(x.ar, x.en)}<button type="button" data-x-rm="${x.slug}" aria-label="${T('إزالة','Remove')}">${svg('x',12)}</button></span>`).join('');
+    const cat = XCATS.find(c => c[0] === xCat);
+    host.innerHTML = `<div class="jpXBar"><button type="button" class="jpXAdd${xOpen ? ' on' : ''}" data-x-toggle aria-expanded="${xOpen}">${svg(xOpen ? 'x' : 'plus',15)}<span>${T('مكونات أخرى','More ingredients')}</span>${sel.length ? `<em>${sel.length}</em>` : ''}</button>${chips}</div>` +
+      (xOpen ? `<div class="jpXPanel"><div class="jpXTabs" role="tablist">${XCATS.map(c => { const n = c[3].filter(x => sel.includes(x[0])).length; return `<button type="button" role="tab" aria-selected="${c[0] === xCat}" data-x-cat="${c[0]}">${T(c[1], c[2])}${n ? `<em>${n}</em>` : ''}</button>`; }).join('')}</div>` +
+      `<div class="jpXGrid">${cat[3].map(([k, a, e]) => `<button type="button" class="jpXItem${sel.includes(k) ? ' on' : ''}" data-x-item="${k}" aria-pressed="${sel.includes(k)}"><span class="jpIcon sm"><span style="background-image:url(${ROOT}${k}.webp)"></span></span><span>${T(a, e)}</span><i>${svg('plus',12)}</i></button>`).join('')}</div>` +
+      `<div class="jpXFoot"><small>${svg('info',13)} ${T('تختار أكثر من مكوّن، ويدخلون الحسبة مباشرة','Pick several; they join the blend at once')}</small><button type="button" data-x-toggle class="jpXDone">${T('تم','Done')}</button></div></div>` : '');
+  }
+  document.addEventListener('click', e => {
+    const x = e.target.closest('.jpX'); if (!x || document.documentElement.classList.contains('mjNotesOn')) return;
+    const t = e.target.closest('[data-x-toggle],[data-x-cat],[data-x-item],[data-x-rm]'); if (!t) return;
+    e.preventDefault();
+    let sel = xSel();
+    if (t.dataset.xToggle !== undefined) xOpen = !xOpen;
+    if (t.dataset.xCat) xCat = t.dataset.xCat;
+    if (t.dataset.xItem) { const k = t.dataset.xItem; sel = sel.includes(k) ? sel.filter(v => v !== k) : sel.concat(k); write(xKey, sel); }
+    if (t.dataset.xRm) { sel = sel.filter(v => v !== t.dataset.xRm); write(xKey, sel); }
+    drawX(); xMix();
+  });
+  const xRow = (n, v) => '<span style="display:flex;align-items:center;gap:7px;padding:8px 0;border-bottom:1px solid #493b27;font-size:14px;color:#fff2dc"><input type="checkbox" style="accent-color:#cfab65">' + esc(n) + '<strong style="margin-inline-start:auto;color:#f2ca81;white-space:nowrap">' + esc(v) + '</strong></span>';
+  function xMix() {
+    const mx = document.querySelector('.juiceMixer'); if (!mx) return;
+    const extra = xSel().filter(k => XALL[k]);
+    const built = [...mx.querySelectorAll('[data-mix-ingredient]:checked')].map(i => i.value);
+    const cnt = mx.querySelector('#juiceMixSelectedCount'); const total = built.length + extra.length;
+    if (cnt) cnt.textContent = total ? T(`${total} مكونات محددة`, `${total} selected`) : T('اختر مكوّنين أو أكثر', 'Choose 2 or more');
+    if (!extra.length) return;
+    const out = mx.querySelector('#juiceMixResult'), requested = Number(mx.querySelector('#juiceMixMl').value);
+    if (total < 2 || !Number.isInteger(requested) || requested < 150 || requested > 1000) return;
+    const goal = (mx.querySelector('[name=juiceGoal]:checked') || {}).value || 'refresh';
+    const tastes = [...mx.querySelectorAll('[data-juice-taste]:checked')].map(i => i.value);
+    const items = built.map(k => ({ k, name: BUILT[k], like: k })).concat(extra.map(k => ({ k, name: [XALL[k].ar, XALL[k].en], like: XALL[k].like })));
+    const fixed = { ginger: tastes.includes('spicy') ? 10 : goal === 'meal' ? 1 : 4, turmeric: 2, '=lemon': tastes.includes('tart') ? 40 : goal === 'meal' ? 5 : 15, lemon: tastes.includes('tart') ? 40 : goal === 'meal' ? 5 : 15, '=herb': 2, '=garlic': 1 };
+    const q = {}; let left = requested;
+    items.forEach(it => { const f = ['ginger','turmeric','lemon'].includes(it.k) ? fixed[it.k] : String(it.like).startsWith('=') ? fixed[it.like] : undefined; if (f !== undefined) { q[it.k] = Math.max(1, Math.round(f * requested / 500)); left -= q[it.k]; } });
+    const base = items.filter(it => q[it.k] === undefined);
+    if (!base.length) return;
+    const w = base.map(it => { const like = it.like === '~green' ? 'carrot' : it.like; const sc = it.like === '~green' ? .35 : 1; return tastes.reduce((n, v) => n + ((XT[v] || {})[like] || 30), 0) * ((XG[goal] || {})[like] || 1) * sc; });
+    const sw = w.reduce((a, b) => a + b, 0); let rem = left;
+    base.forEach((it, i) => { q[it.k] = i === base.length - 1 ? rem : Math.round(left * w[i] / sw); rem -= q[it.k]; });
+    const main = base.slice().sort((a, b) => q[b.k] - q[a.k])[0];
+    const borrowed = extra.map(k => XALL[k]).map(x => `${T(x.ar, x.en)} ← ${x.like.startsWith('=') || x.like === '~green' ? T({ '=lemon':'قاعدة الليمون', '=herb':'لمسة ثابتة', '=garlic':'لمسة ثابتة', '~green':'وزن خفيف للخضار' }[x.like], { '=lemon':'lemon rule', '=herb':'fixed touch', '=garlic':'fixed touch', '~green':'light greens weight' }[x.like]) : L(BUILT[x.like])}`).join(' · ');
+    out.innerHTML = '<b>' + T('اقتراح منزلي · بعد العصر', 'House suggestion · after pressing') + ' · ' + requested + T(' مل', ' ml') + '</b><p>' + T('النكهة الغالبة ', 'Dominant flavour ') + L(main.name) + '</p>' +
+      items.map(it => xRow(L(it.name), q[it.k] + T(' مل', ' ml'))).join('') +
+      `<p class="jpXNote">${svg('info',13)} ${T('المضاف محسوب بنفس قاعدة الخلاط بوزن أقرب مكوّن له: ', 'Added items use the builder rule with the weight of: ')}${esc(borrowed)}</p>` +
+      '<ol style="line-height:2;padding-inline-start:22px"><li>' + T('جهّز عصير كل مكوّن بروحه. خلّ أي إضافات جافة أو فوّارة للنهاية.', 'Prepare juices separately. Add powders, salt or sparkling water last.') + '</li><li>' + T('قِس كل عصير بكوب مدرّج، والكميات الصغيرة بسرنجة قياس.', 'Measure each juice in a jug, small amounts by measuring syringe.') + '</li><li>' + T('اخلط المقادير وقدّمها باردة.', 'Mix and serve chilled.') + '</li></ol>';
+  }
+
   window.MJ_JUICE = {
     ...BASE,
     render(context, id) {
@@ -387,6 +465,7 @@
       guests = 1; releaseWake();
       const r = D.recipes.find(x => x.id === id);
       if (r) { toolbar(r); enhanceIngredients(r); }
+      if (document.querySelector('.juiceMixer')) mixer();
     }
   };
 })();
