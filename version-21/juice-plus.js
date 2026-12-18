@@ -77,6 +77,8 @@
     search:'<circle cx="10.5" cy="10.5" r="6.5"/><path d="M20 20l-4.8-4.8"/>',
     leafx:'<path d="M5 19c0-8 5-13 14-14-1 9-6 14-14 14zM5 19l7-7"/>',
     cart:'<path d="M3 4h2l2.2 10.4a1.5 1.5 0 001.5 1.1h8.6a1.5 1.5 0 001.4-1l2-6.5H6.2"/><circle cx="9.5" cy="19.5" r="1.3"/><circle cx="17" cy="19.5" r="1.3"/>',
+    heart:'<path d="M12 20s-7-4.4-7-10a4 4 0 017-2.6A4 4 0 0119 10c0 5.6-7 10-7 10z"/>',
+    print:'<path d="M7 9V4h10v5M7 17H5a1 1 0 01-1-1v-5a2 2 0 012-2h12a2 2 0 012 2v5a1 1 0 01-1 1h-2M7 14h10v6H7z"/>',
     drop:'<path d="M12 3.5c-3 4-6 7.2-6 10.5a6 6 0 0012 0c0-3.3-3-6.5-6-10.5zM9.5 15a2.5 2.5 0 002.5 2.5"/>',
     check:'<path d="M5 12.5l4.5 4.5L19 7.5"/>',
     layers:'<path d="M12 4l8 4-8 4-8-4zM4 12l8 4 8-4M4 16l8 4 8-4"/>',
@@ -140,9 +142,16 @@
     return { k:'spoon', ic:'spoon', t:T('ملعقة','Spoon'), v: parts.join(' + ') || `${fmtQ(ml / 5)} ${T('صغيرة','tsp')}`, s:T('15 مل و5 مل','15 ml & 5 ml') };
   }
   const hint = (slug, n, u) => { const l = measures(slug, n, u).filter(x => x.k !== 'scale'); const pf = M[slug] && M[slug].prefer; const h = (pf && l.find(x => x.k === pf)) || l[0]; return h ? h.v : ''; };
-  const amtHTML = (n, u, slug) => { const h = u === 'g' ? hint(slug, n, u) : ''; return `<span class="jpAmt" data-n="${n}" data-u="${u}" data-slug="${slug || ''}" role="button" tabindex="0" aria-expanded="false" title="${T('المكاييل','Measures')}"><b>${fmtU(n)}</b><small>${unitWord(u)}</small>${h ? `<i>${h}</i>` : ''}</span>`; };
+  const fresh = (slug, n) => (window.MJ_SHOP && window.MJ_SHOP.need && slug) ? window.MJ_SHOP.need({ slug, n, u: 'ml' }) : null;
+  const amtHTML = (n, u, slug) => {
+    const head = `<span class="jpAmt" data-n="${n}" data-u="${u}" data-slug="${slug || ''}" role="button" tabindex="0" aria-expanded="false" title="${T('المكاييل','Measures')}">`;
+    const f = u === 'ml' ? fresh(slug, n) : null;
+    if (f) return head + (f.pcs ? `<b>${f.pcs}</b><small>${T(f.noun, '')}</small><i>≈ ${Math.round(f.g)} ${T('غ','g')} · ${T('يطلع','gives')} ${fmtU(n)} ${T('مل','ml')}</i>` : `<b>${Math.ceil(f.g)}</b><small>${T('غرام','g')}</small><i>${T('يطلع','gives')} ${fmtU(n)} ${T('مل','ml')}</i>`) + '</span>';
+    const h = u === 'g' ? hint(slug, n, u) : ''; return head + `<b>${fmtU(n)}</b><small>${unitWord(u)}</small>${h ? `<i>${h}</i>` : ''}</span>`; };
   function drawer(slug, n, u, name) {
     const list = measures(slug, n, u), none = NONE[slug];
+    const f = u === 'ml' ? fresh(slug, n) : null;
+    if (f) list.unshift({ k:'scale', ic:'scale', t:T('طازج','Fresh'), v: f.pcs ? `${f.pcs} ${T(f.noun,'')} · ${Math.round(f.g)} ${T('غ','g')}` : `${Math.ceil(f.g)} ${T('غرام','g')}`, s: f.basis });
     return `<div class="jpMeas" role="region" aria-label="${T('مكاييل','Measures')} ${esc(name)}"><div class="jpMeasGrid">${list.map(x => `<div class="jpMeasCard${x.k === 'scale' ? ' ref' : ''}"><span class="ic">${svg(x.ic,20)}</span><small>${x.t}</small><b>${x.v}</b>${x.s ? `<em>${x.s}</em>` : ''}</div>`).join('')}</div>${none ? `<p class="jpMeasNote">${svg('info',14)} ${L(none)}</p>` : ''}${u === 'g' && !none ? `<p class="jpMeasNote">${svg('info',14)} ${T('الأوزان المعيارية للجزء المأكول من','Standard edible-portion weights from')} <a href="${SRC}" target="_blank" rel="noopener">${T('قاعدة بيانات الأغذية — وزارة الزراعة الأمريكية','USDA FoodData Central (SR28)')}</a>${M[slug] ? '' : T(' · ما نشرت مكيالاً لهذا المكوّن',' · no household measure published for this item')}</p>` : ''}</div>`;
   }
   document.addEventListener('click', e => {
@@ -202,7 +211,7 @@
       if (!row.querySelector('.jpName')) {
         const txt = [...label.childNodes].filter(n => (n.nodeType === 3 && n.textContent.trim()) || (n.nodeType === 1 && n.tagName === 'SPAN' && !n.className));
         const nm = document.createElement('span'); nm.className = 'jpName'; label.appendChild(nm);
-        txt.forEach(n => { const t = document.createElement('span'); t.className = 'jpNameT'; t.textContent = n.textContent; n.remove(); nm.appendChild(t); });
+        txt.forEach(n => { const t = document.createElement('span'); t.className = 'jpNameT'; t.textContent = n.textContent.trim().replace(/^عصير\s+/, '').replace(/\s+juice$/i, ''); n.remove(); nm.appendChild(t); });
         if (tags[j] && tags[j].length) nm.insertAdjacentHTML('beforeend', `<span class="jpPrep">${tags[j].map(t => `<span>${svg(t,13)}${L(TAGS[t])}</span>`).join('')}</span>`);
       }
       const nm = row.querySelector('.jpName');
@@ -384,11 +393,24 @@
   function toolbar(r) {
     const h1 = document.querySelector('.iceDetailMain h1') || document.querySelector('.iceDetail h1');
     if (!h1 || document.querySelector('.jpTools')) return;
-    const items = [['prep','play',T('تحضير','Prep')],['shop','cart',T('تسوق','Shop')],['guests','users',T('ضيوف','Guests')],['mine','edit',T('نسختي','Mine')]];
-    h1.insertAdjacentHTML('afterend', `<div class="jpTools" role="group" aria-label="${T('أدوات الوصفة','Recipe tools')}">${items.map(([k,i,t]) => `<button type="button" data-jp="${k}">${svg(i,21)}<span>${t}</span></button>`).join('')}</div><div class="jpPanel" id="jpPanel" hidden></div>`);
+    const items = [['prep','play',T('تحضير','Prep')],['mine','edit',T('نسختي','Mine')]];
+    /* the page's own Save / Copy / Print join the same row, same style; the originals stay in the page, hidden, and do the work */
+    const base = [['juiceSave','heart',T('حفظ','Save')],['iceCopy','copy',T('نسخ','Copy')],['icePrint','print',T('طباعة','Print')]].filter(([id]) => document.getElementById(id));
+    h1.insertAdjacentHTML('afterend', `<div class="jpTools" role="group" aria-label="${T('أدوات الوصفة','Recipe tools')}" style="--n:${items.length + base.length}">${items.map(([k,i,t]) => `<button type="button" data-jp="${k}">${svg(i,21)}<span>${t}</span></button>`).join('')}${base.map(([id,i,t]) => `<button type="button" data-proxy="${id}">${svg(i,21)}<span>${t}</span></button>`).join('')}</div><div class="jpPanel" id="jpPanel" hidden></div>`);
     document.querySelectorAll('[data-jp]').forEach(btn => btn.onclick = () => open(btn.dataset.jp, r, btn));
+    const acts = document.querySelector('.iceRecipeActions'); if (acts) acts.classList.add('jpMoved');
+    const sync = () => { const sv = document.getElementById('juiceSave'), pb = document.querySelector('[data-proxy="juiceSave"]'); if (sv && pb) { const on = /♥|محفوظ|saved/i.test(sv.textContent); pb.classList.toggle('on', on); pb.querySelector('span').textContent = on ? T('محفوظ','Saved') : T('حفظ','Save'); } };
+    document.querySelectorAll('[data-proxy]').forEach(b => b.onclick = () => { const o = document.getElementById(b.dataset.proxy); if (!o) return; o.click(); setTimeout(sync, 60); if (b.dataset.proxy === 'iceCopy') { const l = b.querySelector('span'); l.textContent = T('تم النسخ','Copied'); setTimeout(() => l.textContent = T('نسخ','Copy'), 1500); } });
+    sync();
+    guestsBar(r);
   }
 
+  /* Glasses: a stepper on the ingredients header; every amount changes in place */
+  function guestsBar(r) {
+    const head = document.querySelector('.iceIngredientsHead'); if (!head || head.querySelector('.jpGuests')) return;
+    head.insertAdjacentHTML('beforeend', `<div class="jpGuests" role="group" aria-label="${T('عدد الأكواب','Glasses')}"><button type="button" data-g="-1" aria-label="${T('أقل','Fewer')}">${svg('minus',16)}</button><output><b>${guests}</b><small>${T('كوب','glass')}</small></output><button type="button" data-g="1" aria-label="${T('أكثر','More')}">${svg('plus',16)}</button></div>`);
+    head.querySelectorAll('.jpGuests [data-g]').forEach(b => b.onclick = () => { guests = Math.min(12, Math.max(1, guests + Number(b.dataset.g))); head.querySelector('.jpGuests b').textContent = guests; head.querySelector('.jpGuests small').textContent = guests === 1 ? T('كوب','glass') : guests <= 10 ? T('أكواب','glasses') : T('كوب','glasses'); enhanceIngredients(r); });
+  }
   function panel(html, btn) {
     const p = document.getElementById('jpPanel');
     document.querySelectorAll('[data-jp]').forEach(b => b.classList.toggle('on', b === btn && p.hidden !== false || b === btn));

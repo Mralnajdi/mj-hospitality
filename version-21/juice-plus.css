@@ -258,3 +258,14 @@
 .juiceExperience .jpActs{flex-wrap:nowrap;gap:5px}
 .juiceExperience .jpActBtn{padding:4px 8px;font-size:11px}
 }
+/* 22.3.0 · one tools row, glasses on the ingredients header */
+.juiceExperience .jpTools{grid-template-columns:repeat(var(--n,4),minmax(0,1fr))}
+.juiceExperience .jpTools button.on[data-proxy]{color:#f2dcb4;border-color:#d9bd8b}
+.juiceExperience .iceRecipeActions.jpMoved{display:none}
+.juiceExperience .jpGuests{display:inline-flex;align-items:center;gap:4px;padding:4px;border:1px solid #5d4a2e;border-radius:40px;background:#16120c}
+.juiceExperience .jpGuests button{width:34px;height:34px;border-radius:50%;border:0;background:#241c11;color:#edcf9d;display:grid;place-items:center;cursor:pointer}
+.juiceExperience .jpGuests button:hover{background:#d9bd8b;color:#17120b}
+.juiceExperience .jpGuests output{display:grid;justify-items:center;min-width:44px;line-height:1.1}
+.juiceExperience .jpGuests b{font:700 17px Cairo,sans-serif;color:#f5e3c2}.juiceExperience .jpGuests small{font:500 10.5px Cairo,sans-serif;color:#9c8c72}
+@media(max-width:600px){.juiceExperience .jpTools button{padding:10px 2px}.juiceExperience .jpTools button span{font-size:11px}}
+@media(max-width:600px){#app .juiceExperience .iceIngredients .iceIngredientRow>b.jpAmtCell{flex-wrap:wrap;row-gap:8px}.juiceExperience .jpActs{flex-wrap:wrap;justify-content:flex-start;margin-inline-start:auto}}

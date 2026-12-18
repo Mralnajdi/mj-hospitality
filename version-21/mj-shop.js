@@ -193,6 +193,6 @@
   window.addEventListener('storage', refresh);
   window.addEventListener('hashchange', () => setTimeout(button, 50));
   new MutationObserver(() => { if (!document.querySelector('.mjCartBtn')) button(); }).observe(document.body, { childList: true, subtree: true });
-  window.MJ_SHOP = { open: () => { open = true; sheet(); } };
+  window.MJ_SHOP = { open: () => { open = true; sheet(); }, need };
   button();
 })();
