@@ -14,12 +14,16 @@ window.MJ_JUICE_DATA={
       "World Juicing Championship 2019"
     ],
     "texas2022": [
-      "أفضل عصير في تكساس 2022",
-      "Best Juice in Texas 2022"
+      "مسابقة العصائر العالمية · تكساس 2022",
+      "World Juicing Championship · Texas 2022"
     ],
     "kuvings": [
       "وصفات كوفينغز الرسمية",
       "Official Kuvings recipes"
+    ],
+    "house": [
+      "خلطة المعصرة · ابتكار منزلي",
+      "Press blends · House recipe"
     ]
   },
   "serves": {
@@ -217,6 +221,11 @@ window.MJ_JUICE_DATA={
       "quantityNote": [
         "المصدر يذكر المكونات دون أوزان؛ المقادير هنا معايرة للتجربة المنزلية على AUTO10S.",
         "The source lists ingredients without weights; these amounts are a home adaptation for the AUTO10S."
+      ],
+      "yield": "≈ 500 مل",
+      "benefits": [
+        "provitamin-a",
+        "colourful"
       ]
     },
     {
@@ -313,6 +322,10 @@ window.MJ_JUICE_DATA={
       "quantityNote": [
         "المصدر يذكر المكونات دون أوزان؛ المقادير هنا معايرة للتجربة المنزلية على AUTO10S.",
         "The source lists ingredients without weights; these amounts are a home adaptation for the AUTO10S."
+      ],
+      "yield": "≈ 500 مل",
+      "benefits": [
+        "vitamin-c"
       ]
     },
     {
@@ -409,6 +422,11 @@ window.MJ_JUICE_DATA={
       "quantityNote": [
         "المصدر يذكر المكونات دون أوزان؛ المقادير هنا معايرة للتجربة المنزلية على AUTO10S.",
         "The source lists ingredients without weights; these amounts are a home adaptation for the AUTO10S."
+      ],
+      "yield": "≈ 500 مل",
+      "benefits": [
+        "vitamin-c",
+        "colourful"
       ]
     },
     {
@@ -421,16 +439,16 @@ window.MJ_JUICE_DATA={
       "serve": "cold",
       "event": "wjc2019",
       "award": [
-        "البطل العام · نسخة بدون كحول",
-        "Overall Champion · alcohol-free version"
+        "مستلهمة من وصفة المسابقة · تعديل بلا كحول",
+        "Inspired by a competition recipe · alcohol-free adaptation"
       ],
       "winner": [
-        "كواي تشانغ بوبليكو",
-        "Kwai-Chang Publico"
+        "تعديل منزلي مستلهم",
+        "House adaptation"
       ],
       "from": [
-        "هاواي",
-        "Hawaii"
+        "ليست وصفة فائزة بحد ذاتها",
+        "Not itself an award-winning recipe"
       ],
       "desc": [
         "أناناس وكركم وزنجبيل وليم، يكمّله ماء فوّار بدل الشمبانيا الأصلية.",
@@ -529,6 +547,10 @@ window.MJ_JUICE_DATA={
       "quantityNote": [
         "المصدر يذكر المكونات دون أوزان؛ المقادير هنا معايرة للتجربة المنزلية على AUTO10S.",
         "The source lists ingredients without weights; these amounts are a home adaptation for the AUTO10S."
+      ],
+      "yield": "≈ 500 مل",
+      "benefits": [
+        "vitamin-c"
       ]
     },
     {
@@ -669,6 +691,12 @@ window.MJ_JUICE_DATA={
       "quantityNote": [
         "المصدر يذكر المكونات دون أوزان؛ المقادير هنا معايرة للتجربة المنزلية على AUTO10S.",
         "The source lists ingredients without weights; these amounts are a home adaptation for the AUTO10S."
+      ],
+      "yield": "≈ 500 مل",
+      "benefits": [
+        "vitamin-c",
+        "provitamin-a",
+        "colourful"
       ]
     },
     {
@@ -785,6 +813,10 @@ window.MJ_JUICE_DATA={
       "quantityNote": [
         "المصدر يذكر المكونات دون أوزان؛ المقادير هنا معايرة للتجربة المنزلية على AUTO10S.",
         "The source lists ingredients without weights; these amounts are a home adaptation for the AUTO10S."
+      ],
+      "yield": "≈ 500 مل",
+      "benefits": [
+        "vitamin-c"
       ]
     },
     {
@@ -902,12 +934,15 @@ window.MJ_JUICE_DATA={
           "Juice, alternating leafy and firm ingredients, then serve immediately."
         ]
       ],
-      "yield": "350 ml",
+      "yield": "≈ 500 مل",
       "sourceLabel": [
         "وصفة Kuvings الأصلية",
         "Original Kuvings recipe"
       ],
-      "sourceUrl": "https://kuvings.com/blogs/recipes/ginger-ade-for-immunity-improvement"
+      "sourceUrl": "https://kuvings.com/blogs/recipes/ginger-ade-for-immunity-improvement",
+      "benefits": [
+        "vitamin-c"
+      ]
     },
     {
       "id": "green-vegetable",
@@ -1015,12 +1050,17 @@ window.MJ_JUICE_DATA={
           "Juice the ingredients in alternating batches and serve immediately."
         ]
       ],
-      "yield": "350 ml",
+      "yield": "≈ 500 مل",
       "sourceLabel": [
         "وصفة Kuvings الأصلية",
         "Original Kuvings recipe"
       ],
-      "sourceUrl": "https://kuvings.com/blogs/recipes/green-vegetable-juice"
+      "sourceUrl": "https://kuvings.com/blogs/recipes/green-vegetable-juice",
+      "benefits": [
+        "vitamin-c",
+        "provitamin-a",
+        "colourful"
+      ]
     },
     {
       "id": "multi-vitamin",
@@ -1148,12 +1188,16 @@ window.MJ_JUICE_DATA={
           "Juice, alternating firm vegetables and leaves, then serve immediately."
         ]
       ],
-      "yield": "350 ml",
+      "yield": "≈ 500 مل",
       "sourceLabel": [
         "وصفة Kuvings الأصلية",
         "Original Kuvings recipe"
       ],
-      "sourceUrl": "https://kuvings.com/blogs/recipes/multi-vitamin-juice"
+      "sourceUrl": "https://kuvings.com/blogs/recipes/multi-vitamin-juice",
+      "benefits": [
+        "provitamin-a",
+        "colourful"
+      ]
     },
     {
       "id": "gold-kiwi-carrot",
@@ -1237,12 +1281,394 @@ window.MJ_JUICE_DATA={
           "Juice the ingredients and serve immediately."
         ]
       ],
-      "yield": "350 ml",
+      "yield": "≈ 500 مل",
       "sourceLabel": [
         "وصفة Kuvings الأصلية",
         "Original Kuvings recipe"
       ],
-      "sourceUrl": "https://kuvings.com/blogs/recipes/gold-kiwi-carrot-juice"
+      "sourceUrl": "https://kuvings.com/blogs/recipes/gold-kiwi-carrot-juice",
+      "benefits": [
+        "vitamin-c",
+        "provitamin-a"
+      ]
+    },
+    {
+      "id": "abu-jasim-ruby-roots",
+      "title": [
+        "جذور أبو جاسم",
+        "Abu Jasim Ruby Roots"
+      ],
+      "serve": "cold",
+      "event": "house",
+      "award": [
+        "خلطة منزلية",
+        "House blend"
+      ],
+      "winner": [
+        "خلطة المعصرة",
+        "Press house blend"
+      ],
+      "from": [
+        "مكوناتك المختارة",
+        "Your selected ingredients"
+      ],
+      "desc": [
+        "شمندر وجزر وبرتقال مع لمسة تفاح أخضر وزنجبيل وكركم وليمون. طعمه جذري حمضي ولونه أحمر طبيعي.",
+        "Beet, carrot and orange balanced with green apple, ginger, turmeric and lemon. Earthy-citrus, naturally ruby."
+      ],
+      "cardFlavours": [
+        [
+          "شمندر",
+          "برتقال",
+          "جزر"
+        ],
+        [
+          "Beet",
+          "Orange",
+          "Carrot"
+        ]
+      ],
+      "tags": [
+        "roots",
+        "citrus",
+        "immune"
+      ],
+      "benefits": [
+        "vitamin-c",
+        "provitamin-a",
+        "colourful"
+      ],
+      "ingredients": [
+        [
+          [
+            "برتقال مقشّر",
+            "Peeled orange"
+          ],
+          350,
+          "g"
+        ],
+        [
+          [
+            "جزر",
+            "Carrot"
+          ],
+          150,
+          "g"
+        ],
+        [
+          [
+            "شمندر مقشّر",
+            "Peeled beetroot"
+          ],
+          120,
+          "g"
+        ],
+        [
+          [
+            "تفاح أخضر",
+            "Green apple"
+          ],
+          100,
+          "g"
+        ],
+        [
+          [
+            "ليمون مقشّر",
+            "Peeled lemon"
+          ],
+          25,
+          "g"
+        ],
+        [
+          [
+            "زنجبيل طازج",
+            "Fresh ginger"
+          ],
+          10,
+          "g"
+        ],
+        [
+          [
+            "كركم طازج",
+            "Fresh turmeric"
+          ],
+          5,
+          "g"
+        ]
+      ],
+      "steps": [
+        [
+          "اغسل المكونات جيداً. قشّر البرتقال والليمون والشمندر، وقطّع الجزر والتفاح والشمندر إلى قطع تناسب فتحة AUTO10S.",
+          "Wash produce. Peel orange, lemon and beet; cut carrot, apple and beet to fit the AUTO10S chute."
+        ],
+        [
+          "ضع القطع بالتناوب في القادوس، وابدأ بالأجزاء الصلبة ثم البرتقال والتفاح.",
+          "Alternate pieces in the hopper, starting with firm roots, then orange and apple."
+        ],
+        [
+          "أضف الزنجبيل والكركم بين قطع التفاح، وامزج العصير بعد العصر.",
+          "Feed ginger and turmeric between apple pieces; stir the juice after pressing."
+        ]
+      ],
+      "yield": "≈ 500 مل",
+      "quantityNote": [
+        "المقادير بالجرام، والكمية النهائية تقديرية ≈ 500 مل؛ تختلف حسب حجم الثمار وعصارتها. هذه خلطة منزلية وليست وصفة مسابقة.",
+        "Ingredients are weighed in grams. Approximate yield ≈ 500 ml; actual yield varies with produce size and juiciness. House blend, not a competition recipe."
+      ],
+      "sourceUrl": "https://ods.od.nih.gov/factsheets/VitaminC-HealthProfessional/",
+      "sourceLabel": [
+        "NIH ODS · فيتامين C",
+        "NIH ODS · Vitamin C"
+      ],
+      "imageAsset": "juice-house-1.webp"
+    },
+    {
+      "id": "abu-jasim-pomegranate-green",
+      "title": [
+        "رمان وتفاح أخضر",
+        "Pomegranate Green"
+      ],
+      "serve": "cold",
+      "event": "house",
+      "award": [
+        "خلطة منزلية",
+        "House blend"
+      ],
+      "winner": [
+        "خلطة المعصرة",
+        "Press house blend"
+      ],
+      "from": [
+        "مكوناتك المختارة",
+        "Your selected ingredients"
+      ],
+      "desc": [
+        "رمان وتفاح أخضر وبرتقال مع ليمون وزنجبيل. عصير أحمر عميق، حامض وحلو بتوازن.",
+        "Pomegranate, green apple and orange with lemon and ginger. Deep red, sweet-tart and balanced."
+      ],
+      "cardFlavours": [
+        [
+          "رمان",
+          "تفاح أخضر",
+          "ليمون"
+        ],
+        [
+          "Pomegranate",
+          "Green apple",
+          "Lemon"
+        ]
+      ],
+      "tags": [
+        "striking",
+        "citrus",
+        "immune"
+      ],
+      "benefits": [
+        "vitamin-c",
+        "colourful"
+      ],
+      "ingredients": [
+        [
+          [
+            "حبوب رمان",
+            "Pomegranate arils"
+          ],
+          300,
+          "g"
+        ],
+        [
+          [
+            "تفاح أخضر",
+            "Green apple"
+          ],
+          200,
+          "g"
+        ],
+        [
+          [
+            "برتقال مقشّر",
+            "Peeled orange"
+          ],
+          200,
+          "g"
+        ],
+        [
+          [
+            "ليمون مقشّر",
+            "Peeled lemon"
+          ],
+          30,
+          "g"
+        ],
+        [
+          [
+            "زنجبيل طازج",
+            "Fresh ginger"
+          ],
+          10,
+          "g"
+        ]
+      ],
+      "steps": [
+        [
+          "افصل حبوب الرمان، واغسل التفاح والبرتقال والليمون. قشّر الحمضيات وقطّع التفاح.",
+          "Remove pomegranate arils; wash fruit, peel citrus and cut the apple."
+        ],
+        [
+          "اعصر حبوب الرمان على دفعات صغيرة بالتناوب مع التفاح والبرتقال حتى لا تتجمع الألياف.",
+          "Feed pomegranate arils in small batches alternating with apple and orange to keep the pulp moving."
+        ],
+        [
+          "أضف الليمون والزنجبيل بين قطع التفاح، ثم قلّب العصير وقدّمه بارداً.",
+          "Feed lemon and ginger between apple pieces; stir and serve chilled."
+        ]
+      ],
+      "yield": "≈ 500 مل",
+      "quantityNote": [
+        "المقادير بالجرام، والكمية النهائية تقديرية ≈ 500 مل؛ تختلف حسب حجم الثمار وعصارتها. هذه خلطة منزلية وليست وصفة مسابقة.",
+        "Ingredients are weighed in grams. Approximate yield ≈ 500 ml; actual yield varies with produce size and juiciness. House blend, not a competition recipe."
+      ],
+      "sourceUrl": "https://ods.od.nih.gov/factsheets/VitaminC-HealthProfessional/",
+      "sourceLabel": [
+        "NIH ODS · فيتامين C",
+        "NIH ODS · Vitamin C"
+      ],
+      "imageAsset": "juice-house-2.webp"
+    },
+    {
+      "id": "abu-jasim-golden-citrus",
+      "title": [
+        "الذهبي الحمضي",
+        "Golden Citrus"
+      ],
+      "serve": "cold",
+      "event": "house",
+      "award": [
+        "خلطة منزلية",
+        "House blend"
+      ],
+      "winner": [
+        "خلطة المعصرة",
+        "Press house blend"
+      ],
+      "from": [
+        "مكوناتك المختارة",
+        "Your selected ingredients"
+      ],
+      "desc": [
+        "برتقال وجزر وتفاح أخضر مع كركم وزنجبيل ولمسة ليمون. حلاوة طبيعية ولون ذهبي واقعي.",
+        "Orange and carrot with green apple, turmeric, ginger and a touch of lemon. Naturally sweet with a true golden hue."
+      ],
+      "cardFlavours": [
+        [
+          "برتقال",
+          "جزر",
+          "كركم"
+        ],
+        [
+          "Orange",
+          "Carrot",
+          "Turmeric"
+        ]
+      ],
+      "tags": [
+        "citrus",
+        "sweet",
+        "immune"
+      ],
+      "benefits": [
+        "vitamin-c",
+        "provitamin-a"
+      ],
+      "ingredients": [
+        [
+          [
+            "برتقال مقشّر",
+            "Peeled orange"
+          ],
+          350,
+          "g"
+        ],
+        [
+          [
+            "جزر",
+            "Carrot"
+          ],
+          250,
+          "g"
+        ],
+        [
+          [
+            "تفاح أخضر",
+            "Green apple"
+          ],
+          160,
+          "g"
+        ],
+        [
+          [
+            "ليمون مقشّر",
+            "Peeled lemon"
+          ],
+          25,
+          "g"
+        ],
+        [
+          [
+            "زنجبيل طازج",
+            "Fresh ginger"
+          ],
+          10,
+          "g"
+        ],
+        [
+          [
+            "كركم طازج",
+            "Fresh turmeric"
+          ],
+          5,
+          "g"
+        ]
+      ],
+      "steps": [
+        [
+          "اغسل المكونات، قشّر البرتقال والليمون، وقطّع التفاح والجزر إلى قطع مناسبة للقادوس.",
+          "Wash produce, peel orange and lemon, and cut apple and carrot to fit the hopper."
+        ],
+        [
+          "اعصر الجزر بالتناوب مع التفاح والبرتقال.",
+          "Juice carrot alternating with apple and orange."
+        ],
+        [
+          "أضف الزنجبيل والكركم والليمون بين القطع، ثم قلّب العصير وقدّمه بارداً.",
+          "Feed ginger, turmeric and lemon between pieces; stir and serve chilled."
+        ]
+      ],
+      "yield": "≈ 500 مل",
+      "quantityNote": [
+        "المقادير بالجرام، والكمية النهائية تقديرية ≈ 500 مل؛ تختلف حسب حجم الثمار وعصارتها. هذه خلطة منزلية وليست وصفة مسابقة.",
+        "Ingredients are weighed in grams. Approximate yield ≈ 500 ml; actual yield varies with produce size and juiciness. House blend, not a competition recipe."
+      ],
+      "sourceUrl": "https://ods.od.nih.gov/factsheets/VitaminA-HealthProfessional/",
+      "sourceLabel": [
+        "NIH ODS · فيتامين A",
+        "NIH ODS · Vitamin A"
+      ],
+      "imageAsset": "juice-house-3.webp"
     }
-  ]
+  ],
+  "benefits": {
+    "vitamin-c": [
+      "فيتامين C من الحمضيات",
+      "Vitamin C from citrus"
+    ],
+    "provitamin-a": [
+      "بيتا كاروتين من الجزر",
+      "Beta-carotene from carrot"
+    ],
+    "colourful": [
+      "تنويع الفواكه والخضار الملوّنة",
+      "Variety of colourful produce"
+    ]
+  }
 };
