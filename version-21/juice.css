@@ -157,3 +157,13 @@ html body #app .iceExperience>.categorySwitcher{grid-template-columns:none!impor
 #app .juiceExperience .juiceMakeYourOwn svg{width:17px;height:17px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
 #app .juiceExperience .juiceFilterLine::-webkit-scrollbar{height:3px}#app .juiceExperience .juiceFilterLine::-webkit-scrollbar-thumb{background:rgba(201,168,106,.45);border-radius:5px}
 @media(max-width:620px){#app .juiceExperience .juiceSmartFilterDock{padding:8px}#app .juiceExperience .juiceFilterLine{gap:6px}#app .juiceExperience .juiceFilterCategories,#app .juiceExperience .juiceFilterOptions{gap:5px}#app .juiceExperience .juiceFilterCategories button,#app .juiceExperience .juiceFilterOptions button,#app .juiceExperience .juiceMakeYourOwn{min-height:34px;padding:6px 9px;font-size:11px}#app .juiceExperience .juiceFilterLead{font-size:10px!important}}
+
+/* Guided from-scratch juice builder */
+#app .juiceExperience .juiceMixGoalStep{grid-column:1/-1!important}
+#app .juiceExperience .juiceMixGoalGrid{grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+#app .juiceExperience .juiceMixTaste span i{display:inline-block;margin-inline-end:6px;font-style:normal;font-size:16px;vertical-align:-1px}
+#app .juiceExperience .juiceMixQuick{gap:7px;margin-bottom:16px}
+#app .juiceExperience .juiceMixQuick button{display:inline-flex;align-items:center;gap:7px;min-height:36px;padding:7px 11px;font-size:12px}
+#app .juiceExperience .juiceMixQuick button i{font-style:normal;font-size:15px}
+#app .juiceExperience .juiceMixLiveEmpty b{font-size:15px}
+@media(max-width:620px){#app .juiceExperience .juiceMixGoalGrid{grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}#app .juiceExperience .juiceMixGoalGrid .juiceMixTaste span{padding-inline:9px;font-size:11px}#app .juiceExperience .juiceMixQuick{overflow-x:auto;flex-wrap:nowrap;white-space:nowrap;scrollbar-width:thin}#app .juiceExperience .juiceMixQuick button{flex:0 0 auto}}
