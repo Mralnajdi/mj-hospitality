@@ -38,10 +38,28 @@
     return out;
   }
   /* what to buy at one store: whole packs only */
+  /* What to actually buy. Grams → whole pieces (USDA SR28 edible weight per piece).
+     Juice ml → pieces: lemon, lime and orange by USDA «juice of 1 fruit» (48 g, 44 g, 86 g; density from 1 cup);
+     other produce by the Kuvings official Beet Carrot Juice yield (500 g produce → 350 ml), rounded up. */
+  const PIECE = { orange:[131,'برتقالة','برتقالات'], lemon:[58,'ليمونة','ليمونات'], lime:[67,'ليمة','ليمات'], carrot:[61,'جزرة','جزرات'], 'green-apple':[182,'تفاحة','تفاحات'], 'red-apple':[182,'تفاحة','تفاحات'], beet:[82,'شمندرة','حبات شمندر'], pomegranate:[282,'رمانة','رمانات'], tomato:[123,'طماطة','حبات طماطم'], cucumber:[301,'خيارة','خيارات'], 'gold-kiwi':[81,'كيوية','حبات كيوي'], celery:[40,'عود','أعواد'], garlic:[3,'فص','فصوص'], strawberry:[12,'حبة','حبات'] };
+  const JUICE = { lemon: 48 / (244 / 236.588), lime: 44 / (242 / 236.588), orange: 86 / (248 / 236.588) };
+  const KUV = 500 / 350;
+  function need(it) {
+    if (it.vendor || !it.slug) return null;
+    let g, basis, pcs = null; const P1 = PIECE[it.slug];
+    if (it.u === 'ml') {
+      if (JUICE[it.slug]) { pcs = Math.max(1, Math.ceil(it.n / JUICE[it.slug])); g = pcs * P1[0]; basis = T(`عصير الحبة ${Math.round(JUICE[it.slug])} مل · وزارة الزراعة الأمريكية`, `${Math.round(JUICE[it.slug])} ml juice per fruit · USDA`); }
+      else { g = it.n * KUV; basis = T('نسبة العصر في وصفة كوفينغز الرسمية: 500 غ ← 350 مل', 'Kuvings official recipe yield: 500 g → 350 ml'); }
+    } else { g = it.n; basis = ''; }
+    if (!pcs && P1 && g >= P1[0] * 0.5) pcs = Math.ceil(g / P1[0]);
+    if (pcs && P1) g = Math.max(g, pcs * P1[0]);
+    return { g, pcs, noun: P1 ? (pcs >= 2 && pcs < 11 ? P1[2] : P1[1]) : '', basis };
+  }
   function offer(it, store) {
     const list = (P.items[it.slug] || []).filter(o => o[0] === store); if (!list.length) return null;
     const [, product, pack, price, url] = list[0];
-    const packs = it.u === 'g' && pack ? Math.max(1, Math.ceil(it.n / pack)) : 1;
+    const nd = need(it), grams = nd ? nd.g : it.n;
+    const packs = pack ? Math.max(1, Math.ceil(grams / pack)) : 1;
     return { product, pack, price, url, packs, total: price * packs };
   }
   function plan(items) {
@@ -135,8 +153,9 @@
       <button type="button" class="mjTick" data-buy="${esc(r.sec + ':' + r.key)}" aria-pressed="${r.bought}" aria-label="${T('اشتريته','Bought')}">${svg('check',14)}</button>
       ${r.slug ? `<span class="mjIc" style="background-image:url(${ROOT}${r.slug}.webp)"></span>` : `<span class="mjIc none">${svg('leaf',15)}</span>`}
       <span class="mjNm"><b>${esc(r.name)}</b><small>${r.missing ? `<i>${T('ناقص عندي','Missing')}</i> · ` : ''}${esc((r.from || []).join('، '))}</small></span>
-      <span class="mjQ"><b>${r.u === 'g' ? `${Q(r.n)} ${T('غرام','g')}` : `${Q(r.n)} ${T('مل عصير','ml juice')}`}</b>${r.o ? `<small>${r.o.pack ? (r.o.pack >= 1000 ? `${r.o.pack / 1000} ${T('كغ','kg')}` : `${r.o.pack} ${T('غ','g')}`) + ' × ' + r.o.packs : T('كيس','bag') + ' × 1'} · ${KD(r.o.total)}</small>` : `<small class="off">${T(`مو موجود في ${S.ar}`, `Not at ${S.en}`)}</small>`}</span>
+      <span class="mjQ">${(nd => nd && nd.pcs ? `<b>${nd.pcs} ${T(nd.noun, '')}</b><small>≈ ${Math.round(nd.g)} ${T('غ','g')} · ${r.u === 'ml' ? `${T('لـ','for ')}${Q(r.n)} ${T('مل عصير','ml juice')}` : `${T('تحتاج','need')} ${Q(r.n)} ${T('غ','g')}`}</small>` : nd && r.u === 'ml' ? `<b>${Math.ceil(nd.g / 10) * 10} ${T('غرام','g')}</b><small>${T('لـ','for ')}${Q(r.n)} ${T('مل عصير','ml juice')}</small>` : `<b>${r.u === 'g' ? `${Q(r.n)} ${T('غرام','g')}` : `${Q(r.n)} ${T('مل عصير','ml juice')}`}</b>`)(need(r))}${r.o ? `<small>${r.o.pack ? (r.o.pack >= 1000 ? `${r.o.pack / 1000} ${T('كغ','kg')}` : `${r.o.pack} ${T('غ','g')}`) + ' × ' + r.o.packs : T('كيس','bag') + ' × 1'} · ${KD(r.o.total)}</small>` : `<small class="off">${T(`مو موجود في ${S.ar}`, `Not at ${S.en}`)}</small>`}</span>
       ${r.o ? `<a class="mjSrc" href="${esc(r.o.url)}" target="_blank" rel="noopener" title="${esc(r.o.product)}">${logo(store, 16)}<span>${esc(r.o.product)}</span>${svg('link',12)}</a>` : ''}
+      ${(nd => nd && nd.basis ? `<small class="mjAlt mjBasis">${svg('info',11)} ${nd.basis}</small>` : '')(need(r))}
       ${others(r) ? `<small class="mjAlt">${T('عند غيرهم','Elsewhere')}${others(r)}</small>` : ''}</li>`;
     const groups = (tab === 'all' ? secs : [tab]).map(sec => { const g = rows.filter(r => r.sec === sec); return g.length ? `<section class="mjSec"><h3>${esc(g[0].secName)}<small>${T(`${g.filter(r => !r.bought).length} صنف`, `${g.filter(r => !r.bought).length} items`)}</small></h3><ul>${g.map(rowHTML).join('')}</ul></section>` : ''; }).join('');
     const ml = todo.some(r => r.u === 'ml');
@@ -150,7 +169,7 @@
       ${groups}
       <div class="mjSum"><div><small>${T('المجموع التقديري','Estimated total')}</small><b>${KD(total)} <span>${T('د.ك','KD')}</span></b></div><div><small>${T('آخر تحديث للأسعار','Prices updated')}</small><b>${esc(P.updated || '—')}</b></div></div>
       ${miss.length ? `<p class="mjNote warn">${svg('info',14)} ${T(`${miss.length} صنف مو موجود في ${S.ar} حسب آخر تحديث. أدوّر عليه وقت تجهيز الطلب، وإذا ما لقيته أقترح لك مكان ثاني.`, `${miss.length} item(s) not listed at ${S.en}; I'll look for them when preparing the order.`)}</p>` : ''}
-      ${ml ? `<p class="mjNote">${svg('info',14)} ${T('الخلطات المنزلية كمياتها بالمل بعد العصر، فيُحسب لها كيس واحد.','House blends are in ml of juice, so one bag is counted for them.')}</p>` : ''}
+      ${ml ? `<p class="mjNote">${svg('info',14)} ${T('الكميات اللي بالمل عصير تتحول لحبات أو غرامات تشتريها، والمصدر مكتوب تحت كل صنف.','Juice amounts in ml are turned into pieces or grams to buy; the basis is shown under each item.')}</p>` : ''}
       <div class="mjActs"><button type="button" class="pri" data-order>${logo(store, 24)}<span>${T(`جهّز الطلب في ${S.ar} · ${groc.length} صنف`, `Prepare ${S.en} order · ${groc.length}`)}</span></button><button type="button" data-refresh>${svg('refresh',16)}<span>${T('حدّث الأسعار والأماكن','Refresh prices')}</span></button><button type="button" data-copy>${svg('copy',16)}<span>${T('انسخ القائمة','Copy list')}</span></button></div>
       <p class="mjNote">${svg('info',14)} ${T('«جهّز الطلب» ينسخ الطلب ويفتح كلود: الصقه، وأنا أجهز السلة في حسابك وأوقف قبل الدفع. ما يتأكد شي إلا بموافقتك.','“Prepare” copies the order and opens Claude: paste it, I fill the basket and stop before payment. Nothing is placed without your approval.')}</p>`
       : `<div class="mjEmpty">${svg('cart',30)}<b>${T('القائمة فاضية','The list is empty')}</b><p>${T('في أي وصفة اضغط «ما عندي» جنب المكوّن، أو «تسوق» لتضيف الوصفة كاملة.','In any recipe press “Missing” beside an ingredient, or “Shop” to add the whole recipe.')}</p></div>`}
@@ -162,7 +181,7 @@
       const s = e.target.closest('[data-store]'); if (s) { write(storeKey, s.dataset.store); sheet(); return; }
       const q = e.target.closest('[data-q]'); if (q) { const sel = read(pKey, {}); const it = sel[q.dataset.q]; if (it) { it.qty = Math.max(1, Math.min(20, (it.qty || 1) + Number(q.dataset.d))); write(pKey, sel); sheet(); } return; }
       const b = e.target.closest('[data-buy]'); if (b) { const d = read(doneKey, {}); d[b.dataset.buy] ? delete d[b.dataset.buy] : d[b.dataset.buy] = 1; write(doneKey, d); sheet(); button(); return; }
-      if (e.target.closest('[data-copy]')) { copy(todo.map(r => `${r.name}: ${Math.round(r.n)} ${r.u === 'g' ? T('غرام','g') : r.u === 'capsules' ? T('كبسولة','caps') : T('مل','ml')}${r.o ? ` · ${r.o.product} × ${r.o.packs}` : ''}${r.vendor ? ` · ${T(r.vendor.ar, r.vendor.en)}` : ''}`).join('\n'), e.target.closest('[data-copy]')); return; }
+      if (e.target.closest('[data-copy]')) { copy(todo.map(r => { const nd = need(r); return `${r.name}: ${nd && nd.pcs ? `${nd.pcs} ${nd.noun} (≈ ${Math.round(nd.g)} ${T('غ','g')})` : nd && r.u === 'ml' ? `${Math.ceil(nd.g / 10) * 10} ${T('غرام','g')}` : `${Q(r.n)} ${r.u === 'g' ? T('غرام','g') : r.u === 'capsules' ? T('كبسولة','caps') : T('مل','ml')}`}${r.o ? ` · ${r.o.product} × ${r.o.packs}` : ''}${r.vendor ? ` · ${T(r.vendor.ar, r.vendor.en)}` : ''}`; }).join('\n'), e.target.closest('[data-copy]')); return; }
       if (e.target.closest('[data-order]')) { const txt = orderText(store, groc) + (vend.length ? '\n\n' + T('ومن المحامص والمتاجر:','And from roasters:') + '\n' + vend.map(r => `- ${r.name} · ${T(r.vendor.ar, r.vendor.en)} · ${r.qty} × ${r.packN}${r.u === 'g' ? ' g' : ''} · ${r.vendor.url}`).join('\n') : ''); copy(txt, e.target.closest('[data-order]')); window.open('https://claude.ai/new?q=' + encodeURIComponent(txt), '_blank', 'noopener'); return; }
       if (e.target.closest('[data-refresh]')) { const txt = T('حدّث أسعار قائمة التسوق في موقع الضيافة (مستودع mj-hospitality، الملف version-21/shop-prices.js) من طلبات مارت والجمعيات ولولو وسلطان وكارفور وجراند هايبر، مع المصدر والتاريخ، لهالأصناف:\n', 'Refresh the hospitality shopping prices (repo mj-hospitality, version-21/shop-prices.js) for:\n') + todo.map(r => '- ' + r.name).join('\n'); copy(txt, e.target.closest('[data-refresh]')); window.open('https://claude.ai/new?q=' + encodeURIComponent(txt), '_blank', 'noopener'); }
     });

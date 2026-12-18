@@ -70,3 +70,4 @@
 .mjProdBuy small{font:400 11px Cairo,sans-serif;color:#9c8c72;border-inline-start:1px solid #3a2f20;padding-inline-start:7px}
 .mjProdBuy[aria-pressed="true"]{border-color:#d9bd8b;background:linear-gradient(130deg,rgba(134,94,35,.38),rgba(51,38,18,.5));color:#f5dfb9}
 .juiceExperience .jpBuyBtn.on{border-color:#d9bd8b;color:#f2dcb4;border-style:solid;background:rgba(201,168,106,.12)}
+.mjBasis{color:#86775e}
