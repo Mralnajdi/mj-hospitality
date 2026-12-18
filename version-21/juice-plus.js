@@ -45,6 +45,7 @@
     up:'<path d="M12 19V5M6 11l6-6 6 6"/>',
     spread:'<path d="M12 4v16M5 9l-2 3 2 3M19 9l2 3-2 3M3 12h6M15 12h6"/>',
     miss:'<circle cx="12" cy="12" r="8"/><path d="M6.5 17.5l11-11"/>',
+    spark:'<path d="M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8zM19 16l.8 2.2L22 19l-2.2.8L19 22l-.8-2.2L16 19l2.2-.8z"/>',
     store:'<path d="M4 9l1.5-5h13L20 9M5 9v11h14V9M4 9h16"/>', plus:'<path d="M12 5v14M5 12h14"/>', minus:'<path d="M5 12h14"/>'
   };
   const svg = (n, s = 20) => `<svg width="${s}" height="${s}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${SVG[n]}</svg>`;
@@ -402,7 +403,9 @@
   function mixer() {
     const field = document.querySelector('.juiceMixIngredientsStep'); if (!field || field.querySelector('.jpX')) return;
     const grid = field.querySelector('.juiceMixIngredients');
-    grid.insertAdjacentHTML('afterend', '<div class="jpX"></div>');
+    grid.insertAdjacentHTML('afterend', '<div class="jpXActions"><span class="jpXAddWrap"></span></div><div class="jpX"></div>');
+    const sug = field.querySelector('#mjSuggest');
+    if (sug) { sug.removeAttribute('style'); sug.className = 'jpXAct jpXSuggest'; sug.innerHTML = `${svg('spark',16)}<span>${T('اقترح مكونات','Suggest ingredients')}</span>`; field.querySelector('.jpXActions').appendChild(sug); }
     drawX();
     const mx = document.querySelector('.juiceMixer');
     ['change','input','click'].forEach(ev => mx.addEventListener(ev, e => { if (e.target.closest('.jpX')) return; setTimeout(xMix, 0); }));
@@ -413,13 +416,15 @@
     const sel = xSel();
     const chips = sel.map(k => XALL[k]).filter(Boolean).map(x => `<span class="jpXChip"><span class="jpIcon sm"><span style="background-image:url(${ROOT}${x.slug}.webp)"></span></span>${T(x.ar, x.en)}<button type="button" data-x-rm="${x.slug}" aria-label="${T('إزالة','Remove')}">${svg('x',12)}</button></span>`).join('');
     const cat = XCATS.find(c => c[0] === xCat);
-    host.innerHTML = `<div class="jpXBar"><button type="button" class="jpXAdd${xOpen ? ' on' : ''}" data-x-toggle aria-expanded="${xOpen}">${svg(xOpen ? 'x' : 'plus',15)}<span>${T('مكونات أخرى','More ingredients')}</span>${sel.length ? `<em>${sel.length}</em>` : ''}</button>${chips}</div>` +
+    const wrap = document.querySelector('.jpXAddWrap');
+    if (wrap) wrap.innerHTML = `<button type="button" class="jpXAct jpXAdd${xOpen ? ' on' : ''}" data-x-toggle aria-expanded="${xOpen}">${svg(xOpen ? 'x' : 'plus',16)}<span>${T('مكونات أخرى','More ingredients')}</span>${sel.length ? `<em>${sel.length}</em>` : ''}</button>`;
+    host.innerHTML = (chips ? `<div class="jpXBar">${chips}</div>` : '') +
       (xOpen ? `<div class="jpXPanel"><div class="jpXTabs" role="tablist">${XCATS.map(c => { const n = c[3].filter(x => sel.includes(x[0])).length; return `<button type="button" role="tab" aria-selected="${c[0] === xCat}" data-x-cat="${c[0]}">${T(c[1], c[2])}${n ? `<em>${n}</em>` : ''}</button>`; }).join('')}</div>` +
       `<div class="jpXGrid">${cat[3].map(([k, a, e]) => `<button type="button" class="jpXItem${sel.includes(k) ? ' on' : ''}" data-x-item="${k}" aria-pressed="${sel.includes(k)}"><span class="jpIcon sm"><span style="background-image:url(${ROOT}${k}.webp)"></span></span><span>${T(a, e)}</span><i>${svg('plus',12)}</i></button>`).join('')}</div>` +
       `<div class="jpXFoot"><small>${svg('info',13)} ${T('تختار أكثر من مكوّن، ويدخلون الحسبة مباشرة','Pick several; they join the blend at once')}</small><button type="button" data-x-toggle class="jpXDone">${T('تم','Done')}</button></div></div>` : '');
   }
   document.addEventListener('click', e => {
-    const x = e.target.closest('.jpX'); if (!x || document.documentElement.classList.contains('mjNotesOn')) return;
+    const x = e.target.closest('.jpX, .jpXAddWrap'); if (!x || document.documentElement.classList.contains('mjNotesOn')) return;
     const t = e.target.closest('[data-x-toggle],[data-x-cat],[data-x-item],[data-x-rm]'); if (!t) return;
     e.preventDefault();
     let sel = xSel();
