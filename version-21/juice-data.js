@@ -160,75 +160,65 @@ window.MJ_JUICE_DATA={
       "ingredients": [
         [
           [
-            "ملفوف أحمر",
-            "Red cabbage"
+            "عصير ملفوف أحمر",
+            "Red cabbage juice"
           ],
-          200,
-          "g"
+          null,
+          ""
         ],
         [
           [
-            "تفاح أحمر",
-            "Red apple"
+            "عصير تفاح",
+            "Apple juice"
           ],
-          300,
-          "g"
+          null,
+          ""
         ],
         [
           [
-            "فجل أبيض طويل",
-            "Daikon"
+            "عصير فجل أبيض طويل",
+            "Daikon juice"
           ],
-          100,
-          "g"
+          null,
+          ""
         ],
         [
           [
-            "شمندر ذهبي",
-            "Golden beet"
+            "عصير شمندر ذهبي",
+            "Golden beet juice"
           ],
-          150,
-          "g"
+          null,
+          ""
         ],
         [
           [
-            "جزر أبيض",
-            "Parsnip"
+            "عصير جزر أبيض",
+            "Parsnip juice"
           ],
-          100,
-          "g"
+          null,
+          ""
         ]
       ],
-      "steps": [
-        [
-          "قطّع الملفوف شرائح عريضة، وقشّر الشمندر وقطّعه أرباعاً.",
-          "Cut the cabbage into wide strips; peel and quarter the beet."
-        ],
-        [
-          "اعصر الملفوف أولاً، ثم الفجل، ثم الجزر الأبيض.",
-          "Juice the cabbage first, then the daikon, then the parsnip."
-        ],
-        [
-          "أضف الشمندر، وبعده التفاح حتى يدفع كل البقايا.",
-          "Add the beet, then the apple to push everything through."
-        ],
-        [
-          "قلّب العصير وقدّمه بارداً.",
-          "Stir and serve cold."
-        ]
-      ],
+      "steps": [],
       "sourceUrl": "https://www.goodnature.com/blog/goodnature-world-juicing-championship-2019-video-and-winning-recipes",
       "quantityNote": [
-        "المصدر يذكر المكونات دون أوزان؛ المقادير هنا معايرة للتجربة المنزلية على AUTO10S.",
-        "The source lists ingredients without weights; these amounts are a home adaptation for the AUTO10S."
+        "المصدر الأصلي يذكر أسماء المكونات فقط؛ لا يحدد أوزانًا أو كمية نهائية أو خطوات تحضير. لا توجد مقادير أصلية منشورة.",
+        "The original source lists ingredient names only; it does not specify weights, a final yield, or preparation steps. No original quantities are published."
       ],
-      "yield": "≈ 500 مل",
+      "yield": [
+        "غير محدد بالمصدر",
+        "Not specified by source"
+      ],
       "benefits": [
         "provitamin-a",
         "colourful"
       ],
       "imageAsset": "juice-recipe-purple-roots.webp",
-      "isAwardWinner": true
+      "isAwardWinner": true,
+      "methodNote": [
+        "طريقة التحضير غير منشورة في المصدر. لن أضيف خطوات وأصفها بأنها أصلية.",
+        "The source does not publish preparation steps; none are presented as original."
+      ]
     },
     {
       "id": "above-beyond",
@@ -275,62 +265,56 @@ window.MJ_JUICE_DATA={
       "ingredients": [
         [
           [
-            "تفاح أخضر",
-            "Green apple"
+            "عصير تفاح أخضر",
+            "Green apple juice"
           ],
-          500,
-          "g"
+          null,
+          ""
         ],
         [
           [
-            "ليمون مقشّر",
-            "Peeled lemon"
+            "عصير زنجبيل",
+            "Ginger juice"
           ],
-          60,
-          "g"
+          null,
+          ""
         ],
         [
           [
-            "زنجبيل طازج",
-            "Fresh ginger"
+            "عصير ليمون",
+            "Lemon juice"
           ],
-          20,
-          "g"
+          null,
+          ""
         ],
         [
           [
-            "سبيرولينا زرقاء (مسحوق)",
-            "Blue spirulina powder"
+            "سبيرولينا زرقاء",
+            "Blue spirulina"
           ],
-          2,
-          "g"
+          null,
+          ""
         ]
       ],
-      "steps": [
-        [
-          "قطّع التفاح أرباعاً وانزع البذور.",
-          "Quarter and core the apples."
-        ],
-        [
-          "اعصر الزنجبيل بين قطع التفاح، وأضف الليمون في الأخير.",
-          "Juice the ginger between apple pieces; add the lemon last."
-        ],
-        [
-          "ذوّب السبيرولينا في 50 مل من العصير، ثم أرجعها للكوب وقلّب حتى يصير لونه أزرق.",
-          "Dissolve the spirulina in 50 ml of juice, return it and stir until blue."
-        ]
-      ],
+      "steps": [],
       "sourceUrl": "https://www.goodnature.com/blog/goodnature-world-juicing-championship-2019-video-and-winning-recipes",
       "quantityNote": [
-        "المصدر يذكر المكونات دون أوزان؛ المقادير هنا معايرة للتجربة المنزلية على AUTO10S.",
-        "The source lists ingredients without weights; these amounts are a home adaptation for the AUTO10S."
+        "المصدر الأصلي يذكر أسماء المكونات فقط؛ لا يحدد أوزانًا أو كمية نهائية أو خطوات تحضير. لا توجد مقادير أصلية منشورة.",
+        "The original source lists ingredient names only; it does not specify weights, a final yield, or preparation steps. No original quantities are published."
       ],
-      "yield": "≈ 500 مل",
+      "yield": [
+        "غير محدد بالمصدر",
+        "Not specified by source"
+      ],
       "benefits": [
         "vitamin-c"
       ],
       "imageAsset": "juice-recipe-above-beyond.webp",
-      "isAwardWinner": false
+      "isAwardWinner": false,
+      "methodNote": [
+        "طريقة التحضير غير منشورة في المصدر. لن أضيف خطوات وأصفها بأنها أصلية.",
+        "The source does not publish preparation steps; none are presented as original."
+      ]
     },
     {
       "id": "haka",
@@ -377,63 +361,57 @@ window.MJ_JUICE_DATA={
       "ingredients": [
         [
           [
-            "برتقال مقشّر",
-            "Peeled orange"
+            "عصير شمندر",
+            "Beet juice"
           ],
-          300,
-          "g"
+          null,
+          ""
         ],
         [
           [
-            "تفاح أحمر",
-            "Red apple"
+            "عصير فجل أبيض طويل",
+            "Daikon juice"
           ],
-          250,
-          "g"
+          null,
+          ""
         ],
         [
           [
-            "شمندر",
-            "Beetroot"
+            "عصير برتقال",
+            "Orange juice"
           ],
-          200,
-          "g"
+          null,
+          ""
         ],
         [
           [
-            "فجل أبيض طويل",
-            "Daikon"
+            "عصير تفاح أحمر",
+            "Red apple juice"
           ],
-          100,
-          "g"
+          null,
+          ""
         ]
       ],
-      "steps": [
-        [
-          "قشّر البرتقال وأزل القشرة البيضاء.",
-          "Peel the oranges and remove the pith."
-        ],
-        [
-          "اعصر البرتقال، ثم الفجل، ثم الشمندر.",
-          "Juice the orange, then the daikon, then the beet."
-        ],
-        [
-          "أنهِ بالتفاح وقلّب العصير.",
-          "Finish with the apple and stir."
-        ]
-      ],
+      "steps": [],
       "sourceUrl": "https://www.goodnature.com/blog/goodnature-world-juicing-championship-2019-video-and-winning-recipes",
       "quantityNote": [
-        "المصدر يذكر المكونات دون أوزان؛ المقادير هنا معايرة للتجربة المنزلية على AUTO10S.",
-        "The source lists ingredients without weights; these amounts are a home adaptation for the AUTO10S."
+        "المصدر الأصلي يذكر أسماء المكونات فقط؛ لا يحدد أوزانًا أو كمية نهائية أو خطوات تحضير. لا توجد مقادير أصلية منشورة.",
+        "The original source lists ingredient names only; it does not specify weights, a final yield, or preparation steps. No original quantities are published."
       ],
-      "yield": "≈ 500 مل",
+      "yield": [
+        "غير محدد بالمصدر",
+        "Not specified by source"
+      ],
       "benefits": [
         "vitamin-c",
         "colourful"
       ],
       "imageAsset": "juice-recipe-haka.webp",
-      "isAwardWinner": false
+      "isAwardWinner": false,
+      "methodNote": [
+        "طريقة التحضير غير منشورة في المصدر. لن أضيف خطوات وأصفها بأنها أصلية.",
+        "The source does not publish preparation steps; none are presented as original."
+      ]
     },
     {
       "id": "hawaii-sunrise",
@@ -480,86 +458,76 @@ window.MJ_JUICE_DATA={
       "ingredients": [
         [
           [
-            "أناناس مقشّر",
-            "Peeled pineapple"
+            "عصير أناناس",
+            "Pineapple juice"
           ],
-          400,
-          "g"
+          null,
+          ""
         ],
         [
           [
-            "تفاح أخضر",
-            "Green apple"
+            "عصير ليم",
+            "Lime juice"
           ],
-          200,
-          "g"
+          null,
+          ""
         ],
         [
           [
-            "ليم مقشّر",
-            "Peeled lime"
+            "عصير كركم (ʻOlena)",
+            "ʻOlena (turmeric) juice"
           ],
-          40,
-          "g"
+          null,
+          ""
         ],
         [
           [
-            "كركم طازج",
-            "Fresh turmeric"
+            "عصير زنجبيل",
+            "Ginger juice"
           ],
-          10,
-          "g"
+          null,
+          ""
         ],
         [
           [
-            "زنجبيل طازج",
-            "Fresh ginger"
+            "عصير تفاح أخضر",
+            "Green apple juice"
           ],
-          10,
-          "g"
+          null,
+          ""
         ],
         [
           [
-            "ماء فوّار بارد",
-            "Cold sparkling water"
+            "شمبانيا إسبانية",
+            "Spanish champagne"
           ],
-          150,
-          "ml"
+          null,
+          ""
         ]
       ],
-      "steps": [
-        [
-          "قطّع الأناناس مكعبات كبيرة.",
-          "Cut the pineapple into large chunks."
-        ],
-        [
-          "اعصر الكركم والزنجبيل بين قطع الأناناس.",
-          "Juice the turmeric and ginger between pineapple chunks."
-        ],
-        [
-          "أضف الليم، ثم أنهِ بالتفاح.",
-          "Add the lime, then finish with the apple."
-        ],
-        [
-          "صب العصير في كوب فيه ثلج، وأضف الماء الفوار على الوجه بهدوء.",
-          "Pour over ice and top gently with sparkling water."
-        ]
-      ],
+      "steps": [],
       "notes": [
         "الوصفة الأصلية فيها شمبانيا، وتم استبدالها بماء فوّار.",
         "The original uses champagne; replaced with sparkling water."
       ],
       "sourceUrl": "https://www.goodnature.com/blog/goodnature-world-juicing-championship-2019-video-and-winning-recipes",
       "quantityNote": [
-        "المصدر يذكر المكونات دون أوزان؛ المقادير هنا معايرة للتجربة المنزلية على AUTO10S.",
-        "The source lists ingredients without weights; these amounts are a home adaptation for the AUTO10S."
+        "المصدر الأصلي يذكر أسماء المكونات فقط؛ لا يحدد أوزانًا أو كمية نهائية أو خطوات تحضير. لا توجد مقادير أصلية منشورة.",
+        "The original source lists ingredient names only; it does not specify weights, a final yield, or preparation steps. No original quantities are published."
       ],
-      "yield": "≈ 500 مل",
+      "yield": [
+        "غير محدد بالمصدر",
+        "Not specified by source"
+      ],
       "benefits": [
         "vitamin-c"
       ],
       "imageAsset": "juice-recipe-hawaii-sunrise.webp",
-      "isAwardWinner": false
+      "isAwardWinner": false,
+      "methodNote": [
+        "طريقة التحضير غير منشورة في المصدر. لن أضيف خطوات وأصفها بأنها أصلية.",
+        "The source does not publish preparation steps; none are presented as original."
+      ]
     },
     {
       "id": "immune-boost",
@@ -609,105 +577,95 @@ window.MJ_JUICE_DATA={
             "جزر",
             "Carrot"
           ],
-          250,
-          "g"
-        ],
-        [
-          [
-            "تفاح أخضر",
-            "Green apple"
-          ],
-          200,
-          "g"
+          null,
+          ""
         ],
         [
           [
             "كرفس",
             "Celery"
           ],
-          150,
-          "g"
+          null,
+          ""
         ],
         [
           [
             "شمندر",
-            "Beetroot"
+            "Beet"
           ],
-          100,
-          "g"
+          null,
+          ""
         ],
         [
           [
             "أوراق شمندر",
             "Beet greens"
           ],
-          30,
-          "g"
+          null,
+          ""
         ],
         [
           [
-            "ليمون مقشّر",
-            "Peeled lemon"
+            "زنجبيل",
+            "Ginger"
           ],
-          40,
-          "g"
+          null,
+          ""
         ],
         [
           [
-            "زنجبيل طازج",
-            "Fresh ginger"
+            "كركم",
+            "Turmeric"
           ],
-          10,
-          "g"
+          null,
+          ""
         ],
         [
           [
-            "كركم طازج",
-            "Fresh turmeric"
+            "ليمون",
+            "Lemon"
           ],
-          10,
-          "g"
+          null,
+          ""
         ],
         [
           [
-            "ثوم مقشّر",
-            "Peeled garlic"
+            "تفاح أخضر",
+            "Green apple"
           ],
-          4,
-          "g"
+          null,
+          ""
+        ],
+        [
+          [
+            "ثوم",
+            "Garlic"
+          ],
+          null,
+          ""
         ]
       ],
-      "steps": [
-        [
-          "ابدأ بأوراق الشمندر والكرفس.",
-          "Start with the beet greens and celery."
-        ],
-        [
-          "أضف الثوم والزنجبيل والكركم بين قطع الجزر.",
-          "Add garlic, ginger and turmeric between carrot pieces."
-        ],
-        [
-          "اعصر الشمندر والليمون.",
-          "Juice the beet and lemon."
-        ],
-        [
-          "أنهِ بالتفاح وقلّب العصير.",
-          "Finish with the apple and stir."
-        ]
-      ],
+      "steps": [],
       "sourceUrl": "https://www.goodnature.com/blog/wjc-best-juice-in-texas-winning-recipes",
       "quantityNote": [
-        "المصدر يذكر المكونات دون أوزان؛ المقادير هنا معايرة للتجربة المنزلية على AUTO10S.",
-        "The source lists ingredients without weights; these amounts are a home adaptation for the AUTO10S."
+        "المصدر الأصلي يذكر أسماء المكونات فقط؛ لا يحدد أوزانًا أو كمية نهائية أو خطوات تحضير. لا توجد مقادير أصلية منشورة.",
+        "The original source lists ingredient names only; it does not specify weights, a final yield, or preparation steps. No original quantities are published."
       ],
-      "yield": "≈ 500 مل",
+      "yield": [
+        "غير محدد بالمصدر",
+        "Not specified by source"
+      ],
       "benefits": [
         "vitamin-c",
         "provitamin-a",
         "colourful"
       ],
       "imageAsset": "juice-recipe-immune-boost.webp",
-      "isAwardWinner": true
+      "isAwardWinner": true,
+      "methodNote": [
+        "طريقة التحضير غير منشورة في المصدر. لن أضيف خطوات وأصفها بأنها أصلية.",
+        "The source does not publish preparation steps; none are presented as original."
+      ]
     },
     {
       "id": "post-malone",
@@ -754,82 +712,72 @@ window.MJ_JUICE_DATA={
       "ingredients": [
         [
           [
-            "رقي منزوع القشر",
-            "Watermelon, rind removed"
+            "رقي",
+            "Watermelon"
           ],
-          500,
-          "g"
+          null,
+          ""
         ],
         [
           [
-            "أناناس مقشّر",
-            "Peeled pineapple"
+            "أناناس",
+            "Pineapple"
           ],
-          200,
-          "g"
+          null,
+          ""
         ],
         [
           [
-            "كيوي مقشّر",
-            "Peeled kiwi"
+            "كيوي",
+            "Kiwi"
           ],
-          100,
-          "g"
+          null,
+          ""
         ],
         [
           [
-            "ليم مقشّر",
-            "Peeled lime"
+            "ليم",
+            "Lime"
           ],
-          30,
-          "g"
+          null,
+          ""
         ],
         [
           [
-            "نعناع طازج",
-            "Fresh mint"
+            "نعناع",
+            "Mint"
           ],
-          8,
-          "g"
+          null,
+          ""
         ],
         [
           [
-            "ملح رقائق",
-            "Flake salt"
+            "ملح رقائق آيسلندي",
+            "Icelandic flake salt"
           ],
-          0.5,
-          "g"
+          null,
+          ""
         ]
       ],
-      "steps": [
-        [
-          "حط النعناع أولاً، وفوقه الكيوي.",
-          "Add the mint first, then the kiwi."
-        ],
-        [
-          "اعصر الأناناس، ثم الرقي، ثم الليم.",
-          "Juice the pineapple, then the watermelon, then the lime."
-        ],
-        [
-          "ذوّب الملح في العصير وقلّبه.",
-          "Dissolve the salt in the juice."
-        ],
-        [
-          "قدّمه على ثلج.",
-          "Serve over ice."
-        ]
-      ],
+      "steps": [],
       "sourceUrl": "https://www.goodnature.com/blog/wjc-best-juice-in-texas-winning-recipes",
       "quantityNote": [
-        "المصدر يذكر المكونات دون أوزان؛ المقادير هنا معايرة للتجربة المنزلية على AUTO10S.",
-        "The source lists ingredients without weights; these amounts are a home adaptation for the AUTO10S."
+        "المصدر الأصلي يذكر أسماء المكونات فقط؛ لا يحدد أوزانًا أو كمية نهائية أو خطوات تحضير. لا توجد مقادير أصلية منشورة.",
+        "The original source lists ingredient names only; it does not specify weights, a final yield, or preparation steps. No original quantities are published."
       ],
-      "yield": "≈ 500 مل",
+      "yield": [
+        "غير محدد بالمصدر",
+        "Not specified by source"
+      ],
       "benefits": [
         "vitamin-c"
       ],
       "imageAsset": "juice-recipe-post-malone.webp",
-      "isAwardWinner": false
+      "isAwardWinner": false,
+      "methodNote": [
+        "طريقة التحضير غير منشورة في المصدر. لن أضيف خطوات وأصفها بأنها أصلية.",
+        "The source does not publish preparation steps; none are presented as original."
+      ]
     },
     {
       "id": "ginger-ade",
@@ -934,19 +882,30 @@ window.MJ_JUICE_DATA={
       ],
       "steps": [
         [
-          "اغسل التفاح والخيار والبقدونس والكرنب؛ قطّع ما لا يدخل في فتحة الحوض.",
-          "Wash the apple, cucumber, parsley and kale; cut pieces to fit the hopper."
+          "استخدم التفاح كما هو؛ إذا كان أكبر من فتحة العصارة، قطّعه بالحجم المناسب.",
+          "Use the apple as is; if it is larger than the juicer mouth, cut it to a suitable size."
         ],
         [
-          "قشّر الليمون والثوم والزنجبيل، وانزع طرف الخيار.",
-          "Peel the lemon, garlic and ginger; trim the cucumber."
+          "قشّر الليمون والثوم والزنجبيل. أزل ساق الخيار وقطّعه.",
+          "Peel the lemon, garlic, and ginger. Remove the cucumber stem and cut it."
         ],
         [
-          "اعصر المكونات بالتناوب بين الأوراق والمكونات الصلبة، ثم قدّم العصير مباشرة.",
-          "Juice, alternating leafy and firm ingredients, then serve immediately."
+          "اغسل البقدونس والكرنب الأجعد جيدًا وقطّعهما.",
+          "Wash the parsley and kale well and cut them."
+        ],
+        [
+          "اعصر جميع المكونات وفق تعليمات العصارة.",
+          "Juice all ingredients according to the juicer instructions."
+        ],
+        [
+          "اشربه مباشرة، أو برّده ساعة ثم قدّمه.",
+          "Drink immediately, or chill for an hour before serving."
         ]
       ],
-      "yield": "≈ 500 مل",
+      "yield": [
+        "350 مل",
+        "350 ml"
+      ],
       "sourceLabel": [
         "وصفة Kuvings الأصلية",
         "Original Kuvings recipe"
@@ -956,7 +915,15 @@ window.MJ_JUICE_DATA={
         "vitamin-c"
       ],
       "imageAsset": "juice-recipe-ginger-ade.webp",
-      "isAwardWinner": false
+      "isAwardWinner": false,
+      "quantityNote": [
+        "المقادير والكمية كما وردت في وصفة Kuvings الرسمية.",
+        "Amounts and yield as published in the official Kuvings recipe."
+      ],
+      "methodNote": [
+        "خطوات التحضير مترجمة عن المصدر الرسمي.",
+        "Preparation steps translated from the official source."
+      ]
     },
     {
       "id": "green-vegetable",
@@ -1052,19 +1019,30 @@ window.MJ_JUICE_DATA={
       ],
       "steps": [
         [
-          "اغسل السبانخ والكرنب والكرفس وقطّعها.",
-          "Wash and cut the spinach, kale and celery."
+          "اغسل السبانخ والكرنب الأجعد والكرفس جيدًا وقطّعها إلى أحجام مناسبة.",
+          "Wash the spinach, kale, and celery well and cut them to suitable sizes."
         ],
         [
-          "أزل أطراف الجزر وقشّر الشمام وقطّعه؛ قشّر الليمون.",
-          "Trim the carrots, peel and cut the melon, and peel the lemon."
+          "أزل أطراف الجزر. قشّر الشمام وقطّعه إلى أحجام مناسبة.",
+          "Remove the carrot ends. Peel and cut the melon into suitable sizes."
         ],
         [
-          "اعصر المكونات بالتناوب وقدّم العصير فورًا.",
-          "Juice the ingredients in alternating batches and serve immediately."
+          "قشّر الليمون.",
+          "Peel the lemon."
+        ],
+        [
+          "اعصر جميع المكونات وفق تعليمات العصارة.",
+          "Juice all ingredients according to the juicer instructions."
+        ],
+        [
+          "اشربه مباشرة، أو برّده ساعة ثم قدّمه.",
+          "Drink immediately, or chill for an hour before serving."
         ]
       ],
-      "yield": "≈ 500 مل",
+      "yield": [
+        "350 مل",
+        "350 ml"
+      ],
       "sourceLabel": [
         "وصفة Kuvings الأصلية",
         "Original Kuvings recipe"
@@ -1076,7 +1054,15 @@ window.MJ_JUICE_DATA={
         "colourful"
       ],
       "imageAsset": "juice-recipe-green-vegetable.webp",
-      "isAwardWinner": false
+      "isAwardWinner": false,
+      "quantityNote": [
+        "المقادير والكمية كما وردت في وصفة Kuvings الرسمية.",
+        "Amounts and yield as published in the official Kuvings recipe."
+      ],
+      "methodNote": [
+        "خطوات التحضير مترجمة عن المصدر الرسمي.",
+        "Preparation steps translated from the official source."
+      ]
     },
     {
       "id": "multi-vitamin",
@@ -1188,23 +1174,30 @@ window.MJ_JUICE_DATA={
       ],
       "steps": [
         [
-          "أزل أعناق الطماطم.",
-          "Remove the tomato stems."
+          "أزل أعناق الطماطم. إذا كانت أكبر من فتحة العصارة، قطّعها بالحجم المناسب.",
+          "Remove the tomato stems. If larger than the juicer mouth, cut them to a suitable size."
         ],
         [
-          "اغسل الجزر والشمندر وقشّر الشمندر؛ قطّع الخضار إلى أحجام مناسبة.",
-          "Wash the carrots and beet; peel the beet and cut the vegetables to fit."
+          "اغسل الجزر والشمندر المقشّر وقطّعهما.",
+          "Wash and cut the carrots and peeled beets."
         ],
         [
-          "اغسل الكرفس والملفوف والسبانخ والكرنب والبقدونس.",
-          "Wash the celery, cabbage, spinach, kale and parsley."
+          "اغسل الكرفس والملفوف والسبانخ والكرنب الأجعد والبقدونس، وقطّع الأوراق بحسب حجمها.",
+          "Wash the celery, cabbage, spinach, kale, and parsley; cut the leaves to suitable sizes."
         ],
         [
-          "اعصر المكونات بالتناوب بين الصلب والأوراق، وقدّمها مباشرة.",
-          "Juice, alternating firm vegetables and leaves, then serve immediately."
+          "اعصر جميع المكونات وفق تعليمات العصارة.",
+          "Juice all ingredients according to the juicer instructions."
+        ],
+        [
+          "اشربه مباشرة، أو برّده ساعة ثم قدّمه.",
+          "Drink immediately, or chill for an hour before serving."
         ]
       ],
-      "yield": "≈ 500 مل",
+      "yield": [
+        "350 مل",
+        "350 ml"
+      ],
       "sourceLabel": [
         "وصفة Kuvings الأصلية",
         "Original Kuvings recipe"
@@ -1215,7 +1208,15 @@ window.MJ_JUICE_DATA={
         "colourful"
       ],
       "imageAsset": "juice-recipe-multi-vitamin.webp",
-      "isAwardWinner": false
+      "isAwardWinner": false,
+      "quantityNote": [
+        "المقادير والكمية كما وردت في وصفة Kuvings الرسمية.",
+        "Amounts and yield as published in the official Kuvings recipe."
+      ],
+      "methodNote": [
+        "خطوات التحضير مترجمة عن المصدر الرسمي.",
+        "Preparation steps translated from the official source."
+      ]
     },
     {
       "id": "gold-kiwi-carrot",
@@ -1287,19 +1288,30 @@ window.MJ_JUICE_DATA={
       ],
       "steps": [
         [
-          "قشّر الكيوي وأزل القلب القاسي إذا وجد.",
-          "Peel the kiwi and remove any hard core."
+          "قشّر الكيوي الذهبي وأزل قلبه القاسي.",
+          "Peel and core the gold kiwis."
         ],
         [
-          "اغسل الجزر وقطّعه، ثم قشّر البرتقال.",
-          "Wash and cut the carrot, then peel the orange."
+          "اغسل الجزر جيدًا وقطّعه.",
+          "Wash the carrots well and cut them."
         ],
         [
-          "اعصر المكونات وقدّم العصير مباشرة.",
-          "Juice the ingredients and serve immediately."
+          "قشّر البرتقال.",
+          "Peel the orange."
+        ],
+        [
+          "اعصر جميع المكونات وفق تعليمات العصارة.",
+          "Juice all ingredients according to the juicer instructions."
+        ],
+        [
+          "اشربه مباشرة، أو برّده ساعة ثم قدّمه.",
+          "Drink immediately, or chill for an hour before serving."
         ]
       ],
-      "yield": "≈ 500 مل",
+      "yield": [
+        "350 مل",
+        "350 ml"
+      ],
       "sourceLabel": [
         "وصفة Kuvings الأصلية",
         "Original Kuvings recipe"
@@ -1310,7 +1322,15 @@ window.MJ_JUICE_DATA={
         "provitamin-a"
       ],
       "imageAsset": "juice-recipe-gold-kiwi-carrot.webp",
-      "isAwardWinner": false
+      "isAwardWinner": false,
+      "quantityNote": [
+        "المقادير والكمية كما وردت في وصفة Kuvings الرسمية.",
+        "Amounts and yield as published in the official Kuvings recipe."
+      ],
+      "methodNote": [
+        "خطوات التحضير مترجمة عن المصدر الرسمي.",
+        "Preparation steps translated from the official source."
+      ]
     },
     {
       "id": "abu-jasim-ruby-roots",
