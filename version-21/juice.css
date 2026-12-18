@@ -41,7 +41,9 @@ html body #app .iceExperience>.categorySwitcher{grid-template-columns:none!impor
 .ucRecipeImage{background-image:url("assets/../assets/juice-sheet-v2.webp?rev=21.3.7");background-repeat:no-repeat;background-size:400% 300%;background-position:var(--juice-x,0%) var(--juice-y,0%);}
 .iceJuiceDetailImage{width:100%;aspect-ratio:1/1;display:block;border-radius:18px;overflow:hidden;}
 
-#app .juiceExperience .hero>img{object-position:center top!important}
+#app .juiceExperience .hero.icePreparationHero{height:clamp(620px,66.6667vw,980px)!important}
+#app .juiceExperience .hero.icePreparationHero>img{object-position:center center!important}
+@media(max-width:699px){#app .juiceExperience .hero.icePreparationHero{height:560px!important;max-height:calc(100svh - 130px)!important;min-height:440px!important}}
 
 #app .juiceExperience .ucRecipeImage{position:relative;background-repeat:no-repeat;background-size:cover;background-position:center!important}
 #app .juiceExperience .juiceAwardBadge{position:absolute;top:14px;right:14px;z-index:2;max-width:85%;padding:8px 12px;border:1px solid rgba(245,214,151,.75);border-radius:999px;background:rgba(16,13,8,.9);color:#f0d69f;font-size:12px;line-height:1.35;font-weight:700;box-shadow:0 4px 18px #0009;text-align:right;backdrop-filter:blur(8px)}
