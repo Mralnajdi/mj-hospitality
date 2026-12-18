@@ -22,8 +22,8 @@ window.MJ_JUICE_DATA={
       "Official Kuvings recipes"
     ],
     "house": [
-      "خلطة المعصرة · ابتكار منزلي",
-      "Press blends · House recipe"
+      "خلطات منزلية من المعصرة",
+      "House blends by The Press"
     ]
   },
   "serves": {
@@ -125,8 +125,8 @@ window.MJ_JUICE_DATA={
       "serve": "cold",
       "event": "wjc2019",
       "award": [
-        "أفضل عصير معبّأ",
-        "Best Bottled Juice"
+        "فائز بطولة العالم 2019 · أفضل عصير معبّأ",
+        "2019 World Juicing Championship · Best Bottled Juice winner"
       ],
       "winner": [
         "فالنتين بارو",
@@ -226,7 +226,9 @@ window.MJ_JUICE_DATA={
       "benefits": [
         "provitamin-a",
         "colourful"
-      ]
+      ],
+      "imageAsset": "juice-recipe-purple-roots.webp",
+      "isAwardWinner": true
     },
     {
       "id": "above-beyond",
@@ -238,8 +240,8 @@ window.MJ_JUICE_DATA={
       "serve": "cold",
       "event": "wjc2019",
       "award": [
-        "البطل العام · عصير معبّأ",
-        "Overall Champion · Bottled Juice"
+        "من مشاركات البطل العام 2019",
+        "Entry by the 2019 Overall Champion"
       ],
       "winner": [
         "كواي تشانغ بوبليكو",
@@ -326,7 +328,9 @@ window.MJ_JUICE_DATA={
       "yield": "≈ 500 مل",
       "benefits": [
         "vitamin-c"
-      ]
+      ],
+      "imageAsset": "juice-recipe-above-beyond.webp",
+      "isAwardWinner": false
     },
     {
       "id": "haka",
@@ -338,8 +342,8 @@ window.MJ_JUICE_DATA={
       "serve": "cold",
       "event": "wjc2019",
       "award": [
-        "البطل العام · عصير مركّب",
-        "Overall Champion · Composed Juice"
+        "من مشاركات البطل العام 2019",
+        "Entry by the 2019 Overall Champion"
       ],
       "winner": [
         "كواي تشانغ بوبليكو",
@@ -427,7 +431,9 @@ window.MJ_JUICE_DATA={
       "benefits": [
         "vitamin-c",
         "colourful"
-      ]
+      ],
+      "imageAsset": "juice-recipe-haka.webp",
+      "isAwardWinner": false
     },
     {
       "id": "hawaii-sunrise",
@@ -439,8 +445,8 @@ window.MJ_JUICE_DATA={
       "serve": "cold",
       "event": "wjc2019",
       "award": [
-        "مستلهمة من وصفة المسابقة · تعديل بلا كحول",
-        "Inspired by a competition recipe · alcohol-free adaptation"
+        "مستوحاة من مشاركة مسابقة · ليست فائزة",
+        "Competition-inspired adaptation · not a winner"
       ],
       "winner": [
         "تعديل منزلي مستلهم",
@@ -551,7 +557,9 @@ window.MJ_JUICE_DATA={
       "yield": "≈ 500 مل",
       "benefits": [
         "vitamin-c"
-      ]
+      ],
+      "imageAsset": "juice-recipe-hawaii-sunrise.webp",
+      "isAwardWinner": false
     },
     {
       "id": "immune-boost",
@@ -563,8 +571,8 @@ window.MJ_JUICE_DATA={
       "serve": "cold",
       "event": "texas2022",
       "award": [
-        "المركز الأول",
-        "First place"
+        "الفائز بتصويت تكساس 2022 · 32 صوتًا",
+        "Texas 2022 vote winner · 32 votes"
       ],
       "winner": [
         "كارلي براون",
@@ -697,7 +705,9 @@ window.MJ_JUICE_DATA={
         "vitamin-c",
         "provitamin-a",
         "colourful"
-      ]
+      ],
+      "imageAsset": "juice-recipe-immune-boost.webp",
+      "isAwardWinner": true
     },
     {
       "id": "post-malone",
@@ -709,8 +719,8 @@ window.MJ_JUICE_DATA={
       "serve": "cold",
       "event": "texas2022",
       "award": [
-        "المركز الثاني",
-        "Second place"
+        "الوصيف · 31 صوتًا",
+        "Runner-up · 31 votes"
       ],
       "winner": [
         "مايكل فالكونر",
@@ -817,7 +827,9 @@ window.MJ_JUICE_DATA={
       "yield": "≈ 500 مل",
       "benefits": [
         "vitamin-c"
-      ]
+      ],
+      "imageAsset": "juice-recipe-post-malone.webp",
+      "isAwardWinner": false
     },
     {
       "id": "ginger-ade",
@@ -829,8 +841,8 @@ window.MJ_JUICE_DATA={
       "serve": "cold",
       "event": "kuvings",
       "award": [
-        "وصفة رسمية من Kuvings",
-        "Official Kuvings recipe"
+        "وصفة رسمية منشورة من Kuvings",
+        "Official recipe published by Kuvings"
       ],
       "winner": [
         "Kuvings",
@@ -942,7 +954,9 @@ window.MJ_JUICE_DATA={
       "sourceUrl": "https://kuvings.com/blogs/recipes/ginger-ade-for-immunity-improvement",
       "benefits": [
         "vitamin-c"
-      ]
+      ],
+      "imageAsset": "juice-recipe-ginger-ade.webp",
+      "isAwardWinner": false
     },
     {
       "id": "green-vegetable",
@@ -954,8 +968,8 @@ window.MJ_JUICE_DATA={
       "serve": "cold",
       "event": "kuvings",
       "award": [
-        "وصفة رسمية من Kuvings",
-        "Official Kuvings recipe"
+        "وصفة رسمية منشورة من Kuvings",
+        "Official recipe published by Kuvings"
       ],
       "winner": [
         "Kuvings",
@@ -1060,7 +1074,9 @@ window.MJ_JUICE_DATA={
         "vitamin-c",
         "provitamin-a",
         "colourful"
-      ]
+      ],
+      "imageAsset": "juice-recipe-green-vegetable.webp",
+      "isAwardWinner": false
     },
     {
       "id": "multi-vitamin",
@@ -1072,8 +1088,8 @@ window.MJ_JUICE_DATA={
       "serve": "cold",
       "event": "kuvings",
       "award": [
-        "وصفة رسمية من Kuvings",
-        "Official Kuvings recipe"
+        "وصفة رسمية منشورة من Kuvings",
+        "Official recipe published by Kuvings"
       ],
       "winner": [
         "Kuvings",
@@ -1197,7 +1213,9 @@ window.MJ_JUICE_DATA={
       "benefits": [
         "provitamin-a",
         "colourful"
-      ]
+      ],
+      "imageAsset": "juice-recipe-multi-vitamin.webp",
+      "isAwardWinner": false
     },
     {
       "id": "gold-kiwi-carrot",
@@ -1209,8 +1227,8 @@ window.MJ_JUICE_DATA={
       "serve": "cold",
       "event": "kuvings",
       "award": [
-        "وصفة رسمية من Kuvings",
-        "Official Kuvings recipe"
+        "وصفة رسمية منشورة من Kuvings",
+        "Official recipe published by Kuvings"
       ],
       "winner": [
         "Kuvings",
@@ -1290,7 +1308,9 @@ window.MJ_JUICE_DATA={
       "benefits": [
         "vitamin-c",
         "provitamin-a"
-      ]
+      ],
+      "imageAsset": "juice-recipe-gold-kiwi-carrot.webp",
+      "isAwardWinner": false
     },
     {
       "id": "abu-jasim-ruby-roots",
@@ -1301,8 +1321,8 @@ window.MJ_JUICE_DATA={
       "serve": "cold",
       "event": "house",
       "award": [
-        "خلطة منزلية",
-        "House blend"
+        "ابتكار المعصرة · خلطة منزلية غير مجرّبة",
+        "House blend by The Press · not tested"
       ],
       "winner": [
         "خلطة المعصرة",
@@ -1420,7 +1440,8 @@ window.MJ_JUICE_DATA={
         "NIH ODS · فيتامين C",
         "NIH ODS · Vitamin C"
       ],
-      "imageAsset": "juice-house-1.webp"
+      "imageAsset": "juice-recipe-abu-jasim-ruby-roots.webp",
+      "isAwardWinner": false
     },
     {
       "id": "abu-jasim-pomegranate-green",
@@ -1431,8 +1452,8 @@ window.MJ_JUICE_DATA={
       "serve": "cold",
       "event": "house",
       "award": [
-        "خلطة منزلية",
-        "House blend"
+        "ابتكار المعصرة · خلطة منزلية غير مجرّبة",
+        "House blend by The Press · not tested"
       ],
       "winner": [
         "خلطة المعصرة",
@@ -1533,7 +1554,8 @@ window.MJ_JUICE_DATA={
         "NIH ODS · فيتامين C",
         "NIH ODS · Vitamin C"
       ],
-      "imageAsset": "juice-house-2.webp"
+      "imageAsset": "juice-recipe-abu-jasim-pomegranate-green.webp",
+      "isAwardWinner": false
     },
     {
       "id": "abu-jasim-golden-citrus",
@@ -1544,8 +1566,8 @@ window.MJ_JUICE_DATA={
       "serve": "cold",
       "event": "house",
       "award": [
-        "خلطة منزلية",
-        "House blend"
+        "ابتكار المعصرة · خلطة منزلية غير مجرّبة",
+        "House blend by The Press · not tested"
       ],
       "winner": [
         "خلطة المعصرة",
@@ -1654,7 +1676,8 @@ window.MJ_JUICE_DATA={
         "NIH ODS · فيتامين A",
         "NIH ODS · Vitamin A"
       ],
-      "imageAsset": "juice-house-3.webp"
+      "imageAsset": "juice-recipe-abu-jasim-golden-citrus.webp",
+      "isAwardWinner": false
     }
   ],
   "benefits": {
