@@ -135,3 +135,12 @@ html body #app .iceExperience>.categorySwitcher{grid-template-columns:none!impor
 #app .juiceExperience .juiceMixMethod li{padding:5px 0;color:#dfd3be;line-height:1.8}
 #app .juiceExperience .juiceMixMethod li::marker{color:#d4b679}
 @media(max-width:560px){#app .juiceExperience .juiceMixMethod ol{grid-template-columns:1fr}}
+
+.juiceMixCalibration{display:grid;gap:9px;margin-top:16px;padding:16px;border:1px solid rgba(201,168,106,.3);background:rgba(201,168,106,.045)}
+.juiceMixCalibration>label{color:#e7c982;font-size:13px;font-weight:700}
+.juiceMixCalibration>div{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.juiceMixCalibration input{width:150px;max-width:45%;padding:10px;border:1px solid #514229;background:#0d0c09;color:#f4ead7;font:inherit;direction:ltr;text-align:center}
+.juiceMixCalibration>div>span{color:#c9a86a;font-size:12px}
+.juiceMixCalibration button{min-height:40px;padding:8px 14px;border:1px solid #c9a86a;background:#322512;color:#ffedc9;font:inherit;font-size:12px;cursor:pointer}
+.juiceMixCalibration small{color:#a99a83;font-size:11px;line-height:1.8}
+.juiceMixCalibration #juiceCalibrationStatus{margin:0;color:#e7c982;font-size:12px;line-height:1.7}
