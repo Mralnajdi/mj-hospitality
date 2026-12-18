@@ -61,3 +61,12 @@
 .mjActs button.pri{background:linear-gradient(180deg,#e8cf9e,#c9a86a);border:0;box-shadow:0 8px 24px rgba(201,168,106,.25)}
 .mjActs button.pri .mjLogo{box-shadow:0 0 0 1px rgba(23,18,11,.25)}
 .mjQ b,.mjSum b,.mjStores small,.mjQ small{font-variant-numeric:tabular-nums}
+/* 22.2.2 · coffee & tea, per-ingredient shop chip */
+.mjIc.prod{-webkit-mask:none;mask:none;border-radius:10px;background-size:cover;background-position:center;filter:none;box-shadow:0 0 0 1px rgba(217,189,139,.25)}
+.mjQty{display:inline-flex;align-items:center;gap:6px;justify-content:flex-end}
+.mjQty button{width:22px;height:22px;border-radius:50%;border:1px solid #5d4a2e;background:none;color:#e8c98f;font:600 14px/1 Cairo,sans-serif;cursor:pointer;display:grid;place-items:center;padding:0}
+.productModal .modalTitleRow{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.mjProdBuy{display:inline-flex;align-items:center;gap:7px;padding:8px 14px;border:1px solid #5d4a2e;border-radius:3px;background:linear-gradient(180deg,#1a150d,#120f0a);color:#e8c98f;font:500 13px Cairo,sans-serif;cursor:pointer}
+.mjProdBuy small{font:400 11px Cairo,sans-serif;color:#9c8c72;border-inline-start:1px solid #3a2f20;padding-inline-start:7px}
+.mjProdBuy[aria-pressed="true"]{border-color:#d9bd8b;background:linear-gradient(130deg,rgba(134,94,35,.38),rgba(51,38,18,.5));color:#f5dfb9}
+.juiceExperience .jpBuyBtn.on{border-color:#d9bd8b;color:#f2dcb4;border-style:solid;background:rgba(201,168,106,.12)}

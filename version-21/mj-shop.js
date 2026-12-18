@@ -11,6 +11,7 @@
   const write = (k, v) => { try { localStorage.setItem(k, JSON.stringify(v)); } catch {} };
   const ROOT = 'version-21/assets/produce/';
   const KD = n => n.toFixed(3);
+  const Q = n => n < 10 ? String(Math.round(n * 10) / 10) : String(Math.round(n));
   const I = {
     cart:'<path d="M3 4h2l2.2 10.4a1.5 1.5 0 001.5 1.1h8.6a1.5 1.5 0 001.4-1l2-6.5H6.2"/><circle cx="9.5" cy="19.5" r="1.3"/><circle cx="17" cy="19.5" r="1.3"/>',
     x:'<path d="M6 6l12 12M18 6L6 18"/>', store:'<path d="M4 9l1.5-5h13L20 9M4 9h16v11H4zM4 9a2.7 2.7 0 005.3 0 2.7 2.7 0 005.4 0 2.7 2.7 0 005.3 0M10 20v-5h4v5"/>',
@@ -44,12 +45,50 @@
     return { product, pack, price, url, packs, total: price * packs };
   }
   function plan(items) {
-    const want = items.filter(i => !i.bought);
+    const want = items.filter(i => !i.bought && !i.vendor);
     return Object.keys(P.stores).map(k => {
       const got = want.map(i => offer(i, k)); const n = got.filter(Boolean).length;
       return { k, n, of: want.length, total: got.reduce((t, o) => t + (o ? o.total : 0), 0) };
     }).sort((a, b) => b.n - a.n || a.total - b.total);
   }
+
+
+  /* Coffee & tea: any product whose pack size is published (product page, source link or description) gets a «تسوق» button
+     on its card; it is bought from its own roaster/maker, so it sits outside the grocery-store plan. */
+  const pKey = 'mj-shop-products';
+  const prods = () => (window.MJ_MENU && window.MJ_MENU.products) || [];
+  function packOf(p) {
+    const txt = [p.descEn, toEn(p.descAr || ''), p._source && p._source.source, p.productPage, p.source, p.nameEn].filter(Boolean).join(' | ');
+    let m = txt.match(/(\d{2,4})\s?(?:g|gr|gram|grams)\b/i) || txt.match(/(\d{2,4})\s?غ/);
+    if (m) return { n: Number(m[1]), u: 'g' };
+    m = txt.match(/(\d{1,3})\s*(?:capsules|pods)/i); if (m) return { n: Number(m[1]), u: 'capsules' };
+    return null;
+  }
+  const secOf = p => p.cat === 'tea' ? 'tea' : (p.cat === 'specialty' || p.cat === 'arabic') ? 'coffee' : null;
+  const linkOf = p => p.productPage || p.source || (p._source && p._source.source) || '';
+  window.MJ_SHOP_SOURCES = Object.assign(window.MJ_SHOP_SOURCES || {}, {
+    coffee: { ar: 'القهوة', en: 'Coffee', items: () => prodItems('coffee') },
+    tea: { ar: 'الشاي', en: 'Tea', items: () => prodItems('tea') }
+  });
+  function prodItems(sec) {
+    const sel = read(pKey, {});
+    return Object.keys(sel).map(id => prods().find(p => p._id === id)).filter(p => p && secOf(p) === sec).map(p => {
+      const pk = packOf(p) || { n: 1, u: 'pack' }, q = sel[p._id].qty || 1;
+      return { key: p._id, name: T(p.labelAr || p.nameAr, p.labelEn || p.nameEn), n: pk.n * q, u: pk.u, packN: pk.n, qty: q, img: p._visual || p.image || '', vendor: { ar: (p._maker && p._maker.ar) || p.brandAr || '', en: (p._maker && p._maker.en) || p.brandEn || '', url: linkOf(p) }, from: [T(p.subAr, p.subEn)] };
+    });
+  }
+  function modalBtn() {
+    const m = document.querySelector('#modalRoot .productModal[data-product-id]'); if (!m) return;
+    const p = prods().find(x => x._id === m.dataset.productId); if (!p || !secOf(p)) return;
+    const pk = packOf(p); const row = m.querySelector('.modalTitleRow'); if (!row) return;
+    let b = row.querySelector('.mjProdBuy');
+    if (!pk) { b && b.remove(); return; }
+    if (!b) { b = document.createElement('button'); b.type = 'button'; b.className = 'mjProdBuy'; row.appendChild(b); b.onclick = () => { const sel = read(pKey, {}); sel[p._id] ? delete sel[p._id] : sel[p._id] = { qty: 1, at: Date.now() }; write(pKey, sel); modalBtn(); button(); if (open) sheet(); }; }
+    const on = !!read(pKey, {})[p._id];
+    b.setAttribute('aria-pressed', on);
+    b.innerHTML = `${svg(on ? 'check' : 'cart', 16)}<span>${on ? T('بالتسوق','In list') : T('تسوق','Shop')}</span><small>${pk.u === 'g' ? `${pk.n} ${T('غ','g')}` : `${pk.n} ${T('كبسولة','caps')}`}</small>`;
+  }
+  new MutationObserver(() => { const m = document.querySelector('#modalRoot .productModal[data-product-id]'); if (m && (!m.querySelector('.mjProdBuy') || m.dataset.mjSeen !== m.dataset.productId)) { m.dataset.mjSeen = m.dataset.productId; modalBtn(); } }).observe(document.documentElement, { childList: true, subtree: true });
 
   let open = false, tab = 'all';
   function count() { return collect().filter(i => !read(doneKey, {})[i.sec + ':' + i.key]).length; }
@@ -80,33 +119,39 @@
     let store = read(storeKey, '');
     const best = ranks[0];
     if (!store || !ranks.find(r => r.k === store && r.n)) store = best && best.n ? best.k : 'talabat';
-    const rows = items.map(i => Object.assign(i, { o: offer(i, store) }));
-    const todo = rows.filter(r => !r.bought), miss = todo.filter(r => !r.o);
+    const rows = items.map(i => Object.assign(i, { o: i.vendor ? null : offer(i, store) }));
+    const todo = rows.filter(r => !r.bought), groc = todo.filter(r => !r.vendor), vend = todo.filter(r => r.vendor), miss = groc.filter(r => !r.o);
     const total = todo.reduce((t, r) => t + (r.o ? r.o.total : 0), 0);
     const S = P.stores[store] || { ar: store, en: store };
     const el = document.createElement('div'); el.className = 'mjShop'; el.setAttribute('role', 'dialog'); el.setAttribute('aria-label', T('قائمة التسوق','Shopping list'));
     const others = r => (P.items[r.slug] || []).filter(o => o[0] !== store).map(o => `<span>${logo(o[0], 14)}${KD(o[3])}</span>`).join('');
-    const rowHTML = r => `<li class="mjShopRow${r.bought ? ' done' : ''}">
+    const rowHTML = r => r.vendor ? `<li class="mjShopRow vend${r.bought ? ' done' : ''}">
+      <button type="button" class="mjTick" data-buy="${esc(r.sec + ':' + r.key)}" aria-pressed="${r.bought}" aria-label="${T('اشتريته','Bought')}">${svg('check',14)}</button>
+      ${r.img ? `<span class="mjIc prod" style="background-image:url('${esc(r.img)}')"></span>` : `<span class="mjIc none">${svg('bag',15)}</span>`}
+      <span class="mjNm"><b>${esc(r.name)}</b><small>${esc(T(r.vendor.ar, r.vendor.en))}${r.from && r.from[0] ? ' · ' + esc(r.from[0]) : ''}</small></span>
+      <span class="mjQ"><b>${r.u === 'g' ? `${r.n} ${T('غرام','g')}` : r.u === 'capsules' ? `${r.n} ${T('كبسولة','caps')}` : ''}</b><span class="mjQty"><button type="button" data-q="${esc(r.key)}" data-d="-1" aria-label="${T('أقل','Less')}">−</button><small>${r.qty} × ${r.u === 'g' ? `${r.packN} ${T('غ','g')}` : r.packN}</small><button type="button" data-q="${esc(r.key)}" data-d="1" aria-label="${T('أكثر','More')}">+</button></span></span>
+      ${r.vendor.url ? `<a class="mjSrc" href="${esc(r.vendor.url)}" target="_blank" rel="noopener">${svg('store',13)}<span>${T('اطلبه من','Order from')} ${esc(T(r.vendor.ar, r.vendor.en))}</span>${svg('link',12)}</a>` : ''}</li>`
+      : `<li class="mjShopRow${r.bought ? ' done' : ''}">
       <button type="button" class="mjTick" data-buy="${esc(r.sec + ':' + r.key)}" aria-pressed="${r.bought}" aria-label="${T('اشتريته','Bought')}">${svg('check',14)}</button>
       ${r.slug ? `<span class="mjIc" style="background-image:url(${ROOT}${r.slug}.webp)"></span>` : `<span class="mjIc none">${svg('leaf',15)}</span>`}
       <span class="mjNm"><b>${esc(r.name)}</b><small>${r.missing ? `<i>${T('ناقص عندي','Missing')}</i> · ` : ''}${esc((r.from || []).join('، '))}</small></span>
-      <span class="mjQ"><b>${r.u === 'g' ? `${Math.round(r.n)} ${T('غرام','g')}` : `${Math.round(r.n)} ${T('مل عصير','ml juice')}`}</b>${r.o ? `<small>${r.o.pack ? (r.o.pack >= 1000 ? `${r.o.pack / 1000} ${T('كغ','kg')}` : `${r.o.pack} ${T('غ','g')}`) + ' × ' + r.o.packs : T('كيس','bag') + ' × 1'} · ${KD(r.o.total)}</small>` : `<small class="off">${T(`مو موجود في ${S.ar}`, `Not at ${S.en}`)}</small>`}</span>
+      <span class="mjQ"><b>${r.u === 'g' ? `${Q(r.n)} ${T('غرام','g')}` : `${Q(r.n)} ${T('مل عصير','ml juice')}`}</b>${r.o ? `<small>${r.o.pack ? (r.o.pack >= 1000 ? `${r.o.pack / 1000} ${T('كغ','kg')}` : `${r.o.pack} ${T('غ','g')}`) + ' × ' + r.o.packs : T('كيس','bag') + ' × 1'} · ${KD(r.o.total)}</small>` : `<small class="off">${T(`مو موجود في ${S.ar}`, `Not at ${S.en}`)}</small>`}</span>
       ${r.o ? `<a class="mjSrc" href="${esc(r.o.url)}" target="_blank" rel="noopener" title="${esc(r.o.product)}">${logo(store, 16)}<span>${esc(r.o.product)}</span>${svg('link',12)}</a>` : ''}
       ${others(r) ? `<small class="mjAlt">${T('عند غيرهم','Elsewhere')}${others(r)}</small>` : ''}</li>`;
     const groups = (tab === 'all' ? secs : [tab]).map(sec => { const g = rows.filter(r => r.sec === sec); return g.length ? `<section class="mjSec"><h3>${esc(g[0].secName)}<small>${T(`${g.filter(r => !r.bought).length} صنف`, `${g.filter(r => !r.bought).length} items`)}</small></h3><ul>${g.map(rowHTML).join('')}</ul></section>` : ''; }).join('');
     const ml = todo.some(r => r.u === 'ml');
     el.innerHTML = `<div class="mjShopIn">
-      <header><div><small class="mjKick">${T('ضيافة MJ','MJ Hospitality')}</small><h2>${T('قائمة التسوق','Shopping list')}</h2><p>${rows.length ? T(`${todo.length} صنف · طلب واحد من ${S.ar} · ${KD(total)} د.ك`, `${todo.length} items · one order from ${S.en} · ${KD(total)} KD`) : T('كل أقسام الضيافة بمكان واحد','Every hospitality section in one place')}</p></div><button type="button" class="mjX" data-close aria-label="${T('إغلاق','Close')}">${svg('x',20)}</button></header>
+      <header><div><small class="mjKick">${T('ضيافة MJ','MJ Hospitality')}</small><h2>${T('قائمة التسوق','Shopping list')}</h2><p>${rows.length ? (groc.length ? T(`${groc.length} صنف · طلب واحد من ${S.ar} · ${KD(total)} د.ك`, `${groc.length} items · one order from ${S.en} · ${KD(total)} KD`) : '') + (vend.length ? T(`${groc.length ? ' · ' : ''}${vend.length} من المحامص والمتاجر`, `${groc.length ? ' · ' : ''}${vend.length} from roasters`) : '') : T('كل أقسام الضيافة بمكان واحد','Every hospitality section in one place')}</p></div><button type="button" class="mjX" data-close aria-label="${T('إغلاق','Close')}">${svg('x',20)}</button></header>
       <ol class="mjSteps"><li class="on">${T('الناقص','Missing')}</li><li class="${rows.length ? 'on' : ''}">${T('الكميات','Amounts')}</li><li class="${rows.length ? 'on' : ''}">${T('المتجر','Store')}</li><li>${T('السلة','Basket')}</li><li>${T('موافقتك','Approval')}</li></ol>
       ${secs.length > 1 ? `<div class="mjTabs" role="tablist"><button type="button" role="tab" data-tab="all" aria-selected="${tab === 'all'}">${T('الكل','All')} <em>${all.filter(i => !i.bought).length}</em></button>${secs.map(s => `<button type="button" role="tab" data-tab="${s}" aria-selected="${tab === s}">${esc(all.find(i => i.sec === s).secName)} <em>${all.filter(i => i.sec === s && !i.bought).length}</em></button>`).join('')}</div>` : ''}
       ${rows.length ? `
-      <div class="mjStores"><small>${svg('store',14)} ${T('طلب واحد من مكان واحد · الأكثر تغطية أولاً','One order, one place · most coverage first')}</small><div>${ranks.map((r, i) => `<button type="button" data-store="${r.k}" aria-pressed="${r.k === store}" ${r.n ? '' : 'disabled'}>${i === 0 && r.n ? `<i>${T('الأنسب','Best')}</i>` : ''}${logo(r.k, 38)}<b>${T(P.stores[r.k].ar, P.stores[r.k].en)}</b><span class="mjCov"><span style="width:${r.of ? Math.round(r.n / r.of * 100) : 0}%"></span></span><small>${r.n ? `${r.n}/${r.of} · ${KD(r.total)} ${T('د.ك','KD')}` : T('ما فيه أسعار بعد','No prices yet')}</small></button>`).join('')}</div></div>
-      ${miss.length ? `<div class="mjSmart">${svg('info',15)}<div><b>${T(`${S.ar} يغطي ${todo.length - miss.length} من ${todo.length}`, `${S.en} covers ${todo.length - miss.length} of ${todo.length}`)}</b><span>${miss.map(r => { const alt = (P.items[r.slug] || []).find(o => o[0] !== store); return esc(r.name) + (alt ? ` ← ${T(P.stores[alt[0]].ar, P.stores[alt[0]].en)}` : ''); }).join(' · ')}</span></div></div>` : ''}
+      ${groc.length ? `<div class="mjStores"><small>${svg('store',14)} ${T('طلب واحد من مكان واحد · الأكثر تغطية أولاً','One order, one place · most coverage first')}</small><div>${ranks.map((r, i) => `<button type="button" data-store="${r.k}" aria-pressed="${r.k === store}" ${r.n ? '' : 'disabled'}>${i === 0 && r.n ? `<i>${T('الأنسب','Best')}</i>` : ''}${logo(r.k, 38)}<b>${T(P.stores[r.k].ar, P.stores[r.k].en)}</b><span class="mjCov"><span style="width:${r.of ? Math.round(r.n / r.of * 100) : 0}%"></span></span><small>${r.n ? `${r.n}/${r.of} · ${KD(r.total)} ${T('د.ك','KD')}` : T('ما فيه أسعار بعد','No prices yet')}</small></button>`).join('')}</div></div>
+      ${miss.length ? `<div class="mjSmart">${svg('info',15)}<div><b>${T(`${S.ar} يغطي ${groc.length - miss.length} من ${groc.length}`, `${S.en} covers ${groc.length - miss.length} of ${groc.length}`)}</b><span>${miss.map(r => { const alt = (P.items[r.slug] || []).find(o => o[0] !== store); return esc(r.name) + (alt ? ` ← ${T(P.stores[alt[0]].ar, P.stores[alt[0]].en)}` : ''); }).join(' · ')}</span></div></div>` : ''}` : ''}
       ${groups}
       <div class="mjSum"><div><small>${T('المجموع التقديري','Estimated total')}</small><b>${KD(total)} <span>${T('د.ك','KD')}</span></b></div><div><small>${T('آخر تحديث للأسعار','Prices updated')}</small><b>${esc(P.updated || '—')}</b></div></div>
       ${miss.length ? `<p class="mjNote warn">${svg('info',14)} ${T(`${miss.length} صنف مو موجود في ${S.ar} حسب آخر تحديث. أدوّر عليه وقت تجهيز الطلب، وإذا ما لقيته أقترح لك مكان ثاني.`, `${miss.length} item(s) not listed at ${S.en}; I'll look for them when preparing the order.`)}</p>` : ''}
       ${ml ? `<p class="mjNote">${svg('info',14)} ${T('الخلطات المنزلية كمياتها بالمل بعد العصر، فيُحسب لها كيس واحد.','House blends are in ml of juice, so one bag is counted for them.')}</p>` : ''}
-      <div class="mjActs"><button type="button" class="pri" data-order>${logo(store, 24)}<span>${T(`جهّز الطلب في ${S.ar} · ${todo.length} صنف`, `Prepare ${S.en} order · ${todo.length}`)}</span></button><button type="button" data-refresh>${svg('refresh',16)}<span>${T('حدّث الأسعار والأماكن','Refresh prices')}</span></button><button type="button" data-copy>${svg('copy',16)}<span>${T('انسخ القائمة','Copy list')}</span></button></div>
+      <div class="mjActs"><button type="button" class="pri" data-order>${logo(store, 24)}<span>${T(`جهّز الطلب في ${S.ar} · ${groc.length} صنف`, `Prepare ${S.en} order · ${groc.length}`)}</span></button><button type="button" data-refresh>${svg('refresh',16)}<span>${T('حدّث الأسعار والأماكن','Refresh prices')}</span></button><button type="button" data-copy>${svg('copy',16)}<span>${T('انسخ القائمة','Copy list')}</span></button></div>
       <p class="mjNote">${svg('info',14)} ${T('«جهّز الطلب» ينسخ الطلب ويفتح كلود: الصقه، وأنا أجهز السلة في حسابك وأوقف قبل الدفع. ما يتأكد شي إلا بموافقتك.','“Prepare” copies the order and opens Claude: paste it, I fill the basket and stop before payment. Nothing is placed without your approval.')}</p>`
       : `<div class="mjEmpty">${svg('cart',30)}<b>${T('القائمة فاضية','The list is empty')}</b><p>${T('في أي وصفة اضغط «ما عندي» جنب المكوّن، أو «تسوق» لتضيف الوصفة كاملة.','In any recipe press “Missing” beside an ingredient, or “Shop” to add the whole recipe.')}</p></div>`}
     </div>`;
@@ -115,9 +160,10 @@
       if (e.target === el || e.target.closest('[data-close]')) { open = false; el.remove(); return; }
       const t = e.target.closest('[data-tab]'); if (t) { tab = t.dataset.tab; sheet(); return; }
       const s = e.target.closest('[data-store]'); if (s) { write(storeKey, s.dataset.store); sheet(); return; }
+      const q = e.target.closest('[data-q]'); if (q) { const sel = read(pKey, {}); const it = sel[q.dataset.q]; if (it) { it.qty = Math.max(1, Math.min(20, (it.qty || 1) + Number(q.dataset.d))); write(pKey, sel); sheet(); } return; }
       const b = e.target.closest('[data-buy]'); if (b) { const d = read(doneKey, {}); d[b.dataset.buy] ? delete d[b.dataset.buy] : d[b.dataset.buy] = 1; write(doneKey, d); sheet(); button(); return; }
-      if (e.target.closest('[data-copy]')) { copy(todo.map(r => `${r.name}: ${Math.round(r.n)} ${r.u === 'g' ? T('غرام','g') : T('مل','ml')}${r.o ? ` · ${r.o.product} × ${r.o.packs}` : ''}`).join('\n'), e.target.closest('[data-copy]')); return; }
-      if (e.target.closest('[data-order]')) { const txt = orderText(store, todo); copy(txt, e.target.closest('[data-order]')); window.open('https://claude.ai/new?q=' + encodeURIComponent(txt), '_blank', 'noopener'); return; }
+      if (e.target.closest('[data-copy]')) { copy(todo.map(r => `${r.name}: ${Math.round(r.n)} ${r.u === 'g' ? T('غرام','g') : r.u === 'capsules' ? T('كبسولة','caps') : T('مل','ml')}${r.o ? ` · ${r.o.product} × ${r.o.packs}` : ''}${r.vendor ? ` · ${T(r.vendor.ar, r.vendor.en)}` : ''}`).join('\n'), e.target.closest('[data-copy]')); return; }
+      if (e.target.closest('[data-order]')) { const txt = orderText(store, groc) + (vend.length ? '\n\n' + T('ومن المحامص والمتاجر:','And from roasters:') + '\n' + vend.map(r => `- ${r.name} · ${T(r.vendor.ar, r.vendor.en)} · ${r.qty} × ${r.packN}${r.u === 'g' ? ' g' : ''} · ${r.vendor.url}`).join('\n') : ''); copy(txt, e.target.closest('[data-order]')); window.open('https://claude.ai/new?q=' + encodeURIComponent(txt), '_blank', 'noopener'); return; }
       if (e.target.closest('[data-refresh]')) { const txt = T('حدّث أسعار قائمة التسوق في موقع الضيافة (مستودع mj-hospitality، الملف version-21/shop-prices.js) من طلبات مارت والجمعيات ولولو وسلطان وكارفور وجراند هايبر، مع المصدر والتاريخ، لهالأصناف:\n', 'Refresh the hospitality shopping prices (repo mj-hospitality, version-21/shop-prices.js) for:\n') + todo.map(r => '- ' + r.name).join('\n'); copy(txt, e.target.closest('[data-refresh]')); window.open('https://claude.ai/new?q=' + encodeURIComponent(txt), '_blank', 'noopener'); }
     });
     el.querySelector('[data-close]').focus();
