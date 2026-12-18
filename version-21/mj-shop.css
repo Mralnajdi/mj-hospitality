@@ -1,0 +1,63 @@
+/* MJ Shopping — same palette and type as the site */
+.topbar .mjCartBtn{display:inline-flex;align-items:center;gap:6px;font:500 13px Cairo,sans-serif}
+.topbar .mjCartBtn em{font-style:normal;min-width:19px;height:19px;display:inline-grid;place-items:center;border-radius:10px;background:#d9bd8b;color:#17120b;font:700 11px Cairo,sans-serif;padding:0 5px}
+@media(max-width:520px){.topbar .mjCartBtn span{display:none}}
+.mjShop{position:fixed;inset:0;z-index:9000;background:rgba(6,5,3,.72);display:flex;justify-content:flex-start;animation:mjIn .2s ease}
+@keyframes mjIn{from{opacity:0}to{opacity:1}}
+.mjShopIn{width:min(560px,100%);height:100%;overflow-y:auto;background:linear-gradient(180deg,#14100a,#0c0a07);border-inline-end:1px solid #3a2f20;padding:18px 18px 40px;color:#eadbc0;font-family:Cairo,sans-serif;box-shadow:0 0 60px #000}
+.mjShopIn header{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;margin-bottom:14px}
+.mjShopIn h2{margin:0;font:700 24px Cairo,sans-serif;color:#f5e3c2}.mjShopIn header p{margin:2px 0 0;font-size:12.5px;color:#8f7f64}
+.mjX{width:40px;height:40px;border-radius:50%;border:1px solid #5d4a2e;background:none;color:#edcf9d;display:grid;place-items:center;cursor:pointer;flex:none}
+.mjSteps{list-style:none;display:grid;grid-template-columns:repeat(5,1fr);gap:4px;padding:0;margin:0 0 14px}
+.mjSteps li{text-align:center;font-size:11px;padding:6px 2px;border-radius:3px;border:1px solid #2e261a;color:#7f715a}.mjSteps li.on{background:#d9bd8b;border-color:#d9bd8b;color:#17120b;font-weight:600}
+.mjTabs{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;margin-bottom:12px}
+.mjTabs button{flex:none;display:inline-flex;gap:6px;align-items:center;border:1px solid #3a2f20;border-radius:20px;padding:6px 12px;background:none;color:#a8977a;font:500 12px Cairo,sans-serif;cursor:pointer}
+.mjTabs button[aria-selected="true"]{background:#d9bd8b;color:#17120b;border-color:#d9bd8b}.mjTabs em{font-style:normal;font-weight:700}
+.mjStores{margin-bottom:14px}.mjStores>small{display:flex;align-items:center;gap:6px;font-size:11.5px;color:#9c8c72;margin-bottom:7px}
+.mjStores>div{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;padding:10px 1px 2px}
+.mjStores button{position:relative;flex:none;display:grid;gap:1px;text-align:start;min-width:118px;padding:8px 11px;border:1px solid #3a2f20;border-radius:3px;background:#15110b;color:#d8c4a0;cursor:pointer;font-family:Cairo,sans-serif}
+.mjStores button b{font-size:13px;color:#f2dcb4}.mjStores button small{font-size:11px;color:#8f7f64}
+.mjStores button[aria-pressed="true"]{border-color:#c9a86a;background:linear-gradient(130deg,rgba(134,94,35,.38),rgba(51,38,18,.5))}
+.mjStores button i{position:absolute;top:-8px;inset-inline-end:8px;font:600 10px Cairo,sans-serif;font-style:normal;background:#d9bd8b;color:#17120b;border-radius:8px;padding:1px 7px}
+.mjSec{margin-bottom:12px;border:1px solid #2e261a;border-radius:12px;background:#15110b;padding:4px 12px}
+.mjSec h3{display:flex;justify-content:space-between;align-items:center;margin:8px 0 4px;font:700 14px Cairo,sans-serif;color:#edcf9d}.mjSec h3 small{font:400 11px Cairo,sans-serif;color:#8f7f64}
+.mjSec ul{list-style:none;margin:0;padding:0}
+.mjShopRow{display:grid;grid-template-columns:auto auto 1fr auto;column-gap:10px;row-gap:4px;align-items:center;padding:10px 0;border-top:1px solid #241d13}
+.mjTick{width:24px;height:24px;border-radius:50%;border:1.5px solid #6b5838;background:none;color:transparent;display:grid;place-items:center;cursor:pointer;padding:0}
+.mjShopRow.done{opacity:.5}.mjShopRow.done .mjTick{background:#d9bd8b;border-color:#d9bd8b;color:#17120b}.mjShopRow.done .mjNm b{text-decoration:line-through}
+.mjIc{width:34px;height:34px;border-radius:50%;background:center/112% no-repeat;-webkit-mask:radial-gradient(circle,#000 58%,transparent 71%);mask:radial-gradient(circle,#000 58%,transparent 71%);filter:sepia(.18) saturate(.82)}
+.mjIc.none{-webkit-mask:none;mask:none;display:grid;place-items:center;background:#241c11;border:1px solid #5d4a2e;color:#c9a86a;filter:none}
+.mjNm{display:grid;min-width:0}.mjNm b{font:600 14px Cairo,sans-serif;color:#f2dcb4}.mjNm small{font-size:11px;color:#8f7f64;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.mjNm i{font-style:normal;color:#c9a86a}
+.mjQ{display:grid;text-align:end}.mjQ b{font:600 14px Cairo,sans-serif;color:#edcf9d;white-space:nowrap}.mjQ small{font-size:10.5px;color:#8f7f64;white-space:nowrap}.mjQ small.off{color:#b07a4a}
+.mjSrc,.mjAlt{grid-column:3/-1;display:flex;align-items:center;gap:5px;font-size:10.5px;color:#9c8c72;min-width:0}
+.mjSrc{color:#c9a86a;text-decoration:none}.mjSrc span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;direction:ltr}
+.mjSum{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:4px 0 10px}.mjSum div{border:1px solid #2e261a;border-radius:10px;padding:10px 12px;background:#15110b}
+.mjSum small{display:block;font-size:11px;color:#8f7f64}.mjSum b{font:700 18px Cairo,sans-serif;color:#edcf9d}.mjSum b span{font-size:12px;font-weight:500}
+.mjActs{display:grid;gap:7px;margin:10px 0}
+.mjActs button{display:flex;justify-content:center;align-items:center;gap:8px;min-height:46px;border:1px solid #5d4a2e;border-radius:3px;background:none;color:#e8c98f;font:500 13.5px Cairo,sans-serif;cursor:pointer}
+.mjActs button.pri{background:#d9bd8b;color:#17120b;border-color:#d9bd8b;font-weight:700}
+.mjNote{display:flex;gap:6px;align-items:flex-start;font-size:11.5px;line-height:1.7;color:#86775e;margin:6px 2px}.mjNote svg{flex:none;margin-top:3px}.mjNote.warn{color:#c9a86a}
+.mjEmpty{display:grid;justify-items:center;gap:8px;text-align:center;padding:40px 10px;color:#8f7f64}.mjEmpty b{color:#edcf9d;font-size:16px}.mjEmpty p{margin:0;font-size:13px;line-height:1.8}
+.juiceExperience .jpOpenShop{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;min-height:44px;margin:10px 0 4px;border:1px solid #5d4a2e;border-radius:3px;background:linear-gradient(180deg,#1a150d,#120f0a);color:#e8c98f;font:500 13px Cairo,sans-serif;cursor:pointer}
+@media(prefers-reduced-motion:reduce){.mjShop{animation:none}}
+/* 22.2.1 · store marks, luxury pass */
+.mjLogo{width:var(--s);height:var(--s);flex:none;display:inline-grid;place-items:center;border-radius:50%;background:#fbf6ec;box-shadow:0 0 0 1px rgba(217,189,139,.35),0 4px 14px rgba(0,0,0,.45);overflow:hidden}
+.mjLogo img{width:72%;height:72%;object-fit:contain;display:block}
+.mjLogo b{font:700 calc(var(--s) * .45) Cairo,sans-serif;color:#4a3514}
+.mjLogo.gen{background:#241c11;color:#d9bd8b;box-shadow:0 0 0 1px #5d4a2e}
+.mjShopIn{background:radial-gradient(120% 60% at 100% 0,rgba(201,168,106,.10),transparent 60%),linear-gradient(180deg,#14100a,#0b0906)}
+.mjKick{display:block;font:600 11px Cairo,sans-serif;letter-spacing:.08em;color:#a8875a;margin-bottom:2px}
+.mjShopIn h2{font-size:28px;background:linear-gradient(180deg,#fff1d6,#d9bd8b);-webkit-background-clip:text;background-clip:text;color:transparent}
+.mjStores button{grid-template-columns:auto 1fr;grid-template-areas:"lg nm" "lg cv" "lg tx";column-gap:10px;align-items:center;min-width:170px;padding:11px 12px;border-radius:12px;background:linear-gradient(180deg,#1a150d,#120f0a)}
+.mjStores button .mjLogo{grid-area:lg}.mjStores button b{grid-area:nm}.mjStores button small{grid-area:tx}
+.mjStores button:disabled{opacity:.42;cursor:default}
+.mjStores button[aria-pressed="true"]{border-color:#d9bd8b;box-shadow:0 0 0 1px #d9bd8b33,0 10px 30px rgba(0,0,0,.4)}
+.mjCov{grid-area:cv;display:block;height:3px;border-radius:3px;background:#2a2217;overflow:hidden}.mjCov span{display:block;height:100%;background:linear-gradient(90deg,#e6c88f,#b8925a)}
+.mjSmart{display:flex;gap:10px;align-items:flex-start;margin:0 0 14px;padding:11px 13px;border:1px solid #5d4a2e;border-radius:12px;background:linear-gradient(130deg,rgba(134,94,35,.18),rgba(20,16,10,.6));color:#d9bd8b}
+.mjSmart svg{flex:none;margin-top:3px}.mjSmart div{display:grid;gap:2px}.mjSmart b{font:600 13px Cairo,sans-serif;color:#f2dcb4}.mjSmart span{font-size:12px;color:#a8977a;line-height:1.7}
+.mjSec{border-radius:14px;background:linear-gradient(180deg,#17130d,#110e09)}
+.mjSrc .mjLogo,.mjAlt .mjLogo{box-shadow:0 0 0 1px rgba(217,189,139,.25)}
+.mjAlt{gap:8px}.mjAlt>span{display:inline-flex;align-items:center;gap:4px;color:#b8a27c}
+.mjActs button.pri{background:linear-gradient(180deg,#e8cf9e,#c9a86a);border:0;box-shadow:0 8px 24px rgba(201,168,106,.25)}
+.mjActs button.pri .mjLogo{box-shadow:0 0 0 1px rgba(23,18,11,.25)}
+.mjQ b,.mjSum b,.mjStores small,.mjQ small{font-variant-numeric:tabular-nums}

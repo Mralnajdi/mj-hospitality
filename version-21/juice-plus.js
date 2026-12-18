@@ -34,7 +34,7 @@
     const guessed = list.some(x => x.slug && LAYER_OF[x.slug] && !CARD.includes(x.slug));
     return `<div class="jpLayer"><div class="jpLayerHead"><b>${T('ترتيب التعبئة في الماكينة','Loading order')}</b><button type="button" class="jpLayerCard" data-guide aria-label="${T('دليل الماكينة','Machine guide')}"><img src="${GUIDE}" alt="" width="40" height="53" loading="lazy"><span>${T('دليل الماكينة','Guide')}</span></button></div>
       <ol class="jpLayerSteps">${by.map((xs, i) => `<li class="${xs.length ? '' : 'off'}"><em>0${i + 1}</em><small>${T(LAYERS[i][0], LAYERS[i][1])}</small><div>${xs.map(x => `<span title="${esc(x.name)}">${x.custom || !x.slug ? `<span class="jpIcon sm jpIconC">${svg('leafx',14)}</span>` : `<span class="jpIcon sm"><span style="background-image:url(${ROOT}${x.slug}.webp)"></span></span>`}<i>${esc(x.name)}</i></span>`).join('') || '<i class="none">—</i>'}</div></li>`).join('')}</ol>
-      <p class="jpMeasNote">${svg('info',13)} ${T('حط المكونات بهالترتيب من ٠١ إلى ٠٤ ولا تتعدّى خط التعبئة.','Load 01 → 04 and stay below the fill line.')}${guessed ? T(' المكونات اللي مو مذكورة في الدليل مرتبة حسب قوامها.',' Items not named on the card are placed by texture.') : ''}${none.length ? T(' بدون تصنيف: ',' Unplaced: ') + none.map(x => esc(x.name)).join('، ') : ''}</p></div>`;
+      <p class="jpMeasNote">${svg('info',13)} ${T('حط المكونات بهالترتيب من 01 إلى 04 ولا تتعدّى خط التعبئة.','Load 01 → 04 and stay below the fill line.')}${guessed ? T(' المكونات اللي مو مذكورة في الدليل مرتبة حسب قوامها.',' Items not named on the card are placed by texture.') : ''}${none.length ? T(' بدون تصنيف: ',' Unplaced: ') + none.map(x => esc(x.name)).join('، ') : ''}</p></div>`;
   }
   document.addEventListener('click', e => {
     const g = e.target.closest('[data-guide]'); if (!g || document.documentElement.classList.contains('mjNotesOn')) return;
@@ -95,25 +95,25 @@
   const SRC = 'https://fdc.nal.usda.gov/';
   const USCUP = 236.5882365;
   const M = {
-    'orange':      { count:[131,'برتقالة|برتقالات','قطرها ٦٫٧ سم','fruit','2.6 in'] },
+    'orange':      { count:[131,'برتقالة|برتقالات','قطرها 6.7 سم','fruit','2.6 in'] },
     'carrot':      { count:[61,'جزرة|جزرات','متوسطة','medium',''] },
-    'green-apple': { count:[182,'تفاحة|تفاحات','قطرها ٧٫٦ سم','apple','3 in'] },
-    'red-apple':   { count:[182,'تفاحة|تفاحات','قطرها ٧٫٦ سم','apple','3 in'] },
-    'lemon':       { count:[58,'ليمونة|ليمونات','مقشّرة · قطرها ٥٫٤ سم','lemon','peeled · 2.1 in'] },
-    'beet':        { count:[82,'شمندرة|حبات شمندر','قطرها ٥ سم','beet','2 in'] },
-    'pomegranate': { count:[282,'رمانة|رمانات','قطرها ١٠ سم','pomegranate','4 in'], cup:[174,'حبوب','arils'], prefer:'cup' },
-    'ginger':      { count:[2.2,'شريحة|شرائح','قطرها ٢٫٥ سم','slice','1 in'] },
+    'green-apple': { count:[182,'تفاحة|تفاحات','قطرها 7.6 سم','apple','3 in'] },
+    'red-apple':   { count:[182,'تفاحة|تفاحات','قطرها 7.6 سم','apple','3 in'] },
+    'lemon':       { count:[58,'ليمونة|ليمونات','مقشّرة · قطرها 5.4 سم','lemon','peeled · 2.1 in'] },
+    'beet':        { count:[82,'شمندرة|حبات شمندر','قطرها 5 سم','beet','2 in'] },
+    'pomegranate': { count:[282,'رمانة|رمانات','قطرها 10 سم','pomegranate','4 in'], cup:[174,'حبوب','arils'], prefer:'cup' },
+    'ginger':      { count:[2.2,'شريحة|شرائح','قطرها 2.5 سم','slice','1 in'] },
     'garlic':      { count:[3,'فص|فصوص','متوسط','clove',''] },
-    'cucumber':    { count:[301,'خيارة|خيارات','طولها ٢١ سم','cucumber','8.25 in'] },
-    'celery':      { count:[40,'عود|أعواد','طوله ١٩ سم','stalk','7.5 in'] },
-    'tomato':      { count:[123,'طماطة|حبات طماطم','قطرها ٦٫٦ سم','tomato','2.6 in'] },
+    'cucumber':    { count:[301,'خيارة|خيارات','طولها 21 سم','cucumber','8.25 in'] },
+    'celery':      { count:[40,'عود|أعواد','طوله 19 سم','stalk','7.5 in'] },
+    'tomato':      { count:[123,'طماطة|حبات طماطم','قطرها 6.6 سم','tomato','2.6 in'] },
     'gold-kiwi':   { count:[81,'كيوية|حبات كيوي','ذهبية','fruit','gold'] },
     'spinach':     { count:[10,'ورقة|أوراق','','leaf',''], cup:[30,'أوراق غير مضغوطة','leaves'] },
-    'kale':        { cup:[16,'قطع ٢٫٥ سم غير مضغوطة','1 in pieces, loosely packed'] },
+    'kale':        { cup:[16,'قطع 2.5 سم غير مضغوطة','1 in pieces, loosely packed'] },
     'parsley':     { cup:[60,'مفروم','chopped'] },
     'cabbage':     { count:[23,'ورقة|أوراق','متوسطة','leaf','medium'], cup:[89,'مفروم','chopped'] },
     'melon':       { cup:[160,'مكعبات','cubes'] },
-    'strawberry':  { count:[12,'حبة|حبات','قطرها ٣٫٢ سم','berry','1.25 in'], cup:[144,'حبات كاملة','whole'] }
+    'strawberry':  { count:[12,'حبة|حبات','قطرها 3.2 سم','berry','1.25 in'], cup:[144,'حبات كاملة','whole'] }
   };
   const NONE = { 'turmeric':['ما فيه وزن معياري منشور للكركم الطازج، فيُوزن بالميزان فقط.','No published household measure for fresh turmeric; weigh it.'] };
   const FR = [[0,''],[.25,'¼'],[.5,'½'],[.75,'¾'],[1,'']];
@@ -122,7 +122,7 @@
   function measures(slug, n, u) {
     const out = [];
     if (u === 'ml') {
-      out.push({ k:'cup', ic:'cup', t:T('كوب','Cup'), v:`${fmtU(n)} ${T('مل','ml')}`, s: n >= 60 ? `${fmtQ(n / 250)} ${T('كوب ٢٥٠ مل','× 250 ml cup')}` : '' });
+      out.push({ k:'cup', ic:'cup', t:T('كوب','Cup'), v:`${fmtU(n)} ${T('مل','ml')}`, s: n >= 60 ? `${fmtQ(n / 250)} ${T('كوب 250 مل','× 250 ml cup')}` : '' });
       if (n < 60) out.push(spoons(n));
       return out;
     }
@@ -136,7 +136,7 @@
   function spoons(ml) {
     const tb = Math.floor(ml / 15 + 1e-6), ts = Math.round((ml - tb * 15) / 5 * 4) / 4;
     const parts = []; if (tb) parts.push(`${tb} ${T('كبيرة','tbsp')}`); if (ts) parts.push(`${fmtQ(ts)} ${T('صغيرة','tsp')}`);
-    return { k:'spoon', ic:'spoon', t:T('ملعقة','Spoon'), v: parts.join(' + ') || `${fmtQ(ml / 5)} ${T('صغيرة','tsp')}`, s:T('١٥ مل و٥ مل','15 ml & 5 ml') };
+    return { k:'spoon', ic:'spoon', t:T('ملعقة','Spoon'), v: parts.join(' + ') || `${fmtQ(ml / 5)} ${T('صغيرة','tsp')}`, s:T('15 مل و5 مل','15 ml & 5 ml') };
   }
   const hint = (slug, n, u) => { const l = measures(slug, n, u).filter(x => x.k !== 'scale'); const pf = M[slug] && M[slug].prefer; const h = (pf && l.find(x => x.k === pf)) || l[0]; return h ? h.v : ''; };
   const amtHTML = (n, u, slug) => { const h = u === 'g' ? hint(slug, n, u) : ''; return `<span class="jpAmt" data-n="${n}" data-u="${u}" data-slug="${slug || ''}" role="button" tabindex="0" aria-expanded="false" title="${T('المكاييل','Measures')}"><b>${fmtU(n)}</b><small>${unitWord(u)}</small>${h ? `<i>${h}</i>` : ''}</span>`; };
@@ -293,7 +293,7 @@
       if (Object.keys(cover).length) saved.cover[j] = cover;
     }
     saved.date = new Date().toLocaleDateString(isAr() ? 'ar-KW-u-nu-latn' : 'en-GB');
-    write(mineKey(r.id), saved); write(shopKey, shop);
+    write(mineKey(r.id), saved); write(shopKey, shop); window.dispatchEvent(new Event('mj-shop-change'));
     enhanceIngredients(r);
   }
   document.addEventListener('click', e => {
@@ -418,9 +418,20 @@
       const b = rows[j]; const a = b && parseAmt(b.dataset.base || b.textContent); return a ? { n: a.n, u: a.u } : null;
     });
   }
-  const cache = {};
+  const amtKey = 'mj-juice-amounts';
+  const cache = read(amtKey, {});
+  function juiceTotals() {
+    const list = read(shopKey, { items: {}, done: {}, extra: {} }), am = Object.assign(read(amtKey, {}), cache), totals = new Map();
+    Object.entries(list.items).forEach(([id, cups]) => {
+      const rec = D.recipes.find(x => x.id === id); const a0 = am[id]; if (!rec || !a0) return;
+      rec.ingredients.forEach((ing, j) => { const a = a0[j]; if (!a) return; const name = L(ing[0]).replace(/^عصير\s+/, '').replace(/\s*juice$/i,''); const key = name + '|' + a.u; const t = totals.get(key) || { name, u: a.u, n: 0, ar: ing[0][0], from: [] }; t.n += a.n * cups; if (!t.from.includes(L(rec.title))) t.from.push(L(rec.title)); totals.set(key, t); });
+    });
+    Object.entries(list.extra || {}).forEach(([xk, x]) => { const name = L(x.name).replace(/^عصير\s+/, ''); const key = name + '|' + x.u; const t = totals.get(key); const fr = x.from ? L(x.from) : ''; const inList = list.items[xk.split(':')[0]]; if (t) { t.missing = true; if (!inList) t.n += x.n; if (fr && !t.from.includes(fr)) t.from.push(fr); } else totals.set(key, { name, u: x.u, n: x.n, ar: x.ar, missing: true, from: fr ? [fr] : [] }); });
+    return [...totals.values()].map(t => Object.assign(t, { slug: iconFor(t.ar), key: t.name + t.u, done: !!(list.done || {})[t.name + t.u] }));
+  }
+  window.MJ_SHOP_SOURCES = Object.assign(window.MJ_SHOP_SOURCES || {}, { juice: { ar: 'المعصرة', en: 'Juice Press', items: juiceTotals, icon: ROOT } });
   function shop(r, btn) {
-    cache[r.id] = baseAmounts(r);
+    cache[r.id] = baseAmounts(r); write(amtKey, Object.assign(read(amtKey, {}), { [r.id]: cache[r.id] })); window.dispatchEvent(new Event('mj-shop-change'));
     const list = read(shopKey, { items: {}, done: {} });
     if (!list.items[r.id]) list.items[r.id] = guests; write(shopKey, list);
     const draw = () => {
@@ -433,10 +444,11 @@
       const recs = Object.entries(list.items).map(([id, c]) => { const rec = D.recipes.find(x => x.id === id); return rec ? `<span class="jpChip">${esc(L(rec.title))} × ${c}<button type="button" data-rm="${id}" aria-label="${T('إزالة','Remove')}">${svg('x',12)}</button></span>` : ''; }).join('');
       const rows = [...totals.values()].map(t => { const ic = iconFor(t.ar), k = t.name + t.u; return `<label class="jpShopRow"><input type="checkbox" data-done="${esc(k)}" ${list.done[k] ? 'checked' : ''}>${ic ? `<span class="jpIcon sm"><span style="background-image:url(${ROOT}${ic}.webp)"></span></span>` : ''}<span class="nm">${esc(t.name)}${t.missing ? `<em class="jpShopMiss">${T('ناقص عندي','Missing')}</em>` : ''}</span>${amtHTML(t.n, t.u, ic)}</label>`; }).join('');
       const p = panel(head(T('قائمة التسوق','Shopping list'), T('اختر الوصفات وعدد الأكواب','Pick recipes and glasses')) +
-        `<div class="jpChips">${recs}</div><div class="jpShop">${rows || `<p class="jpEmpty">${T('ما فيه مقادير منشورة لهذي الوصفات.','No published amounts for these recipes.')}</p>`}</div><p class="jpHint">${svg('store',15)} ${T('الأساسيات من الجمعية · النادرة من مركز سلطان','Staples at the co-op · rarer items at Sultan Center')}</p><div class="jpNav"><button type="button" data-clear>${T('مسح القائمة','Clear list')}</button><button type="button" class="pri" data-copy>${svg('copy',16)}${T('نسخ القائمة','Copy list')}</button></div>`, btn);
-      p.querySelectorAll('[data-rm]').forEach(b => b.onclick = () => { delete list.items[b.dataset.rm]; write(shopKey, list); draw(); });
+        `<div class="jpChips">${recs}</div><div class="jpShop">${rows || `<p class="jpEmpty">${T('ما فيه مقادير منشورة لهذي الوصفات.','No published amounts for these recipes.')}</p>`}</div><button type="button" class="jpOpenShop" data-hub>${svg('store',16)}<span>${T('الأماكن والأسعار والطلب في التسوق الشامل','Stores, prices and ordering in Shopping')}</span></button><div class="jpNav"><button type="button" data-clear>${T('مسح القائمة','Clear list')}</button><button type="button" class="pri" data-copy>${svg('copy',16)}${T('نسخ القائمة','Copy list')}</button></div>`, btn);
+      const hub = p.querySelector('[data-hub]'); if (hub) hub.onclick = () => window.MJ_SHOP && window.MJ_SHOP.open();
+      p.querySelectorAll('[data-rm]').forEach(b => b.onclick = () => { delete list.items[b.dataset.rm]; write(shopKey, list); window.dispatchEvent(new Event('mj-shop-change')); draw(); });
       p.querySelectorAll('[data-done]').forEach(c => c.onchange = () => { list.done[c.dataset.done] = c.checked; write(shopKey, list); });
-      p.querySelector('[data-clear]').onclick = () => { list.items = {}; list.done = {}; list.extra = {}; write(shopKey, list); draw(); };
+      p.querySelector('[data-clear]').onclick = () => { list.items = {}; list.done = {}; list.extra = {}; write(shopKey, list); window.dispatchEvent(new Event('mj-shop-change')); draw(); };
       p.querySelector('[data-copy]').onclick = async e => { const txt = [...totals.values()].map(t => { const h = t.u === 'g' ? hint(iconFor(t.ar), t.n, t.u) : ''; return `${t.name}: ${fmtU(t.n)} ${unitWord(t.u)}${h ? ` (${h})` : ''}`; }).join('\n'); try { await navigator.clipboard.writeText(txt); e.currentTarget.lastChild.textContent = T('تم النسخ','Copied'); } catch {} };
     };
     draw();
