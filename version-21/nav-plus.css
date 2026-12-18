@@ -1,0 +1,11 @@
+/* Edition 22 add-on: matched main sections, top and bottom */
+.bottomNav.mjNav{display:grid!important;grid-template-columns:repeat(7,minmax(0,1fr))!important;padding-inline:4px!important}
+.bottomNav.mjNav button{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;min-width:0;padding:7px 0}
+.bottomNav.mjNav .mjNavIc{width:22px;height:22px;stroke-width:1.5}
+.bottomNav.mjNav small{font:500 10px/1.2 Cairo,sans-serif!important;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}
+.categorySwitcher.mjNav,html body #app .iceExperience>.categorySwitcher.mjNav{display:grid!important;overflow-x:visible!important;grid-template-columns:repeat(6,minmax(0,1fr))!important;grid-auto-flow:row!important;overflow:visible!important}
+.categorySwitcher.mjNav>button,.categorySwitcher.mjNav>a,html body #app .iceExperience>.categorySwitcher.mjNav>a{display:flex!important;flex-direction:column;align-items:center;justify-content:center;gap:5px;min-width:0;padding:10px 2px!important;min-height:64px}
+.categorySwitcher.mjNav .mjNavIc{width:22px;height:22px;flex:none}
+.categorySwitcher.mjNav span{font:500 11.5px/1.25 Cairo,sans-serif!important;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}
+.categorySwitcher.mjNav button:not(.active) .mjNavIc,.bottomNav.mjNav button:not(.active):not([aria-current]) .mjNavIc{opacity:.8}
+@media(min-width:900px){.categorySwitcher.mjNav span{font-size:13px}.categorySwitcher.mjNav .mjNavIc{width:24px;height:24px}}
