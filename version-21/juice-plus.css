@@ -177,3 +177,14 @@
 .juiceExperience .jpXNew small{font:400 11px Cairo,sans-serif;color:#86775e}
 .juiceExperience .jpXEmpty{grid-column:1/-1;margin:6px 2px;font:400 12px Cairo,sans-serif;color:#86775e}
 .juiceExperience .jpXSearch input::-webkit-search-cancel-button{-webkit-appearance:none;display:none}
+/* 22.0.7 · ingredients shown by category */
+.juiceExperience .jpXGroups{display:grid;gap:12px}
+.juiceExperience .jpXGrp{display:grid;gap:6px}
+.juiceExperience .jpXGrp>small{display:flex;align-items:center;gap:8px;font:600 11.5px Cairo,sans-serif;color:#b39a72;letter-spacing:0}
+.juiceExperience .jpXGrp>small::after{content:"";flex:1;height:1px;background:linear-gradient(to left,#3a2f20,transparent)}
+#app .juiceExperience .jpXTile{padding:0;border:0;background:none;font:inherit;text-align:start;cursor:pointer;width:100%}
+#app .juiceExperience .jpXTile>span{display:flex;align-items:center;justify-content:space-between;border:1px solid #c9a86a;background:linear-gradient(180deg,#2e2416,#1d170e);color:#f5dfb9}
+#app .juiceExperience .jpXTile>span b{display:grid;place-items:center;width:18px;height:18px;border-radius:50%;background:#d9bd8b;color:#17120b}
+#app .juiceExperience .jpXTile:hover>span{border-color:#efd4a5}
+.juiceExperience .jpXResG{display:block;margin:14px 0 2px;font:600 12px Cairo,sans-serif;color:#c9a86a}
+.juiceExperience .jpXGrp[hidden]{display:none}

@@ -424,16 +424,35 @@
     if (!html) html = `<p class="jpXEmpty">${T('اكتب اسم المكوّن بالبحث وأضفه','Type a name in search to add it')}</p>`;
     return html;
   }
+  const GROUPS = [['citrus',['orange','lemon']],['fruit',['greenApple','pomegranate']],['roots',['carrot','beet']],['greens',[]],['herbs',['ginger','turmeric']],['other',[]]];
+  const ROLE_CAT = { '~sweet':'fruit', '=lemon':'citrus', '=ginger':'herbs', '~green':'greens' };
+  const catOf = k => { if (BUILT[k]) return GROUPS.find(g => g[1].includes(k))[0]; const x = getX(k); return x ? (x.custom ? (ROLE_CAT[x.like] || 'other') : x.cat) : 'other'; };
+  const catName = c => { const x = XCATS.find(z => z[0] === c); return x ? T(x[1], x[2]) : ''; };
   function mixer() {
     const field = document.querySelector('.juiceMixIngredientsStep'); if (!field || field.querySelector('.jpX')) return;
     const grid = field.querySelector('.juiceMixIngredients');
+    grid.insertAdjacentHTML('beforebegin', `<div class="jpXGroups">${GROUPS.map(([g]) => `<section class="jpXGrp" data-grp="${g}"><small>${catName(g)}</small><div class="juiceMixIngredients jpXGrpGrid"></div></section>`).join('')}</div>`);
+    GROUPS.forEach(([g, keys]) => keys.forEach(k => { const inp = grid.querySelector(`[data-mix-ingredient][value="${k}"]`); if (inp) field.querySelector(`[data-grp="${g}"] .jpXGrpGrid`).appendChild(inp.closest('label')); }));
+    [...grid.querySelectorAll('label')].forEach(l => field.querySelector('[data-grp="other"] .jpXGrpGrid').appendChild(l));
+    grid.hidden = true;
     grid.insertAdjacentHTML('afterend', '<div class="jpXActions"><span class="jpXAddWrap"></span></div><div class="jpX"></div>');
     const sug = field.querySelector('#mjSuggest');
     if (sug) { sug.removeAttribute('style'); sug.className = 'jpXAct jpXSuggest'; sug.innerHTML = `${svg('spark',16)}<span>${T('اقترح مكونات','Suggest ingredients')}</span>`; field.querySelector('.jpXActions').appendChild(sug); }
     drawX();
     const mx = document.querySelector('.juiceMixer');
     ['change','input','click'].forEach(ev => mx.addEventListener(ev, e => { if (e.target.closest('.jpX')) return; setTimeout(xMix, 0); }));
+    const out = mx.querySelector('#juiceMixResult');
+    if (out) new MutationObserver(() => { if (!out.querySelector('.jpXRes') && totalSel() >= 2) xMix(); }).observe(out, { childList: true });
     setTimeout(xMix, 0);
+  }
+  const totalSel = () => document.querySelectorAll('[data-mix-ingredient]:checked').length + xSel().filter(k => getX(k)).length;
+  function drawGroups() {
+    document.querySelectorAll('.jpXTile').forEach(t => t.remove());
+    xSel().map(getX).filter(Boolean).forEach(x => {
+      const host = document.querySelector(`[data-grp="${catOf(x.slug)}"] .jpXGrpGrid`); if (!host) return;
+      host.insertAdjacentHTML('beforeend', `<button type="button" class="juiceMixItem jpXTile" data-x-rm="${esc(x.slug)}" aria-label="${T('إزالة','Remove')} ${esc(T(x.ar, x.en))}"><span>${esc(T(x.ar, x.en))}<b>${svg('x',12)}</b></span></button>`);
+    });
+    document.querySelectorAll('.jpXGrp').forEach(g => { g.hidden = !g.querySelector('.juiceMixItem'); });
   }
   function drawX() {
     const host = document.querySelector('.jpX'); if (!host) return;
@@ -441,13 +460,14 @@
     const chips = sel.map(getX).filter(Boolean).map(x => `<span class="jpXChip">${xIcon(x)}${esc(T(x.ar, x.en))}<button type="button" data-x-rm="${esc(x.slug)}" aria-label="${T('إزالة','Remove')}">${svg('x',12)}</button></span>`).join('');
     const wrap = document.querySelector('.jpXAddWrap');
     if (wrap) wrap.innerHTML = `<button type="button" class="jpXAct jpXAdd${xOpen ? ' on' : ''}" data-x-toggle aria-expanded="${xOpen}">${svg(xOpen ? 'x' : 'plus',16)}<span>${T('مكونات أخرى','More ingredients')}</span>${sel.length ? `<em>${sel.length}</em>` : ''}</button>`;
-    host.innerHTML = (chips ? `<div class="jpXBar">${chips}</div>` : '') +
+    drawGroups();
+    host.innerHTML = '' +
       (xOpen ? `<div class="jpXPanel"><label class="jpXSearch">${svg('search',16)}<input type="search" data-x-q placeholder="${T('ابحث أو اكتب مكوّن غير موجود','Search or type a new ingredient')}" value="${esc(xq)}" enterkeyhint="search"></label><div class="jpXTabs${xq.trim() ? ' dim' : ''}" role="tablist">${XCATS.map(c => { const n = c[0] === 'other' ? sel.filter(k => String(k).startsWith('c:')).length : c[3].filter(x => sel.includes(x[0])).length; return `<button type="button" role="tab" aria-selected="${c[0] === xCat}" data-x-cat="${c[0]}">${T(c[1], c[2])}${n ? `<em>${n}</em>` : ''}</button>`; }).join('')}</div>` +
       `<div class="jpXGrid">${xItems(sel)}</div>` +
       `<div class="jpXFoot"><small>${svg('info',13)} ${T('تختار أكثر من مكوّن، ويدخلون الحسبة مباشرة','Pick several; they join the blend at once')}</small><button type="button" data-x-toggle class="jpXDone">${T('تم','Done')}</button></div></div>` : '');
   }
   document.addEventListener('click', e => {
-    const x = e.target.closest('.jpX, .jpXAddWrap'); if (!x || document.documentElement.classList.contains('mjNotesOn')) return;
+    const x = e.target.closest('.jpX, .jpXAddWrap, .jpXTile'); if (!x || document.documentElement.classList.contains('mjNotesOn')) return;
     const bt = e.target.closest('[data-x-built]');
     if (bt) { e.preventDefault(); const inp = document.querySelector(`[data-mix-ingredient][value="${bt.dataset.xBuilt}"]`); if (inp) { inp.checked = !inp.checked; inp.dispatchEvent(new Event('change', { bubbles: true })); } const g = document.querySelector('.jpXGrid'); if (g) g.innerHTML = xItems(xSel()); return; }
     const t = e.target.closest('[data-x-toggle],[data-x-cat],[data-x-item],[data-x-rm],[data-x-new]'); if (!t) return;
@@ -473,7 +493,6 @@
     const built = [...mx.querySelectorAll('[data-mix-ingredient]:checked')].map(i => i.value);
     const cnt = mx.querySelector('#juiceMixSelectedCount'); const total = built.length + extra.length;
     if (cnt) cnt.textContent = total ? T(`${total} مكونات محددة`, `${total} selected`) : T('اختر مكوّنين أو أكثر', 'Choose 2 or more');
-    if (!extra.length) return;
     const out = mx.querySelector('#juiceMixResult'), requested = Number(mx.querySelector('#juiceMixMl').value);
     if (total < 2 || !Number.isInteger(requested) || requested < 150 || requested > 1000) return;
     const goal = (mx.querySelector('[name=juiceGoal]:checked') || {}).value || 'refresh';
@@ -490,10 +509,14 @@
     const main = base.slice().sort((a, b) => q[b.k] - q[a.k])[0];
     const RN = { '=lemon':['قاعدة الليمون','lemon rule'], '=ginger':['قاعدة الزنجبيل','ginger rule'], '=herb':['لمسة ثابتة','fixed touch'], '=garlic':['لمسة ثابتة','fixed touch'], '~green':['وزن خفيف للخضار','light greens weight'], '~sweet':['وزن التفاح الأخضر','green-apple weight'] };
     const borrowed = extra.map(getX).map(x => `${T(x.ar, x.en)} ← ${RN[x.like] ? L(RN[x.like]) : L(BUILT[x.like])}`).join(' · ');
-    out.innerHTML = '<b>' + T('اقتراح منزلي · بعد العصر', 'House suggestion · after pressing') + ' · ' + requested + T(' مل', ' ml') + '</b><p>' + T('النكهة الغالبة ', 'Dominant flavour ') + L(main.name) + '</p>' +
-      items.map(it => xRow(L(it.name), q[it.k] + T(' مل', ' ml'))).join('') +
-      `<p class="jpXNote">${svg('info',13)} ${T('المضاف محسوب بنفس قاعدة الخلاط بوزن أقرب مكوّن له: ', 'Added items use the builder rule with the weight of: ')}${esc(borrowed)}</p>` +
-      '<ol style="line-height:2;padding-inline-start:22px"><li>' + T('جهّز عصير كل مكوّن بروحه. خلّ أي إضافات جافة أو فوّارة للنهاية.', 'Prepare juices separately. Add powders, salt or sparkling water last.') + '</li><li>' + T('قِس كل عصير بكوب مدرّج، والكميات الصغيرة بسرنجة قياس.', 'Measure each juice in a jug, small amounts by measuring syringe.') + '</li><li>' + T('اخلط المقادير وقدّمها باردة.', 'Mix and serve chilled.') + '</li></ol>';
+    const has = k => items.some(it => it.k === k);
+    const hint = [...new Set([goal === 'citrus' && !has('orange') && !has('lemon') ? 'orange' : null, goal === 'carrot' && !has('carrot') ? 'carrot' : null, tastes.includes('spicy') && !has('ginger') ? 'ginger' : null, tastes.includes('tart') && !has('lemon') ? 'lemon' : null].filter(Boolean))];
+    out.innerHTML = '<span class="jpXRes" hidden></span><b>' + T('اقتراح منزلي · بعد العصر', 'House suggestion · after pressing') + ' · ' + requested + T(' مل', ' ml') + '</b><p>' + T('النكهة الغالبة ', 'Dominant flavour ') + L(main.name) + '</p>' +
+      GROUPS.map(([g]) => { const its = items.filter(it => catOf(it.k) === g); return its.length ? `<small class="jpXResG">${catName(g)}</small>` + its.map(it => xRow(L(it.name), q[it.k] + T(' مل', ' ml'))).join('') : ''; }).join('') +
+      (hint.length ? '<p>' + T('لذوقك جرّب إضافة ', 'Try adding ') + hint.map(k => L(BUILT[k])).join(' + ') + '</p>' : '') +
+      (extra.length ? `<p class="jpXNote">${svg('info',13)} ${T('المضاف محسوب بنفس قاعدة الخلاط بوزن أقرب مكوّن له: ', 'Added items use the builder rule with the weight of: ')}${esc(borrowed)}</p>` : '') +
+      '<ol style="line-height:2;padding-inline-start:22px"><li>' + T('جهّز عصير كل مكوّن بروحه. خلّ أي إضافات جافة أو فوّارة للنهاية.', 'Prepare juices separately. Add powders, salt or sparkling water last.') + '</li><li>' + T('قِس كل عصير بكوب مدرّج، والكميات الصغيرة بسرنجة قياس.', 'Measure each juice in a jug, small amounts by measuring syringe.') + '</li><li>' + T('اخلط المقادير وقدّمها باردة.', 'Mix and serve chilled.') + '</li></ol>' +
+      '<p style="color:#eac786;font-size:14px"><a href="https://kuvings-europe.com/products/auto10s" target="_blank" rel="noopener" style="color:inherit">AUTO10S ↗</a> · ' + T('حاوية المكونات 3 لتر. لا تتعدّى علامة التعبئة، وقسّم الكمية إذا زادت.', '3 L hopper. Stay below the fill mark and split larger batches.') + '</p>';
   }
 
   window.MJ_JUICE = {
