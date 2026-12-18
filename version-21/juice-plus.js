@@ -41,8 +41,11 @@
     e.preventDefault();
     const d = document.createElement('div'); d.className = 'jpGuide juiceExperience'; d.setAttribute('role', 'dialog'); d.setAttribute('aria-label', T('دليل ترتيب المكونات','Layering guide'));
     d.innerHTML = `<button type="button" aria-label="${T('إغلاق','Close')}">${svg('x',20)}</button><img src="${GUIDE}" alt="${T('دليل كوفينغز لترتيب المكونات','Kuvings layering guide')}">`;
-    d.onclick = () => d.remove(); document.body.appendChild(d);
+    d.onclick = () => d.remove(); document.body.appendChild(d); d.querySelector('button').focus();
   });
+  const closeGuide = () => document.querySelectorAll('.jpGuide').forEach(x => x.remove());
+  window.addEventListener('hashchange', closeGuide);
+  document.addEventListener('keydown', e => { if (e.key === 'Escape') closeGuide(); });
   const iconFor = arName => { const n = String(arName || ''); const hit = ICONS.find(([k]) => n.includes(k)); return hit ? hit[1] : null; };
 
   const SVG = {
@@ -73,6 +76,10 @@
     spark:'<path d="M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8zM19 16l.8 2.2L22 19l-2.2.8L19 22l-.8-2.2L16 19l2.2-.8z"/>',
     search:'<circle cx="10.5" cy="10.5" r="6.5"/><path d="M20 20l-4.8-4.8"/>',
     leafx:'<path d="M5 19c0-8 5-13 14-14-1 9-6 14-14 14zM5 19l7-7"/>',
+    drop:'<path d="M12 3.5c-3 4-6 7.2-6 10.5a6 6 0 0012 0c0-3.3-3-6.5-6-10.5zM9.5 15a2.5 2.5 0 002.5 2.5"/>',
+    check:'<path d="M5 12.5l4.5 4.5L19 7.5"/>',
+    layers:'<path d="M12 4l8 4-8 4-8-4zM4 12l8 4 8-4M4 16l8 4 8-4"/>',
+    glass:'<path d="M7 3h10l-1.5 17a1 1 0 01-1 1h-5a1 1 0 01-1-1zM7.6 9h8.8"/>',
     store:'<path d="M4 9l1.5-5h13L20 9M5 9v11h14V9M4 9h16"/>', plus:'<path d="M12 5v14M5 12h14"/>', minus:'<path d="M5 12h14"/>'
   };
   const svg = (n, s = 20) => `<svg width="${s}" height="${s}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${SVG[n]}</svg>`;
@@ -313,6 +320,55 @@
     const box = document.querySelector('.iceIngredients'); if (!box || document.querySelector('.jpLayer')) return;
     box.insertAdjacentHTML('afterend', layerBlock(recipeItems(r)));
   }
+  /* Method as a checklist. Source steps are kept word for word, except clauses that set a loading order
+     (hopper / start with hard pieces / alternate / between pieces): those are replaced by the machine card's order. */
+  const LOADRX = /القادوس|ابدأ بالأجزاء|بين قطع|بالتناوب|hopper|alternat|hard pieces|between the/i;
+  const PHASES = { prep:['تجهيز','Prep','peel'], load:['تعبئة','Load','layers'], juice:['عصر','Juice','drop'], serve:['تقديم','Serve','glass'] };
+  function methodSteps(r) {
+    const src = (r.steps || []).map(s => L(s));
+    const by = [[], [], [], []]; recipeItems(r).forEach(x => { const l = LAYER_OF[x.slug]; if (l) by[l - 1].push(x); });
+    const layers = by.map((xs, i) => xs.length ? { kind:'load', i, items: xs } : null).filter(Boolean);
+    layers.forEach((l, k) => { l.pos = layers.length === 1 ? 'one' : k === 0 ? 'first' : k === layers.length - 1 ? 'last' : 'mid'; });
+    const out = []; let done = false;
+    const ins = () => { if (!done) { layers.forEach(l => out.push(l)); done = true; } };
+    src.forEach(t => {
+      const parts = t.split(/(?<=[.،؛])\s+/);
+      const keep = parts.filter(x => !LOADRX.test(x));
+      const had = keep.length !== parts.length;
+      if (had || /^اعصر|^juice/i.test(t.trim())) ins();
+      const rest = keep.join(' ').trim().replace(/^و/, '').replace(/^ثم\s+/, '').replace(/[،,]\s*$/, '.');
+      if (rest) out.push({ kind:'src', text: rest, phase: !done ? 'prep' : /قدّ?م|بارد|serve|chill/i.test(rest) ? 'serve' : 'juice' });
+    });
+    ins();
+    return out;
+  }
+  const doneKey = id => 'mj-juice-done-' + id;
+  function stepHTML(st, k, on) {
+    const ph = PHASES[st.kind === 'load' ? 'load' : st.phase];
+    const body = st.kind === 'load'
+      ? `<b>${(n => T({ one:`حط ${n}`, first:`ابدأ ب${n}`, mid:`بعدها ${n}`, last:`آخر شي ${n}` }[st.pos], { one:'Load the ', first:'Start with the ', mid:'Then the ', last:'Finish with the ' }[st.pos] + LAYERS[st.i][1].toLowerCase()))(['الورقيات','الطري','النص قاسي','القاسي'][st.i])}<span class="jpLay">${T('طبقة','Layer')} 0${st.i + 1}</span></b><span class="jpChips">${st.items.map(x => `<span><span class="jpIcon sm"><span style="background-image:url(${ROOT}${x.slug}.webp)"></span></span>${esc(x.name)}</span>`).join('')}</span>`
+      : `<p>${esc(st.text)}</p>`;
+    return `<li class="jpChk${on ? ' done' : ''}"><button type="button" class="jpTick" data-step="${k}" aria-pressed="${on}" aria-label="${T('تم','Done')}">${svg('check',15)}</button><div><span class="jpPh">${svg(ph[2],13)}${T(ph[0], ph[1])}</span>${body}</div></li>`;
+  }
+  function method(r) {
+    const sec = document.querySelector('.iceMethod'); if (!sec || sec.querySelector('.jpMethod')) return;
+    const steps = methodSteps(r);
+    const ol = sec.querySelector('ol'); if (ol) ol.hidden = true;
+    const h = sec.querySelector('h2');
+    if (h && !sec.querySelector('.jpMethodHead')) { const w = document.createElement('div'); w.className = 'jpMethodHead'; h.replaceWith(w); w.appendChild(h); w.insertAdjacentHTML('beforeend', `<button type="button" class="jpLayerCard" data-guide><img src="${GUIDE}" alt="" width="24" height="32" loading="lazy"><span>${T('دليل الماكينة','Guide')}</span></button>`); }
+    const box = document.createElement('div'); box.className = 'jpMethod';
+    (ol || h).insertAdjacentElement('afterend', box);
+    const draw = () => {
+      const d = read(doneKey(r.id), {}); const n = steps.filter((_, k) => d[k]).length;
+      box.innerHTML = steps.length ? `<div class="jpProg"><span><i style="width:${Math.round(n / steps.length * 100)}%"></i></span><small>${T(`${n} من ${steps.length}`, `${n} of ${steps.length}`)}</small>${n ? `<button type="button" data-reset>${svg('prev',13)}${T('من جديد','Reset')}</button>` : ''}</div><ol class="jpChecks">${steps.map((st, k) => stepHTML(st, k, d[k])).join('')}</ol>` +
+        (!(r.steps || []).length ? `<p class="jpMeasNote">${svg('info',13)} ${esc(L(r.methodNote || ['المصدر ما نشر خطوات تحضير، فالخطوات هنا ترتيب التعبئة بس.','The source publishes no method; only the loading order is shown.']))}</p>` : '') +
+        `<p class="jpMeasNote">${svg('info',13)} ${T('خطوات المصدر كما هي، وترتيب التعبئة من دليل الماكينة. لا تتعدّى خط التعبئة.','Source steps as written; loading order from the machine card. Stay below the fill line.')}</p>` : '';
+      box.querySelectorAll('[data-step]').forEach(b => b.onclick = () => { const d2 = read(doneKey(r.id), {}); const k = b.dataset.step; d2[k] ? delete d2[k] : d2[k] = 1; write(doneKey(r.id), d2); draw(); });
+      const rs = box.querySelector('[data-reset]'); if (rs) rs.onclick = () => { write(doneKey(r.id), {}); draw(); };
+    };
+    draw();
+    box.redraw = draw;
+  }
   function toolbar(r) {
     const h1 = document.querySelector('.iceDetailMain h1') || document.querySelector('.iceDetail h1');
     if (!h1 || document.querySelector('.jpTools')) return;
@@ -336,16 +392,19 @@
   const holdWake = async () => { try { wake = await navigator.wakeLock?.request('screen') } catch {} };
   const releaseWake = () => { try { wake?.release() } catch {} wake = null; };
   function prep(r, btn) {
-    const steps = (r.steps || []).map(s => L(s));
+    const steps = methodSteps(r);
     if (!steps.length) {
-      panel(head(T('وضع التحضير','Prep mode')) + layerBlock(recipeItems(r)) + `<p class="jpEmpty">${esc(L(r.methodNote || ['المصدر ما نشر خطوات تحضير لهذي الوصفة، فما نضيف خطوات من عندنا.','The source publishes no method for this recipe, so none is added.']))}</p>`, btn);
+      panel(head(T('وضع التحضير','Prep mode')) + `<p class="jpEmpty">${esc(L(r.methodNote || ['المصدر ما نشر خطوات تحضير لهذي الوصفة، فما نضيف خطوات من عندنا.','The source publishes no method for this recipe, so none is added.']))}</p>`, btn);
       return;
     }
     let i = 0; holdWake();
     const draw = () => {
-      const p = panel(head(T('وضع التحضير','Prep mode'), `${svg('sun',14)} ${wake ? T('الشاشة تبقى مفتوحة','Screen stays on') : T('خطوات المصدر حرفياً','Source steps, verbatim')}`) +
-        `<div class="jpBar">${steps.map((_, k) => `<span class="${k <= i ? 'on' : ''}"></span>`).join('')}</div>${i === 0 ? layerBlock(recipeItems(r)) : ''}<div class="jpStep"><em>${i + 1}</em><small>${T(`الخطوة ${i + 1} من ${steps.length}`,`Step ${i + 1} of ${steps.length}`)}</small><p>${esc(steps[i])}</p></div><div class="jpNav"><button type="button" data-k="-1" ${i === 0 ? 'disabled' : ''}>${svg('prev',17)}${T('السابقة','Previous')}</button><button type="button" class="pri" data-k="1">${i === steps.length - 1 ? T('تم','Done') : T('التالية','Next')}${svg('next',17)}</button></div>`, btn);
-      p.querySelectorAll('[data-k]').forEach(b => b.onclick = () => { const k = Number(b.dataset.k); if (i + k >= steps.length) { p.hidden = true; releaseWake(); btn.classList.remove('on'); return; } i = Math.max(0, i + k); draw(); });
+      const st = steps[i];
+      const p = panel(head(T('وضع التحضير','Prep mode'), `${svg('sun',14)} ${wake ? T('الشاشة تبقى مفتوحة','Screen stays on') : T('خطوة خطوة','Step by step')}`) +
+        `<div class="jpBar">${steps.map((_, k) => `<span class="${k <= i ? 'on' : ''}"></span>`).join('')}</div><ol class="jpChecks big">${stepHTML(st, i, false).replace('<li class="jpChk', `<li data-n="${i + 1}" class="jpChk`)}</ol><small class="jpOf">${T(`الخطوة ${i + 1} من ${steps.length}`,`Step ${i + 1} of ${steps.length}`)}</small><div class="jpNav"><button type="button" data-k="-1" ${i === 0 ? 'disabled' : ''}>${svg('prev',17)}${T('السابقة','Previous')}</button><button type="button" class="pri" data-k="1">${i === steps.length - 1 ? T('تم','Done') : T('التالية','Next')}${svg('next',17)}</button></div>`, btn);
+      const mark = () => { const d = read(doneKey(r.id), {}); d[i] = 1; write(doneKey(r.id), d); const m = document.querySelector('.jpMethod'); if (m && m.redraw) m.redraw(); };
+      p.querySelectorAll('.jpTick').forEach(b => b.onclick = () => { mark(); if (i < steps.length - 1) { i++; draw(); } });
+      p.querySelectorAll('[data-k]').forEach(b => b.onclick = () => { const k = Number(b.dataset.k); if (k > 0) mark(); if (i + k >= steps.length) { p.hidden = true; releaseWake(); btn.classList.remove('on'); return; } i = Math.max(0, i + k); draw(); });
     };
     draw();
   }
@@ -562,7 +621,7 @@
       BASE.render(context, id);
       guests = 1; releaseWake();
       const r = D.recipes.find(x => x.id === id);
-      if (r) { toolbar(r); enhanceIngredients(r); recipeLayer(r); }
+      if (r) { toolbar(r); enhanceIngredients(r); method(r); }
       if (document.querySelector('.juiceMixer')) mixer();
     }
   };
