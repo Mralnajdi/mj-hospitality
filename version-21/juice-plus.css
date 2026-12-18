@@ -83,3 +83,42 @@
 .juiceExperience .jpMeasNote a{color:#c9a86a;text-decoration:underline;text-underline-offset:3px}
 .juiceExperience .jpShop .jpMeas{margin:0 0 8px}
 @media print{.juiceExperience .jpMeasIc,.juiceExperience .jpMeas{display:none}}
+/* 22.0.3 · «ما عندي» */
+.juiceExperience .jpActBtn{display:inline-flex;align-items:center;gap:4px;padding:4px 8px;border:1px solid #33291c;border-radius:20px;background:none;color:#8f7f64;font:500 11px/1 Cairo,sans-serif;cursor:pointer;align-self:center}
+.juiceExperience .jpActBtn:hover,.juiceExperience .jpActBtn:focus-visible,.juiceExperience .jpActBtn.on,.juiceExperience .jpAmt[aria-expanded="true"]~* .jpMeasBtn{color:#e3cfa9;border-color:#7a6440}
+.juiceExperience .iceIngredientRow.jpIsMissing .jpNameT{text-decoration:line-through;text-decoration-color:#7a6440;color:#7f715a}
+.juiceExperience .iceIngredientRow.jpIsMissing .jpIcon{opacity:.4;filter:grayscale(.6)}
+.juiceExperience .iceIngredientRow.jpIsMissing .jpAmt{opacity:.55}
+.juiceExperience .jpSub{display:inline-flex;align-items:center;gap:4px;width:max-content;font:600 11px/1 Cairo,sans-serif;color:#17120b;background:#d9bd8b;border-radius:20px;padding:5px 9px}
+.juiceExperience .jpSub.off{background:none;color:#b39a72;border:1px dashed #6b5838;font-weight:500}
+.juiceExperience .jpSwapHead{display:flex;align-items:center;gap:8px;color:#edcf9d;font:600 14px Cairo,sans-serif}
+.juiceExperience .jpSwapWhy{margin:8px 2px 10px;font:400 12px/1.7 Cairo,sans-serif;color:#9c8c72}
+.juiceExperience .jpSwapWhy b{color:#d4b47e;font-weight:600}
+.juiceExperience .jpSwapList{display:grid;gap:8px}
+.juiceExperience .jpSwapOpt{display:grid;grid-template-columns:auto 1fr auto;grid-template-areas:"ic t v" "s s s";align-items:center;column-gap:8px;row-gap:4px;padding:11px 12px;border:1px solid #2e261a;border-radius:10px;background:#16120c;color:inherit;text-align:start;font:inherit;cursor:pointer;width:100%}
+.juiceExperience .jpSwapOpt:hover,.juiceExperience .jpSwapOpt:focus-visible{border-color:#9b7f4f;background:#1d170e}
+.juiceExperience .jpSwapOpt.first{border-color:#7a6440}
+.juiceExperience .jpSwapOpt .ic{grid-area:ic;color:#d4b47e;display:grid}
+.juiceExperience .jpSwapOpt small{grid-area:t;font:500 13px Cairo,sans-serif;color:#e3cfa9}
+.juiceExperience .jpSwapOpt b{grid-area:v;font:600 13px Cairo,sans-serif;color:#edcf9d;white-space:nowrap}
+.juiceExperience .jpSwapOpt em{grid-area:s;font:400 11.5px/1.6 Cairo,sans-serif;font-style:normal;color:#86775e}
+.juiceExperience .jpSwapOpt.other{grid-template-areas:"ic t t" "in in btn";cursor:default}
+.juiceExperience .jpSwapOpt.other input{grid-area:in;min-width:0;background:#221c13;border:1px solid #4a3c28;border-radius:8px;color:#edd6b3;padding:9px 10px;font:13px Cairo,sans-serif}
+.juiceExperience .jpSwapOpt.other button{grid-area:btn;background:#d9bd8b;color:#17120b;border:0;border-radius:8px;padding:9px 14px;font:600 12px Cairo,sans-serif;cursor:pointer}
+.juiceExperience .jpSwapUndo{display:inline-flex;align-items:center;gap:6px;margin-top:10px;background:none;border:1px solid #4a3c28;color:#c9a86a;border-radius:20px;padding:7px 12px;font:500 12px Cairo,sans-serif;cursor:pointer}
+.juiceExperience .jpShopMiss{display:block;font:500 10.5px Cairo,sans-serif;font-style:normal;color:#c9a86a}
+@media print{.juiceExperience .jpActs{display:none}}
+#app .juiceExperience .iceIngredients .iceIngredientRow>b.jpAmtCell{display:flex;flex-direction:column;align-items:flex-end;gap:7px;max-width:none;white-space:normal}
+.juiceExperience .jpTop{display:flex;align-items:baseline;gap:8px;justify-content:flex-end}
+.juiceExperience .jpWas{white-space:nowrap;font-size:12px;color:#6f634f}
+.juiceExperience .jpAmt{white-space:nowrap}
+.juiceExperience .jpActs{display:flex;gap:6px}
+.juiceExperience .jpActBtn svg{flex:none}
+.juiceExperience .jpActBtn.on{border-style:dashed}
+.juiceExperience .jpSwapOpt.other{grid-template-columns:auto minmax(0,1fr) auto}
+.juiceExperience .jpSwapOpt.other input{width:100%;box-sizing:border-box}
+#app .juiceExperience .iceIngredients .iceIngredientRow>label{flex:1 1 auto;min-width:0}
+#app .juiceExperience .iceIngredients .iceIngredientRow>b.jpAmtCell{flex:none}
+.juiceExperience .jpActBtn{white-space:nowrap}
+.juiceExperience .jpSub{max-width:100%;white-space:normal;line-height:1.4}
+#app .juiceExperience .jpSwapOpt.other input[data-other]{-webkit-appearance:none;appearance:none;width:100%!important;height:auto!important;min-height:40px;margin:0;border-radius:8px!important;background:#221c13!important;border:1px solid #4a3c28!important}

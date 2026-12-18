@@ -41,6 +41,10 @@
     whole:'<path d="M4 11.3c0 3.1.4 5.3 2.2 8 1.4 1.8 3.2 2.2 5.1 1a1.3 1.3 0 011.4 0c1.9 1.3 3.7.8 5.1-1 1.8-2.7 2.2-4.9 2.2-8 0-2.7-2-5.3-4.4-5.3-1.3 0-2.4.7-3.2 1.4a.5.5 0 01-.7 0C10.9 6.7 9.8 6 8.4 6 6 6 4 8.7 4 11.3zM12 7c0-1.2.9-4 3-4"/>',
     trim:'<path d="M5 19L19 5M8 5h-3v3M16 19h3v-3"/>',
     arils:'<circle cx="8" cy="9" r="2.2"/><circle cx="14" cy="7" r="2.2"/><circle cx="16" cy="13" r="2.2"/><circle cx="10" cy="15" r="2.2"/>',
+    swap:'<path d="M7 7h11l-3-3M17 17H6l3 3"/>',
+    up:'<path d="M12 19V5M6 11l6-6 6 6"/>',
+    spread:'<path d="M12 4v16M5 9l-2 3 2 3M19 9l2 3-2 3M3 12h6M15 12h6"/>',
+    miss:'<circle cx="12" cy="12" r="8"/><path d="M6.5 17.5l11-11"/>',
     store:'<path d="M4 9l1.5-5h13L20 9M5 9v11h14V9M4 9h16"/>', plus:'<path d="M12 5v14M5 12h14"/>', minus:'<path d="M5 12h14"/>'
   };
   const svg = (n, s = 20) => `<svg width="${s}" height="${s}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${SVG[n]}</svg>`;
@@ -99,13 +103,13 @@
     return { k:'spoon', ic:'spoon', t:T('ملعقة','Spoon'), v: parts.join(' + ') || `${fmtQ(ml / 5)} ${T('صغيرة','tsp')}`, s:T('١٥ مل و٥ مل','15 ml & 5 ml') };
   }
   const hint = (slug, n, u) => { const l = measures(slug, n, u).filter(x => x.k !== 'scale'); const pf = M[slug] && M[slug].prefer; const h = (pf && l.find(x => x.k === pf)) || l[0]; return h ? h.v : ''; };
-  const amtHTML = (n, u, slug) => { const h = u === 'g' ? hint(slug, n, u) : ''; return `<span class="jpAmt" data-n="${n}" data-u="${u}" data-slug="${slug || ''}" role="button" tabindex="0" aria-expanded="false" title="${T('المكاييل','Measures')}"><b>${fmtU(n)}</b><small>${unitWord(u)}</small>${h ? `<i>${h}</i>` : ''}<span class="jpMeasIc">${svg('measure',14)}</span></span>`; };
+  const amtHTML = (n, u, slug) => { const h = u === 'g' ? hint(slug, n, u) : ''; return `<span class="jpAmt" data-n="${n}" data-u="${u}" data-slug="${slug || ''}" role="button" tabindex="0" aria-expanded="false" title="${T('المكاييل','Measures')}"><b>${fmtU(n)}</b><small>${unitWord(u)}</small>${h ? `<i>${h}</i>` : ''}</span>`; };
   function drawer(slug, n, u, name) {
     const list = measures(slug, n, u), none = NONE[slug];
     return `<div class="jpMeas" role="region" aria-label="${T('مكاييل','Measures')} ${esc(name)}"><div class="jpMeasGrid">${list.map(x => `<div class="jpMeasCard${x.k === 'scale' ? ' ref' : ''}"><span class="ic">${svg(x.ic,20)}</span><small>${x.t}</small><b>${x.v}</b>${x.s ? `<em>${x.s}</em>` : ''}</div>`).join('')}</div>${none ? `<p class="jpMeasNote">${svg('info',14)} ${L(none)}</p>` : ''}${u === 'g' && !none ? `<p class="jpMeasNote">${svg('info',14)} ${T('الأوزان المعيارية للجزء المأكول من','Standard edible-portion weights from')} <a href="${SRC}" target="_blank" rel="noopener">${T('قاعدة بيانات الأغذية — وزارة الزراعة الأمريكية','USDA FoodData Central (SR28)')}</a>${M[slug] ? '' : T(' · ما نشرت مكيالاً لهذا المكوّن',' · no household measure published for this item')}</p>` : ''}</div>`;
   }
   document.addEventListener('click', e => {
-    const a = e.target.closest('.jpAmt'); if (!a || document.documentElement.classList.contains('mjNotesOn')) return;
+    const a = e.target.closest('.jpAmt') || e.target.closest('.jpMeasBtn')?.closest('.jpAmtCell')?.querySelector('.jpAmt'); if (!a || document.documentElement.classList.contains('mjNotesOn')) return;
     const row = a.closest('.iceIngredientRow, .jpShopRow'); if (!row) return;
     const next = row.nextElementSibling;
     if (next && next.classList.contains('jpMeas')) { next.remove(); a.setAttribute('aria-expanded','false'); return; }
@@ -158,21 +162,122 @@
       const nameAr = (r.ingredients[j] && r.ingredients[j][0][0]) || label.textContent;
       const ic = iconFor(nameAr);
       if (ic && !row.querySelector('.jpIcon')) label.insertAdjacentHTML('afterbegin', `<span class="jpIcon" aria-hidden="true"><span style="background-image:url(${ROOT}${ic}.webp)"></span></span>`);
-      if (!row.querySelector('.jpPrep') && tags[j] && tags[j].length) {
+      if (!row.querySelector('.jpName')) {
         const txt = [...label.childNodes].filter(n => (n.nodeType === 3 && n.textContent.trim()) || (n.nodeType === 1 && n.tagName === 'SPAN' && !n.className));
         const nm = document.createElement('span'); nm.className = 'jpName'; label.appendChild(nm);
         txt.forEach(n => { const t = document.createElement('span'); t.className = 'jpNameT'; t.textContent = n.textContent; n.remove(); nm.appendChild(t); });
-        nm.insertAdjacentHTML('beforeend', `<span class="jpPrep">${tags[j].map(t => `<span>${svg(t,13)}${L(TAGS[t])}</span>`).join('')}</span>`);
+        if (tags[j] && tags[j].length) nm.insertAdjacentHTML('beforeend', `<span class="jpPrep">${tags[j].map(t => `<span>${svg(t,13)}${L(TAGS[t])}</span>`).join('')}</span>`);
       }
+      const nm = row.querySelector('.jpName');
+      nm.querySelector('.jpSub')?.remove();
+      const miss = mine && mine.missing && mine.missing[j], sub = mine && mine.subs && mine.subs[j], other = mine && mine.other && mine.other[j];
+      row.classList.toggle('jpIsMissing', !!miss && !sub);
+      row.classList.toggle('jpIsSub', !!sub);
+      if (sub) nm.insertAdjacentHTML('beforeend', `<span class="jpSub">${svg('swap',13)}${T('بديل: ','Swap: ')}${esc(L(sub.name))}</span>`);
+      else if (miss) nm.insertAdjacentHTML('beforeend', `<span class="jpSub off">${svg('miss',13)}${other ? esc(other) : T('معوّض','Covered')}</span>`);
       if (!b) return;
       if (!b.dataset.base) b.dataset.base = b.textContent;
       const a = parseAmt(b.dataset.base);
       if (!a) return;
       const own = mine && mine.amounts && mine.amounts[j] != null ? mine.amounts[j] : null;
-      b.innerHTML = (own != null && own !== a.n ? `<s class="jpWas">${fmtN(a.n * guests)}</s>` : '') + amtHTML((own ?? a.n) * guests, a.u, ic);
+      const shown = miss && !sub ? 0 : (own ?? a.n);
+      b.innerHTML = `<span class="jpTop">${shown !== a.n ? `<s class="jpWas">${fmtN(a.n * guests)}</s>` : ''}${amtHTML(shown * guests, a.u, sub ? sub.slug : ic)}</span><span class="jpActs"><button type="button" class="jpActBtn jpMeasBtn">${svg('measure',13)}<span>${T('مكيال','Measure')}</span></button><button type="button" class="jpActBtn jpMissBtn${miss ? ' on' : ''}" data-miss="${j}">${svg('miss',13)}<span>${T('ما عندي','Missing')}</span></button></span>`;
       b.classList.add('jpAmtCell');
     });
+    current = r;
   }
+
+  /* «ما عندي»: a missing ingredient is covered by a same-family / same-role swap (labelled as a suggestion, never as the
+     source), by raising one ingredient that is there, or by spreading its amount over all of them in the same ratio.
+     The choice is saved in «نسختي» beside the original, and the missing item is added to the shopping list. */
+  let current = null;
+  const SUBS = {
+    'lemon':[['lime','نفس الفصيلة · حمضيات حامضة','Same family · sour citrus']], 'lime':[['lemon','نفس الفصيلة · حمضيات حامضة','Same family · sour citrus']],
+    'green-apple':[['red-apple','نفس الفاكهة · أحلى وأقل حموضة','Same fruit · sweeter, less tart']], 'red-apple':[['green-apple','نفس الفاكهة · أحمض','Same fruit · more tart']],
+    'ginger':[['turmeric','نفس الفصيلة الزنجبيلية · أهدأ حرارة','Ginger family · milder heat']], 'turmeric':[['ginger','نفس الفصيلة الزنجبيلية · أقوى حرارة','Ginger family · more heat']],
+    'spinach':[['kale','نفس الدور · ورقيات','Same role · leafy greens'],['beet-greens','نفس الدور · ورقيات','Same role · leafy greens']],
+    'kale':[['spinach','نفس الدور · ورقيات أنعم','Same role · milder greens'],['cabbage','نفس الفصيلة الصليبية','Same brassica family']],
+    'beet-greens':[['spinach','نفس الدور · ورقيات','Same role · leafy greens'],['kale','نفس الدور · ورقيات','Same role · leafy greens']],
+    'beet':[['golden-beet','نفس النبتة · لون ذهبي','Same plant · golden colour']], 'golden-beet':[['beet','نفس النبتة · لون أحمر','Same plant · red colour']],
+    'carrot':[['parsnip','نفس الفصيلة الخيمية · أحلى','Same family · sweeter']], 'parsnip':[['carrot','نفس الفصيلة الخيمية','Same family']],
+    'cabbage':[['red-cabbage','نفس النبتة','Same plant'],['kale','نفس الفصيلة الصليبية','Same brassica family']], 'red-cabbage':[['cabbage','نفس النبتة · لون أفتح','Same plant · paler']],
+    'kiwi':[['gold-kiwi','نفس الفاكهة · أحلى','Same fruit · sweeter']], 'gold-kiwi':[['kiwi','نفس الفاكهة · أحمض','Same fruit · more tart']],
+    'melon':[['watermelon','نفس الفصيلة القرعية','Same gourd family']], 'watermelon':[['melon','نفس الفصيلة القرعية','Same gourd family']],
+    'celery':[['cucumber','نفس الدور · خضار مائي خفيف','Same role · light watery green']], 'cucumber':[['celery','نفس الدور · خضار مائي خفيف','Same role · light watery green']],
+    'parsley':[['celery','نفس الفصيلة الخيمية','Same family']]
+  };
+  const NAMES = { 'lime':['ليم','Lime'], 'lemon':['ليمون','Lemon'], 'green-apple':['تفاح أخضر','Green apple'], 'red-apple':['تفاح أحمر','Red apple'], 'ginger':['زنجبيل','Ginger'], 'turmeric':['كركم','Turmeric'], 'spinach':['سبانخ','Spinach'], 'kale':['كرنب أجعد','Kale'], 'beet-greens':['أوراق شمندر','Beet greens'], 'beet':['شمندر','Beet'], 'golden-beet':['شمندر ذهبي','Golden beet'], 'carrot':['جزر','Carrot'], 'parsnip':['جزر أبيض','Parsnip'], 'cabbage':['ملفوف','Cabbage'], 'red-cabbage':['ملفوف أحمر','Red cabbage'], 'kiwi':['كيوي','Kiwi'], 'gold-kiwi':['كيوي ذهبي','Gold kiwi'], 'melon':['شمام','Melon'], 'watermelon':['رقي','Watermelon'], 'celery':['كرفس','Celery'], 'cucumber':['خيار','Cucumber'] };
+  const ROLE = s => ({ 'lemon':'sour','lime':'sour','ginger':'heat','turmeric':'heat','garlic':'heat','spinach':'green','kale':'green','beet-greens':'green','parsley':'green','celery':'green','cucumber':'green','mint':'green' })[s] || 'base';
+  function swapState(r) {
+    const rows = [...document.querySelectorAll('.iceIngredients .iceIngredientRow')];
+    return rows.map((row, j) => { const b = row.querySelector('b'); const a = b && parseAmt(b.dataset.base || b.textContent); const nameAr = (r.ingredients[j] && r.ingredients[j][0][0]) || ''; return a ? { j, n: a.n, u: a.u, slug: iconFor(nameAr), name: r.ingredients[j] ? r.ingredients[j][0] : [nameAr, nameAr] } : null; });
+  }
+  function swapDrawer(r, j) {
+    const st = swapState(r), me = st[j]; if (!me) return '';
+    const saved = read(mineKey(r.id), { stars: 0, amounts: {}, note: '', date: '' });
+    const live = st.filter(x => x && x.j !== j && x.u === me.u && !(saved.missing && saved.missing[x.j] && !(saved.subs && saved.subs[x.j])));
+    const cur = x => saved.amounts && saved.amounts[x.j] != null ? saved.amounts[x.j] : x.n;
+    const role = ROLE(me.slug);
+    const target = live.filter(x => ROLE(x.slug) === role).sort((a, b) => cur(b) - cur(a))[0] || live.slice().sort((a, b) => cur(b) - cur(a))[0];
+    const total = live.reduce((t, x) => t + cur(x), 0);
+    const u = unitWord(me.u), opts = [];
+    (SUBS[me.slug] || []).forEach(([to, ar, en]) => opts.push({ k:'sub', to, ic:'swap', t:T('بديل · اقتراح','Swap · suggestion'), v:`${L(NAMES[to])} ${fmtU(me.n)} ${u}`, w:T(ar + ' · بنفس الكمية', en + ' · same amount') }));
+    if (target) opts.push({ k:'inc', to: target.j, ic:'up', t:T('زيادة مكوّن موجود','Raise one you have'), v:`${L(target.name)} ${fmtU(cur(target))} ← ${fmtU(cur(target) + me.n)} ${u}`, w:T(ROLE(target.slug) === role ? 'نفس دوره في الوصفة · الكمية تبقى كما هي' : 'أكبر مكوّن بالوصفة · الكمية تبقى كما هي', ROLE(target.slug) === role ? 'Same role · total unchanged' : 'Largest ingredient · total unchanged') });
+    if (live.length > 1) opts.push({ k:'spread', ic:'spread', t:T('توزيع على الكل بنفس النسبة','Spread over all, same ratio'), v:`+${fmtU(me.n)} ${u} ${T('موزّعة','spread')}`, w:T('الطعم يبقى متوازن بدون ما يطغى مكوّن','Keeps the balance; nothing dominates') });
+    const isSet = saved.missing && saved.missing[j];
+    const roleWord = { sour:['الحموضة','acidity'], heat:['الحرارة','heat'], green:['خضار وورقيات','greens'], base:['أساس العصير وحلاوته','body & sweetness'] }[role];
+    return `<div class="jpMeas jpSwap" data-for="${j}"><div class="jpSwapHead">${svg('miss',16)}<b>${T('ما عندي','Missing')} «${esc(L(me.name))}» · ${fmtU(me.n)} ${u}</b></div>
+      <p class="jpSwapWhy">${T('السبب: دوره في الوصفة','Reason: its role is')} <b>${L(roleWord)}</b>. ${T('اختر طريقة التعويض:','Pick how to cover it:')}</p>
+      <div class="jpSwapList">${opts.map((o, i) => `<button type="button" class="jpSwapOpt${i === 0 ? ' first' : ''}" data-sw="${o.k}" data-to="${o.to ?? ''}"><span class="ic">${svg(o.ic,18)}</span><small>${o.t}</small><b>${o.v}</b><em>${o.w}</em></button>`).join('')}
+      <div class="jpSwapOpt other"><span class="ic">${svg('edit',18)}</span><small>${T('حل آخر','Other')}</small><input type="text" data-other placeholder="${T('اكتب حلك هنا','Write your own')}" value="${esc((saved.other && saved.other[j]) || '')}"><button type="button" data-sw="other">${T('حفظ','Save')}</button></div></div>
+      ${isSet ? `<button type="button" class="jpSwapUndo" data-sw="undo">${svg('prev',15)}${T('عندي · رجّع الأصلي','I have it · restore')}</button>` : ''}
+      <p class="jpMeasNote">${svg('info',14)} ${T('البدائل اقتراح من نفس الفصيلة أو الدور، مو من مصدر الوصفة. ينحفظ اختيارك في «نسختي» والأصلية ما تتغير، والناقص ينضاف لقائمة التسوق.','Swaps are suggestions by family or role, not from the source. Saved in My version; the original stays; the missing item goes to the shopping list.')}</p></div>`;
+  }
+  function applySwap(r, j, kind, to, text) {
+    const st = swapState(r), me = st[j];
+    const saved = read(mineKey(r.id), { stars: 0, amounts: {}, note: '', date: '' });
+    saved.amounts = saved.amounts || {}; saved.missing = saved.missing || {}; saved.subs = saved.subs || {}; saved.other = saved.other || {}; saved.cover = saved.cover || {};
+    /* undo any earlier cover for this ingredient first */
+    const prev = saved.cover[j];
+    if (prev) Object.entries(prev).forEach(([k, add]) => { if (saved.amounts[k] != null) { saved.amounts[k] = Math.round((saved.amounts[k] - add) * 10) / 10; if (st[k] && Math.abs(saved.amounts[k] - st[k].n) < .05) delete saved.amounts[k]; } });
+    delete saved.cover[j]; delete saved.subs[j]; delete saved.missing[j];
+    const shop = read(shopKey, { items: {}, done: {}, extra: {} }); shop.extra = shop.extra || {};
+    const exKey = r.id + ':' + j;
+    if (kind === 'undo') { delete saved.other[j]; delete shop.extra[exKey]; }
+    else {
+      saved.missing[j] = true;
+      shop.extra[exKey] = { name: me.name, n: me.n, u: me.u, ar: me.name[0], from: r.title };
+      const cur = x => saved.amounts[x.j] != null ? saved.amounts[x.j] : x.n;
+      const cover = {};
+      if (kind === 'sub') saved.subs[j] = { slug: to, name: NAMES[to] };
+      if (kind === 'inc') { const t = st[Number(to)]; cover[t.j] = me.n; }
+      if (kind === 'spread') { const live = st.filter(x => x && x.j !== j && x.u === me.u && !saved.missing[x.j]); const tot = live.reduce((s, x) => s + cur(x), 0); live.forEach(x => { cover[x.j] = Math.round(cur(x) / tot * me.n * 10) / 10; }); }
+      if (kind === 'other') saved.other[j] = text;
+      Object.entries(cover).forEach(([k, add]) => { saved.amounts[k] = Math.round((cur(st[k]) + add) * 10) / 10; });
+      if (Object.keys(cover).length) saved.cover[j] = cover;
+    }
+    saved.date = new Date().toLocaleDateString(isAr() ? 'ar-KW-u-nu-latn' : 'en-GB');
+    write(mineKey(r.id), saved); write(shopKey, shop);
+    enhanceIngredients(r);
+  }
+  document.addEventListener('click', e => {
+    if (document.documentElement.classList.contains('mjNotesOn') || !current) return;
+    const mb = e.target.closest('.jpMissBtn');
+    if (mb) {
+      e.preventDefault(); const row = mb.closest('.iceIngredientRow'); const j = Number(mb.dataset.miss);
+      const open = row.nextElementSibling && row.nextElementSibling.matches('.jpSwap');
+      document.querySelectorAll('.jpMeas').forEach(x => x.remove());
+      if (!open) row.insertAdjacentHTML('afterend', swapDrawer(current, j));
+      return;
+    }
+    const sw = e.target.closest('[data-sw]');
+    if (sw) {
+      const box = sw.closest('.jpSwap'); const j = Number(box.dataset.for);
+      const text = box.querySelector('[data-other]')?.value.trim();
+      if (sw.dataset.sw === 'other' && !text) { box.querySelector('[data-other]').focus(); return; }
+      applySwap(current, j, sw.dataset.sw, sw.dataset.to, text);
+    }
+  });
 
   function toolbar(r) {
     const h1 = document.querySelector('.iceDetailMain h1') || document.querySelector('.iceDetail h1');
@@ -214,7 +319,7 @@
   /* Shopping list: chosen recipes × glasses, same ingredient summed in its unit. */
   const shopKey = 'mj-juice-shop';
   function baseAmounts(r) {
-    const rows = [...document.querySelectorAll('.iceIngredients .iceIngredientRow b')];
+    const rows = [...document.querySelectorAll('.iceIngredients .iceIngredientRow > b')];
     return r.ingredients.map((ing, j) => {
       if (ing[1] != null) return { n: Number(ing[1]), u: /ml|مل/.test(ing[2]) ? 'ml' : 'g' };
       const b = rows[j]; const a = b && parseAmt(b.dataset.base || b.textContent); return a ? { n: a.n, u: a.u } : null;
@@ -231,13 +336,14 @@
         const rec = D.recipes.find(x => x.id === id); const am = cache[id]; if (!rec || !am) return;
         rec.ingredients.forEach((ing, j) => { const a = am[j]; if (!a) return; const name = L(ing[0]).replace(/^عصير\s+/, '').replace(/\s*juice$/i,''); const key = name + '|' + a.u; const t = totals.get(key) || { name, u: a.u, n: 0, ar: ing[0][0] }; t.n += a.n * cups; totals.set(key, t); });
       });
+      Object.values(list.extra || {}).forEach(x => { const name = L(x.name).replace(/^عصير\s+/, ''); const key = name + '|' + x.u; const t = totals.get(key); if (t) t.missing = true; else totals.set(key, { name, u: x.u, n: x.n, ar: x.ar, missing: true }); });
       const recs = Object.entries(list.items).map(([id, c]) => { const rec = D.recipes.find(x => x.id === id); return rec ? `<span class="jpChip">${esc(L(rec.title))} × ${c}<button type="button" data-rm="${id}" aria-label="${T('إزالة','Remove')}">${svg('x',12)}</button></span>` : ''; }).join('');
-      const rows = [...totals.values()].map(t => { const ic = iconFor(t.ar), k = t.name + t.u; return `<label class="jpShopRow"><input type="checkbox" data-done="${esc(k)}" ${list.done[k] ? 'checked' : ''}>${ic ? `<span class="jpIcon sm"><span style="background-image:url(${ROOT}${ic}.webp)"></span></span>` : ''}<span class="nm">${esc(t.name)}</span>${amtHTML(t.n, t.u, ic)}</label>`; }).join('');
+      const rows = [...totals.values()].map(t => { const ic = iconFor(t.ar), k = t.name + t.u; return `<label class="jpShopRow"><input type="checkbox" data-done="${esc(k)}" ${list.done[k] ? 'checked' : ''}>${ic ? `<span class="jpIcon sm"><span style="background-image:url(${ROOT}${ic}.webp)"></span></span>` : ''}<span class="nm">${esc(t.name)}${t.missing ? `<em class="jpShopMiss">${T('ناقص عندي','Missing')}</em>` : ''}</span>${amtHTML(t.n, t.u, ic)}</label>`; }).join('');
       const p = panel(head(T('قائمة التسوق','Shopping list'), T('اختر الوصفات وعدد الأكواب','Pick recipes and glasses')) +
         `<div class="jpChips">${recs}</div><div class="jpShop">${rows || `<p class="jpEmpty">${T('ما فيه مقادير منشورة لهذي الوصفات.','No published amounts for these recipes.')}</p>`}</div><p class="jpHint">${svg('store',15)} ${T('الأساسيات من الجمعية · النادرة من مركز سلطان','Staples at the co-op · rarer items at Sultan Center')}</p><div class="jpNav"><button type="button" data-clear>${T('مسح القائمة','Clear list')}</button><button type="button" class="pri" data-copy>${svg('copy',16)}${T('نسخ القائمة','Copy list')}</button></div>`, btn);
       p.querySelectorAll('[data-rm]').forEach(b => b.onclick = () => { delete list.items[b.dataset.rm]; write(shopKey, list); draw(); });
       p.querySelectorAll('[data-done]').forEach(c => c.onchange = () => { list.done[c.dataset.done] = c.checked; write(shopKey, list); });
-      p.querySelector('[data-clear]').onclick = () => { list.items = {}; list.done = {}; write(shopKey, list); draw(); };
+      p.querySelector('[data-clear]').onclick = () => { list.items = {}; list.done = {}; list.extra = {}; write(shopKey, list); draw(); };
       p.querySelector('[data-copy]').onclick = async e => { const txt = [...totals.values()].map(t => { const h = t.u === 'g' ? hint(iconFor(t.ar), t.n, t.u) : ''; return `${t.name}: ${fmtU(t.n)} ${unitWord(t.u)}${h ? ` (${h})` : ''}`; }).join('\n'); try { await navigator.clipboard.writeText(txt); e.currentTarget.lastChild.textContent = T('تم النسخ','Copied'); } catch {} };
     };
     draw();
