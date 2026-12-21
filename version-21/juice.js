@@ -94,6 +94,16 @@ function tastePanel(out,m){
 function hopper(host,items,net){
  const box=document.createElement('details');box.className='mjLoad';
  box.innerHTML='<summary>▥ '+T('تعبئة كاملة · حاوية 3 لتر','Full hopper · 3 L')+'</summary><p>'+T('قطّع الجذور، وحط الورقيات والطري تحت والصلب فوق. بدون ضغط، وقف عند خط التعبئة.','Cut roots. Layer greens and soft produce below firm pieces. Never pack down or exceed the fill line.')+'</p><label>'+T('المقادير الحالية شكثر تملأ؟','How much space does this recipe take?')+' <select><option value="">'+T('اختر','Choose')+'</option>'+[25,100/3,50,60,200/3,75,80,90,100].map(n=>'<option value="'+n+'">'+Math.round(n)+'%</option>').join('')+'</select></label><label>'+T('ناتج المقادير الحالية قبل الماي بالمل · اختياري','Measured juice before dilution in ml · optional')+' <input inputmode="decimal" placeholder="'+T('قياس فعلي','Measured')+'"></label><div aria-live="polite"></div><small>'+T('تقدير حسب حجم القطع والفراغات. راقب إبريق العصير 1 لتر وفرّغه قبل امتلائه. أضف المساحيق والسوائل بالكأس فقط.','Packing varies. Empty the 1 L juice jug before full. Powders and liquids go in the glass only.')+'</small>';
+ const prep=[
+ [/برتقال|ليمون|يوسفي|ليم أخضر|بوملي|orange|lemon|lime|pomelo|mandarin/i,T('قشّر الحمضيات وفصّلها.','Peel and section citrus.')],
+ [/رمان|pomegranate/i,T('حط حب الرمان فقط، بدون القشر والأغشية.','Use only pomegranate arils.')],
+ [/تفاح|apple/i,T('قطّع التفاح أرباع لتقليل الفراغات.','Quarter apples to reduce gaps.')],
+ [/جزر|carrot/i,T('اقطع الجزر بالطول.','Slice carrots lengthwise.')],
+ [/شمندر|beetroot|golden beet/i,T('قطّع الشمندر مكعبات صغيرة.','Cut beets into small chunks.')],
+ [/زنجبيل|كركم|ginger|turmeric/i,T('قطّع الزنجبيل أو الكركم الطازج شرائح.','Slice fresh ginger or turmeric.')],
+ [/كرفس|كرنب أجعد|celery|kale/i,T('قص الألياف عرضيًا كل 5–7 سم.','Cut across fibres every 5–7 cm.')]
+ ].filter(([re])=>items.some(([n])=>re.test(n))).map(([,tip])=>'<li>'+tip+'</li>').join('');
+ box.querySelector('summary').insertAdjacentHTML('afterend','<ul>'+prep+'<li>'+T('زِن المكونات بعد التجهيز. اعصرها صافية وقِس الناتج قبل إضافة الماي.','Weigh prepared produce. Measure juice before adding water.')+'</li></ul><a style="color:#dbb675" target="_blank" rel="noopener" href="https://www.kuvings.com.au/auto10-loading/">Kuvings ↗</a>');
  const sel=box.querySelector('select'),actual=box.querySelector('input'),result=box.querySelector('div');
  function refresh(){
  const p=Number(sel.value),a=Number(actual.value.trim().replace(/[٠-٩]/g,c=>c.charCodeAt(0)-1632).replace(/[٫,]/,'.'));
