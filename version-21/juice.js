@@ -226,12 +226,13 @@ function basket(){
  const orders=read(cartKey,[]),rows=orders.filter(o=>!o.closed&&!o.ready);
  head.textContent='🛒 '+T('سلة المعصرة','Shopping basket')+' · '+rows.length+'   '+(orders[0]?.ready?'🔔 '+orders[0].name+' '+T('جاهز','Ready'):'');
  body.replaceChildren();
+ const note=document.createElement('small');note.textContent=T('طلبات هذا المتصفح فقط','Requests from this browser only');body.append(note);
  for(const o of [...rows,...orders.filter(o=>o.ready).slice(0,5)]){
  const row=document.createElement('div');row.style.cssText='padding:12px 0;border-top:1px solid #57442d;overflow-wrap:anywhere';
  row.textContent=o.name+' · '+(o.ready?T('جاهز للتقديم','Ready'):T(o.ar,o.en)+' · '+o.q+' '+o.unit)+' · '+new Date(o.at).toLocaleString()+' ';
  if(!o.ready){const buy=document.createElement('button');buy.textContent=T('✓ تم الشراء','✓ Bought');buy.style.cssText='background:#e8c485;color:black;padding:8px;border-radius:6px';buy.onclick=()=>{localStorage.setItem(cartKey,JSON.stringify(read(cartKey,[]).map(v=>v.id===o.id?{...v,closed:true}:v)));paint()};row.append(buy)}
  body.append(row)}
- if(!body.childNodes.length)body.textContent=T('السلة فارغة','Basket empty')
+ if(body.childNodes.length===1)body.append(' · '+T('السلة فارغة','Basket empty'))
  }
  paint();window.addEventListener('storage',function refresh(e){if(!panel.isConnected)window.removeEventListener('storage',refresh);else if(e.key===cartKey)paint()});
 }
