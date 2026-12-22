@@ -281,10 +281,6 @@ function embedPrep(host,r){
  const frame=document.createElement('iframe');frame.title=T('المقادير والتحضير','Ingredients and preparation');frame.style.cssText='display:block;width:100%;border:none;height:1px;color-scheme:normal';
  const source=new URL(url);source.searchParams.set('inline','1');
  const slot=r?ctx.main.querySelector('.iceIngredients'):host.querySelector('.mjViews');
- const bar=document.createElement('div');bar.style.cssText='display:flex;align-items:center;gap:10px;justify-content:flex-end';
- const cart=document.createElement('button');cart.innerHTML='<svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><path d="M2 3h3l3 13h11l3-9H6M10 20h.1M18 20h.1M11 11h6m-3-3v6"/></svg>';cart.setAttribute('aria-label',T('ناقصك مكوّن؟','Missing ingredient'));cart.style.cssText='color:#ecc98a;border:none;background:none;cursor:pointer;padding:9px';
- cart.onclick=()=>frame.contentDocument.querySelector('#stockMenu').click();
- bar.append(cart);
  const hide=r?[slot,ctx.main.querySelector('.iceMethod')]:[slot,...host.querySelectorAll('[data-list],[data-process]')];
  frame.onload=()=>{const doc=frame.contentDocument;if(!doc?.querySelector('.switch'))return;
  hide.forEach(x=>x.style.setProperty('display','none','important'));
@@ -293,10 +289,10 @@ function embedPrep(host,r){
  r.steps.forEach(v=>{const para=doc.createElement('p');para.textContent=L(v);original.append(para)});doc.querySelectorAll('.pane')[1].append(original)}
  const fit=()=>frame.style.height=Math.ceil(doc.body.getBoundingClientRect().height+6)+'px';
  new ResizeObserver(fit).observe(doc.body);fit();
- doc.querySelector('#shortage').addEventListener('close',()=>cart.focus({preventScroll:true}));
+ 
  };
  (r?ctx.main:host).querySelectorAll('.mjEmbedded').forEach(x=>x.remove());
- const wrap=document.createElement('div');wrap.className='mjEmbedded';if(r)wrap.append(bar);
+ const wrap=document.createElement('div');wrap.className='mjEmbedded';
  wrap.append(frame);frame.src=source.href;slot.before(wrap)
 }
 function serving(host,r,mix){
@@ -378,14 +374,18 @@ function notice(r){return house[r.id]?T('أوزان منزلية تقديرية 
  function reset(){activeFilterCategory='collection';Object.assign(S,{serve:'all',event:'all',flavour:'all',ingredient:'all',benefit:'all',collection:'all',query:'',saved:false});list();ctx.main.querySelector('#juice-recipes').scrollIntoView({block:'start'});}
  const cartKey='mj.press.orders.v1';
 function basket(){
- const box=ctx.main.querySelector('.juiceMachineBand');if(!box)return;
- const panel=document.createElement('details'),head=document.createElement('summary'),body=document.createElement('div');
- panel.className='mjCartMenu';panel.append(head,body);box.before(panel);
- panel.style.cssText='position:relative;margin:0 4%;color:#ffe1ac';head.style.cssText='position:absolute;top:-56px;left:0;cursor:pointer;list-style:none;background:#100d09df;padding:10px;border-radius:12px;display:flex;align-items:center;gap:3px;z-index:4';
+ document.getElementById('mjCart')?.remove();
+ const search=document.getElementById('searchBtn');if(!search)return;
+ const panel=document.createElement('dialog'),head=document.createElement('button'),body=document.createElement('div');
+ head.id='mjCart';head.type='button';head.className=search.className;search.before(head);
+ panel.className='mjCartMenu';panel.style.cssText='margin:auto;background:#14110d;color:#f5d9a6;border:1px solid #806034;border-radius:16px;padding:18px;width:min(400px,92vw);box-sizing:border-box;max-height:78dvh;font:inherit';
+ const close=document.createElement('button');close.type='button';close.textContent='×';close.setAttribute('aria-label',T('إغلاق','Close'));close.style.cssText='float:inline-end;background:none;border:0;font-size:24px;color:inherit;cursor:pointer';close.onclick=()=>panel.close();
+ panel.append(close,T('سلة المعصرة','Shopping basket'),body);ctx.main.append(panel);
  body.style.cssText='padding:14px 0;font-size:14px';
+ panel.onclick=e=>{if(e.target===panel&& !panel.matches(':hover'))panel.close()};
  function paint(){
  const orders=read(cartKey,[]),rows=orders.filter(o=>!o.closed&&!o.ready);
- head.innerHTML='<svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><path d="M2 3h3l3 13h11l3-9H6M10 20h.1M18 20h.1M11 11h6m-3-3v6"/></svg>'+(rows.length||'');head.setAttribute('aria-label',T('سلة المعصرة','Shopping basket')+' '+rows.length);
+ head.innerHTML='<svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><path d="M2 3h3l3 13h11l3-9H6M10 20h.1M18 20h.1M11 11h6m-3-3v6"/></svg>'+(rows.length?'<b>'+rows.length+'</b>':'');head.setAttribute('aria-label',T('سلة المعصرة','Shopping basket')+' '+rows.length);
  body.replaceChildren();
  const doc=ctx.main.querySelector('.mjEmbedded iframe')?.contentDocument;
  for(const action of doc?.querySelectorAll('#shortage .ask')||[]){
@@ -398,7 +398,7 @@ function basket(){
  body.append(row)}
  if(body.childNodes.length===1)body.append(' · '+T('السلة فارغة','Basket empty'))
  }
- head.addEventListener('click',paint);paint();window.addEventListener('storage',function refresh(e){if(!panel.isConnected)window.removeEventListener('storage',refresh);else if(e.key===cartKey)paint()});
+ head.addEventListener('click',()=>{paint();panel.showModal()});paint();window.addEventListener('storage',function refresh(e){if(!panel.isConnected)window.removeEventListener('storage',refresh);else if(e.key===cartKey)paint()});
 }
 function list(){
   const count=fn=>D.recipes.filter(fn).length;
@@ -474,7 +474,7 @@ ctx.main.querySelector('#mjSuggest').onclick=()=>{const g=ctx.main.querySelector
   ctx.main.querySelector('#iceCopy').onclick=async()=>{const text=L(r.title)+'\n'+L(D.events[r.event])+' · '+L(r.winner)+'\n\n'+notice(r)+'\n'+[...ctx.main.querySelectorAll('.iceIngredientRow')].map(el=>el.innerText).join('\n')+'\n'+ctx.main.querySelector('.iceMethod').innerText;try{await navigator.clipboard.writeText(text);ctx.main.querySelector('#iceStatus').textContent=T('تم نسخ الوصفة.','Recipe copied.')}catch{ctx.main.querySelector('#iceStatus').textContent=T('النسخ غير متاح؛ استخدم الطباعة.','Clipboard unavailable; use Print.')}};
  }
  const showTab=()=>requestAnimationFrame(()=>ctx.main.querySelector('.categorySwitcher .active')?.scrollIntoView({inline:'center',block:'nearest'}));
- window.MJ_JUICE={render(context,id){ctx=context;document.documentElement.classList.add('iceRoute','juiceRoute');const r=D.recipes.find(x=>x.id===id);if(id&&!r){ctx.go('/juice');return}if(r)detail(r);else list();
+ window.MJ_JUICE={render(context,id){ctx=context;document.documentElement.classList.add('iceRoute','juiceRoute');const r=D.recipes.find(x=>x.id===id);if(id&&!r){ctx.go('/juice');return}if(r){detail(r);basket()}else list();
  const css=document.createElement('style');css.textContent=`
  html.juiceRoute body #app nav.bottomNav{position:fixed!important;inset:auto 0 0!important;display:grid!important;z-index:40;background:#0d0b09;padding-bottom:env(safe-area-inset-bottom);grid-template-columns:repeat(7,minmax(0,1fr))!important}
  html.juiceRoute body #app .bottomNav button{display:flex!important;flex-direction:column;align-items:center;justify-content:center;min-width:0;padding:5px 0!important}
