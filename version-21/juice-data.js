@@ -1698,6 +1698,152 @@ window.MJ_JUICE_DATA={
       ],
       "imageAsset": "juice-recipe-abu-jasim-golden-citrus.webp",
       "isAwardWinner": false
+    },
+    {
+      "id": "mj-tropical-fire",
+      "title": [
+        "وهج الأناناس",
+        "MJ Tropical Fire"
+      ],
+      "serve": "cold",
+      "event": "house",
+      "award": [
+        "ابتكار MJ · وصفة تجريبية",
+        "MJ · Test blend"
+      ],
+      "winner": [
+        "المعصرة",
+        "The Press"
+      ],
+      "from": [
+        "MJ Tropical Fire",
+        "MJ Hospitality"
+      ],
+      "desc": [
+        "أناناس ناضج وبرتقال حلو، حموضة اللايم والتفاح الأخضر، ولمسة نعناع مع دفء الزنجبيل.",
+        "Ripe pineapple and sweet orange, tart lime and green apple, finished with mint and warming ginger."
+      ],
+      "cardFlavours": [
+        [
+          "أناناس",
+          "لايم",
+          "زنجبيل"
+        ],
+        [
+          "Pineapple",
+          "Lime",
+          "Ginger"
+        ]
+      ],
+      "tags": [
+        "tropical",
+        "sweet",
+        "tangy",
+        "citrus"
+      ],
+      "benefits": [
+        "vitamin-c"
+      ],
+      "ingredients": [
+        [
+          [
+            "نعناع",
+            "Mint"
+          ],
+          4,
+          "g"
+        ],
+        [
+          [
+            "أناناس",
+            "Pineapple"
+          ],
+          730,
+          "g"
+        ],
+        [
+          [
+            "برتقال",
+            "Orange"
+          ],
+          320,
+          "g"
+        ],
+        [
+          [
+            "ليم أخضر",
+            "Lime"
+          ],
+          45,
+          "g"
+        ],
+        [
+          [
+            "ليمون",
+            "Lemon"
+          ],
+          30,
+          "g"
+        ],
+        [
+          [
+            "تفاح أخضر",
+            "Green apple"
+          ],
+          360,
+          "g"
+        ],
+        [
+          [
+            "زنجبيل",
+            "Ginger"
+          ],
+          20,
+          "g"
+        ]
+      ],
+      "strong": [
+        6,
+        700,
+        300,
+        55,
+        55,
+        360,
+        30
+      ],
+      "steps": [
+        [
+          "اغسل المكونات وزِنها بعد التجهيز. افصل أوراق النعناع وقشّر الحمضيات وأزل البذور.",
+          "Wash and weigh after trimming. Pick mint leaves, peel citrus and remove seeds."
+        ],
+        [
+          "قطّع الأناناس المقشّر والتفاح منزوع القلب إلى مكعبات 3 سم والزنجبيل إلى شرائح 2 مم.",
+          "Cut peeled pineapple and cored apple into 3 cm chunks. Slice ginger 2 mm thin."
+        ],
+        [
+          "عبّ بالترتيب من النعناع إلى الزنجبيل. قسّمها دفعتين إذا تجاوزت خط التعبئة.",
+          "Load in list order from mint to ginger. Split into batches if above the fill line."
+        ],
+        [
+          "اعصر وحرّك وقِس الناتج. إذا نقص عن لتر، اعصر أناناس وتفاح بنسبة 2 إلى 1 وكمّل بالتدريج.",
+          "Press, stir and measure. If short of a litre, press two parts pineapple to one part apple by weight and top up gradually."
+        ]
+      ],
+      "yield": [
+        "≈ 1000 مل",
+        "≈ 1000 ml"
+      ],
+      "quantityNote": [
+        "هدف تقريبي بدون ماي. الأوزان من تطوير MJ ولم تُختبر.",
+        "Approximate target without water. Untested MJ proportions."
+      ],
+      "sourceUrl": "https://www.goodnature.com/recipes/carrot-pineapple-orange-juice",
+      "sourceLabel": [
+        "Goodnature · مرجع لتوازن النكهات",
+        "Goodnature · Flavour reference"
+      ],
+      "imageAsset": "juice-recipe-hawaii-sunrise.webp",
+      "isAwardWinner": false
     }
   ],
   "benefits": {
