@@ -59,7 +59,7 @@ function prepShare(host,get){
  btn.className='mjSend';btn.innerHTML='<svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 15V2m-4.5 4.5L12 2l4.5 4.5M7 10H5a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-8a2 2 0 0 0-2-2h-2"/></svg>';
  d.setAttribute('aria-label',title);
  d.innerHTML=`<style>dialog.mjPrep{margin:auto;width:min(400px,92vw);max-height:88dvh;box-sizing:border-box;padding:20px;background:#14110d;color:#fff1dc;border:1px solid #86693f;border-radius:20px;box-shadow:0 16px 60px #0009;text-align:start}dialog.mjPrep::backdrop{background:#000b;backdrop-filter:blur(5px)}dialog.mjPrep button{cursor:pointer;min-height:44px}dialog.mjPrep button:hover{border-color:#ebc786!important;background:#392a15!important}dialog.mjPrep small{display:block;overflow-wrap:anywhere;color:#eaca90}</style><div style="display:grid;grid-template-columns:1fr 1fr;gap:9px"><select style="grid-column:1/-1" aria-label="${T('لغة المحضّر','Preparation language')}"></select><button>${T('معاينة التحضير','Preview')}</button><button>${T('نسخ الرابط','Copy link')}</button><button>${T('واتساب · رابط','WhatsApp link')}</button></div><small role="status"></small>`;
- const sel=d.querySelector('select'),labels=["العربية","English","हिन्दी","සිංහල","नेपाली","বাংলা","தமிழ்"],codes=['ar','en','hi','si','ne','bn','ta'],arabic=['عربي','إنجليزي','هندي','سنهالي','نيبالي','بنغالي','تاميلي'];
+ const sel=d.querySelector('select'),labels=["العربية","English","हिन्दी","සිංහල","नेपाली","বাংলা","தமிழ்","Filipino"],codes=['ar','en','hi','si','ne','bn','ta','fil'],arabic=['عربي','إنجليزي','هندي','سنهالي','نيبالي','بنغالي','تاميلي','فلبيني'];
  labels.forEach((label,i)=>sel.add(new Option((ar()&&i?arabic[i]+' · ':'')+label,codes[i])));
  sel.options[6].textContent='＋ '+sel.options[6].textContent;
  sel.value=ar()?'ar':'en';
@@ -68,7 +68,7 @@ function prepShare(host,get){
  function link(){
  const x=get(),a=x.items.map(([name,v])=>[prepIndex(name),parseFloat(v)]);
  if(a.some(([i,q])=>i<0||!(q>0))){status.textContent=T('راجع المقادير قبل النشر. مكوّن غير مدعوم.','Check ingredients before sharing.');return}
- const url=new URL('prep.html?v=319',location.href);
+ const url=new URL('prep.html?v=21535',location.href);
  url.hash=encodeURIComponent(JSON.stringify({l:sel.value,n:x.title,a,fluid:x.fluid,w:x.water,j:x.total-x.water}));
  return url.href
  }
@@ -76,7 +76,7 @@ function prepShare(host,get){
  const [preview,copy,wa]=d.querySelectorAll('button');
  preview.onclick=()=>{const u=link();if(u)window.open(u,'_blank','noopener')};
  copy.onclick=async()=>{const u=link();if(!u)return;try{await navigator.clipboard.writeText(u);status.textContent=T('✓ تم نسخ الرابط','✓ Copied')}catch{status.textContent='';const f=document.createElement('input');f.readOnly=true;f.value=u;status.append(f);f.select()}};
- wa.onclick=()=>{const u=link();if(u)window.open('https://wa.me/?text='+encodeURIComponent('MJ · '+["جهّز العصير","Make the juice","जूस बनाएँ","යුෂ සාදන්න","जुस बनाउनुहोस्","জুস তৈরি করুন","சாறு தயாரிக்கவும்"][sel.selectedIndex]+'\n'+u),'_blank','noopener')};
+ wa.onclick=()=>{const u=link();if(u)window.open('https://wa.me/?text='+encodeURIComponent('MJ · '+["جهّز العصير","Make the juice","जूस बनाएँ","යුෂ සාදන්න","जुस बनाउनुहोस्","জুস তৈরি করুন","சாறு தயாரிக்கவும்","Ihanda ang juice"][sel.selectedIndex]+'\n'+u),'_blank','noopener')};
  sel.onchange=()=>status.textContent='';
  const grid=d.querySelector('div');sel.style.gridColumn='1/-1';sel.style.width='100%';
  const close=document.createElement('button');close.type='button';close.setAttribute('aria-label',T('إغلاق','Close'));close.textContent='×';close.style.cssText='border:0;color:#edcd90;background:none;font-size:28px;width:44px';
