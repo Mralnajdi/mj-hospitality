@@ -164,6 +164,19 @@ function refreshLiquid(){
  const titles=ar()?['السائل','الهدف','الطعم','المكوّن','الكمية']:['Liquid','Goal','Taste','Items','Yield'];
  let current=-1;
  const buttons=titles.map((title,i)=>{const b=document.createElement('button');b.type='button';b.innerHTML='<small>'+title+' ⌄</small><b></b>';strip.append(b);b.onclick=()=>show(current===i?-1:i);return b});
+ strip.append(buttons[0]);
+ const idea=document.createElement('button');idea.type='button';idea.className='mjDoseIdea';idea.style.cssText='width:100%;border:none;border-bottom:1px solid #624b2b;display:block;text-align:start;font:inherit;font-size:13px;color:#f0ce94;background:none;padding:10px 3px;cursor:pointer';
+ steps.after(idea);idea.hidden=true;
+ mix.doseHint=(keys,tastes,volume,goal)=>{
+ idea.hidden=!keys||keys.length<2;if(idea.hidden)return;
+ const kinds=keys,hot=kinds.includes('ginger')&&!tastes.includes('spicy'),acid=kinds.includes('lemon')&&!tastes.includes('tart');
+ const dilute=hot||acid,percent=hot&&acid?10:5;
+ const why=hot&&acid?T('لتهدئة الزنجبيل والحموضة','Soften ginger and tartness'):hot?T('لتخفيف حدّة الزنجبيل','Soften the ginger'):acid?T('لتخفيف الحموضة','Soften tartness'):T('حافظ على نكهة المكونات','Keep the full flavour');
+ const dose=dilute?Math.round(volume*percent/100):0;
+ const chosen=Number(fluid.value)===(dose?57:0)&&(!dose||Math.round(volume*Number(out.dataset.pct)/100)===dose);
+ idea.textContent='✦ '+T('اقتراحي · ','Suggestion · ')+(dose?dose+T(' مل ماي بارد',' ml cold water'):T('بدون ماي','No water'))+' — '+why+(chosen?' ✓':T(' · تطبيق',' · Apply'));
+ idea.onclick=()=>{if(chosen){show(0);return}fluid.value=dose?'57':'0';portion.value=String(percent);refreshLiquid();makeMix();sync();show(-1)}
+ };
  function show(i){current=i;steps.hidden=i<0;panels.forEach((p,k)=>{p.hidden=i!==k;buttons[k].setAttribute('aria-expanded',String(i===k))})}
  function sync(){
  const goal=mix.querySelector('[name=juiceGoal]:checked').value,ts=[...mix.querySelectorAll('[data-juice-taste]:checked')],num=mix.querySelectorAll('[data-mix-ingredient]:checked').length;
@@ -334,12 +347,12 @@ function serving(host,r,mix){
  embedPrep(host,r);mount();const box=hopper(host,collect().items,total-Math.round(total*(mix?.pct||0)/100)-(r?.id==='hawaii-sunrise'?100:0));if(mix&&host.dataset.full==='1')box.open=true;box.ontoggle=()=>{if(mix&&box.isConnected)host.dataset.full=box.open?'1':'0'};if(r)field.onchange=()=>{update();embedPrep(host,r);mount()};
 }
 function exportBar(){return `<style>.mjLoad{border:1px solid #866536;background:#19140e;padding:12px;margin:10px 0;border-radius:10px;color:#ffe3aa}.mjLoad summary{cursor:pointer;font-weight:bold}.mjLoad label{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:8px 0}.mjLoad :is(select,input){width:105px;padding:9px;background:#100e0b;border:1px solid #876638;color:#ffe6bd;font:inherit}.juiceMixYieldPresets{display:flex!important;overflow-x:auto;white-space:nowrap}.juiceMixYieldPresets button{flex:none!important;width:auto!important;padding-inline:10px!important}</style><div style="padding:16px 0;border-block:1px solid #574426;margin:16px 0;color:#f2d498"><label>${T('ماي بعد العصر','Water after pressing')} <select data-water style="background:#211b12;color:#ffe4ad;border:1px solid #896939;padding:9px;border-radius:7px;font:inherit"><option value="0">${T('صافي','Pure')}</option><option value="10">${T('خفيف · 10%','Light · 10%')}</option><option value="20">${T('مخفف · 20%','Diluted · 20%')}</option></select></label><p data-serving style="font-weight:bold;margin:12px 0"></p><div style="display:flex;gap:10px;flex-wrap:wrap"><button data-wa style="flex:1;background:#193c30;color:#edfff3;padding:11px;border:1px solid #46765b;border-radius:8px;font:inherit">↗ ${T('واتساب','WhatsApp')}</button><button data-pdf style="flex:1;background:#e7c386;color:#1b1308;padding:11px;border:0;border-radius:8px;font:inherit">↓ ${T('طباعة / حفظ PDF','Print / Save PDF')}</button></div></div>`}
-function makeMix(){ctx.main.querySelector('.juiceMixer')?.refreshDose?.();const out=ctx.main.querySelector('#juiceMixResult'),keys=[...ctx.main.querySelectorAll('[data-mix-ingredient]:checked')].map(x=>x.value),input=ctx.main.querySelector('#juiceMixMl'),requested=Number(input.value);if(keys.length<2){out.innerHTML=`<div class="juiceMixLiveEmpty"><span>✦</span><b>${T('ابدأ بمكوّنين على الأقل','Start with at least two ingredients')}</b><p>${T('كل ما تختار مكوّنًا، نحدّث اقتراحك مباشرة.','Your blend updates as you choose ingredients.')}</p></div>`;return}if(!Number.isFinite(requested)||requested<150||requested>1000){out.hidden=false;out.innerHTML=`<p class="juiceMixEmpty">${T('اختر كمية من 150 إلى 1000 مل.','Choose an amount between 150 and 1000 ml.')}</p>`;return}const custom=Object.fromEntries([...ctx.main.querySelectorAll('#mjExtras input:checked')].map(x=>[x.value,x.dataset])),kind=k=>custom[k]?.kind||k;
+function makeMix(){ctx.main.querySelector('.juiceMixer')?.refreshDose?.();const out=ctx.main.querySelector('#juiceMixResult'),keys=[...ctx.main.querySelectorAll('[data-mix-ingredient]:checked')].map(x=>x.value),input=ctx.main.querySelector('#juiceMixMl'),requested=Number(input.value);ctx.main.querySelector('.juiceMixer').doseHint?.([]);if(keys.length<2){out.innerHTML=`<div class="juiceMixLiveEmpty"><span>✦</span><b>${T('ابدأ بمكوّنين على الأقل','Start with at least two ingredients')}</b><p>${T('كل ما تختار مكوّنًا، نحدّث اقتراحك مباشرة.','Your blend updates as you choose ingredients.')}</p></div>`;return}if(!Number.isFinite(requested)||requested<150||requested>1000){out.hidden=false;out.innerHTML=`<p class="juiceMixEmpty">${T('اختر كمية من 150 إلى 1000 مل.','Choose an amount between 150 and 1000 ml.')}</p>`;return}const custom=Object.fromEntries([...ctx.main.querySelectorAll('#mjExtras input:checked')].map(x=>[x.value,x.dataset])),kind=k=>custom[k]?.kind||k;
 const goal=ctx.main.querySelector('[name=juiceGoal]:checked').value,t=[...ctx.main.querySelectorAll('[data-juice-taste]:checked')].map(x=>x.value),base=keys.filter(k=>!['ginger','turmeric','lemon','leaf','herb'].includes(kind(k)));
 if(!base.length||!Number.isInteger(requested)){out.textContent=T('أضف أساس مثل الخيار أو التفاح، واختَر كمية صحيحة بالمل','Choose a base and whole ml');return}
 const weights=base.map(k=>t.reduce((n,v)=>n+(TASTES[v].profile[kind(k)]||30),0)*(GOALS[goal].weights[kind(k)]||1)),q={};
 if(out.dataset.bad==='1'){out.replaceChildren();return}
-const pct=Number(out.dataset.pct||0),net=requested-Math.round(requested*pct/100);let left=net;
+ctx.main.querySelector('.juiceMixer').doseHint?.(keys.map(kind),t,requested,goal);const pct=Number(out.dataset.pct||0),net=requested-Math.round(requested*pct/100);let left=net;
 for(const [k,n] of Object.entries({leaf:45,herb:5,ginger:t.includes('spicy')?10:goal==='meal'?1:4,turmeric:2,lemon:t.includes('tart')?40:goal==='meal'?5:15})){const group=keys.filter(x=>kind(x)===k);for(const x of group){q[x]=Math.max(1,Math.round(n*net/500/group.length));left-=q[x]}}
 if(left<base.length){out.textContent=T('قلّل عدد المكوّنات','Select fewer ingredients');return}
 let rem=left-base.length,total=weights.reduce((x,y)=>x+y);base.forEach((k,i)=>{const v=i===base.length-1?rem:Math.round(rem*weights[i]/total);q[k]=1+v;rem-=v;total-=weights[i]});
@@ -374,32 +387,75 @@ function notice(r){return house[r.id]?T('أوزان منزلية تقديرية 
  function reset(){activeFilterCategory='collection';Object.assign(S,{serve:'all',event:'all',flavour:'all',ingredient:'all',benefit:'all',collection:'all',query:'',saved:false});list();ctx.main.querySelector('#juice-recipes').scrollIntoView({block:'start'});}
  const cartKey='mj.press.orders.v1';
 function basket(){
- document.getElementById('mjCart')?.remove();
- const search=document.getElementById('searchBtn');if(!search)return;
- const panel=document.createElement('dialog'),head=document.createElement('button'),body=document.createElement('div');
+ const search=document.querySelector('#searchBtn');if(!search||document.querySelector('#mjCart'))return;
+ const T=(a,e)=>document.documentElement.lang==='ar'?a:e;
+ const head=document.createElement('button'),panel=document.createElement('dialog');
  head.id='mjCart';head.type='button';head.className=search.className;search.before(head);
- panel.className='mjCartMenu';panel.style.cssText='margin:auto;background:#14110d;color:#f5d9a6;border:1px solid #806034;border-radius:16px;padding:18px;width:min(400px,92vw);box-sizing:border-box;max-height:78dvh;font:inherit';
- const close=document.createElement('button');close.type='button';close.textContent='×';close.setAttribute('aria-label',T('إغلاق','Close'));close.style.cssText='float:inline-end;background:none;border:0;font-size:24px;color:inherit;cursor:pointer';close.onclick=()=>panel.close();
- panel.append(close,T('سلة المعصرة','Shopping basket'),body);ctx.main.append(panel);
- body.style.cssText='padding:14px 0;font-size:14px';
- panel.onclick=e=>{if(e.target===panel&& !panel.matches(':hover'))panel.close()};
+ panel.className='mhBag';document.body.append(panel);
+ const style=document.createElement('style');style.textContent=`
+ .mhBag{margin:0;margin-inline-start:auto;width:min(440px,100%);max-width:100vw;height:100dvh;max-height:100dvh;border:none;background:linear-gradient(155deg,#241b10,#0c0a08 32%);color:#fff2d9;padding:calc(16px + env(safe-area-inset-top)) 16px 70px;box-sizing:border-box;font:inherit;text-align:start}
+ .mhBag::backdrop{background:#000a;backdrop-filter:blur(4px)}
+ .mhBag button{font:inherit;cursor:pointer;color:#f5d59c;background:none;border:0;padding:8px;font-size:13px;min-height:42px}
+ .mhBag h2,.mhBag h3,.mhBag nav,.mhBag article{display:flex;gap:10px;align-items:center}
+ .mhBag h2{font-size:22px;margin:0 0 14px}.mhBag h2 button{margin-inline-start:auto;font-size:25px}
+ .mhBag nav{border-bottom:1px solid #604727;gap:0}.mhBag nav button{flex:1;padding:6px 2px;white-space:nowrap}
+ .mhBag [aria-pressed=true]{border-bottom:2px solid #edc887;color:#fff}
+ .mhBag h3{color:#e4be7e;font-size:15px;margin:22px 0 6px}.mhBag svg{width:22px;height:22px}
+ .mhBag article{padding:14px 0;border-bottom:1px solid #42321e}.mhBag article div{flex:1;min-width:0;overflow-wrap:anywhere;font-size:15px}
+ .mhBag small{display:block;color:#bbaa90;font-size:12px}.mhBag strong{color:#fad191;font-size:14px}
+ .mhBag article button{background:#2a2115;border:1px solid #705530;border-radius:9px;padding:6px 10px;max-width:34%}
+ .mhBag .mjFruit{width:42px;height:42px;flex:none}.mhBag p{color:#d7c4a1;text-align:center;padding:28px 0}
+ `;document.head.append(style);
+ const routes={arabic:'/collection/arabic',specialty:'/collection/specialty',tea:'/collection/tea',sparkling:'/collection/sparkling',ice:'/icecream',juice:'/juice'};
+ const icon='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" aria-hidden="true"><path d="M2 3h3l3 13h11l3-9H6M10 20h.1M18 20h.1"/></svg>';
+ let tab=0;
+ function save(data){try{localStorage.setItem(cartKey,JSON.stringify(data));paint()}catch{panel.append(T('تعذر الحفظ','Could not save'))}}
  function paint(){
- const orders=read(cartKey,[]),rows=orders.filter(o=>!o.closed&&!o.ready);
- head.innerHTML='<svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><path d="M2 3h3l3 13h11l3-9H6M10 20h.1M18 20h.1M11 11h6m-3-3v6"/></svg>'+(rows.length?'<b>'+rows.length+'</b>':'');head.setAttribute('aria-label',T('سلة المعصرة','Shopping basket')+' '+rows.length);
- body.replaceChildren();
- const doc=ctx.main.querySelector('.mjEmbedded iframe')?.contentDocument;
- for(const action of doc?.querySelectorAll('#shortage .ask')||[]){
- const b=document.createElement('button');b.textContent=action.textContent;b.disabled=action.disabled;b.style.cssText='padding:9px;margin:4px;background:#23190c;border:1px solid #765b31;border-radius:8px;color:#ffdf9d';b.onclick=()=>{action.click();paint()};body.append(b)}
- const note=document.createElement('small');note.textContent=T('طلبات هذا المتصفح فقط','Requests from this browser only');body.append(note);
- for(const o of [...rows,...orders.filter(o=>o.ready).slice(0,5)]){
- const row=document.createElement('div');row.style.cssText='padding:12px 0;border-top:1px solid #57442d;overflow-wrap:anywhere';
- row.textContent=o.name+' · '+(o.ready?T('جاهز للتقديم','Ready'):T(o.ar,o.en)+' · '+o.q+' '+o.unit)+' · '+new Date(o.at).toLocaleString()+' ';
- if(!o.ready){const buy=document.createElement('button');buy.textContent=T('✓ تم الشراء','✓ Bought');buy.style.cssText='background:#e8c485;color:black;padding:8px;border-radius:6px';buy.onclick=()=>{localStorage.setItem(cartKey,JSON.stringify(read(cartKey,[]).map(v=>v.id===o.id?{...v,closed:true}:v)));paint()};row.append(buy)}
- body.append(row)}
- if(body.childNodes.length===1)body.append(' · '+T('السلة فارغة','Basket empty'))
+ const all=read(cartKey,[]),pending=all.filter(x=>!x.closed&&!x.ready),past=all.filter(x=>x.closed&&!x.ready).reverse();
+ const stock=read('mj-inventory-v1',{}),suggest=[];
+ for(const p of window.MJ_MENU?.products||[]){
+ const id=p._id,x=stock[id];if(!id||!x||!(x.state==='out'||x.quantity===0)||all.some(v=>v.product===id&&(!v.closed||v.stockSnapshot===JSON.stringify(x))))continue;
+ suggest.push({product:id,section:p.cat,ar:p.nameAr||p.nameEn,en:p.nameEn||p.nameAr,stockSnapshot:JSON.stringify(x)})
  }
- head.addEventListener('click',()=>{paint();panel.showModal()});paint();window.addEventListener('storage',function refresh(e){if(!panel.isConnected)window.removeEventListener('storage',refresh);else if(e.key===cartKey)paint()});
+ const prep=document.querySelector('.mjEmbedded iframe')?.contentDocument;
+ for(const action of prep?.querySelectorAll('#shortage .ask')||[]){
+ const title=(action.getAttribute('aria-label')||action.title).split(' · ').pop();if(action.disabled||pending.some(x=>x.ar===title||x.en===title))continue;
+ suggest.push({section:'juice',ar:title,en:title,action,amount:action.textContent.split(' · ').pop()})
+ }
+ const name=T('سلة الضيافة','Hospitality basket');
+ head.innerHTML=icon+(pending.length?'<b>'+pending.length+'</b>':'');head.setAttribute('aria-label',name+' '+pending.length);
+ if(!panel.open)return;
+ const groups=[pending,suggest,past],labels=[T('السلة','Basket'),T('المقترحة','Suggested'),T('تم الشراء','Bought')];
+ panel.innerHTML='<h2>'+icon+name+'<button aria-label="'+T('إغلاق','Close')+'">×</button></h2><nav></nav>';
+ panel.querySelector('button').onclick=()=>panel.close();
+ labels.forEach((label,i)=>{let b=document.createElement('button');b.textContent=label+' · '+groups[i].length;b.setAttribute('aria-pressed',tab===i);b.onclick=()=>{tab=i;paint()};panel.querySelector('nav').append(b)});
+ const sections=new Map();
+ for(const o of groups[tab]){
+ const cat=o.section||'juice',route=routes[cat]||'/collection/'+cat;
+ const source=Array.from(document.querySelectorAll('.bottomNav button')).find(x=>x.dataset.go===route);
+ if(!sections.has(cat)){
+ const section=document.createElement('section'),h=document.createElement('h3');
+ if(source)h.append(source.querySelector('span').cloneNode(true));
+ h.append(source?.querySelector('small')?.textContent||cat);section.append(h);sections.set(cat,section);panel.append(section)}
+ const row=document.createElement('article'),title=T(o.ar,o.en),amount=o.amount||(o.q!=null?o.q+' '+(o.unit==='ml'?T('مل','ml'):T('غ','g')):'');
+ row.innerHTML=(cat==='juice'?fruit(o.ar):'')+'<div>'+esc(title)+'<strong> '+esc(amount)+'</strong><small>'+esc(o.name||'')+'</small></div>';
+ const action=document.createElement('button');action.textContent=[T('✓ تم الشراء','✓ Bought'),T('＋ للسلة','＋ Add'),T('تراجع','Undo')][tab];
+ action.onclick=()=>{
+ if(o.action){o.action.disabled=false;o.action.click();tab=0;paint();return}
+ const latest=read(cartKey,[]);
+ if(tab===1){if(!latest.some(x=>x.product===o.product&&!x.closed))latest.unshift({...o,id:crypto.randomUUID(),at:Date.now()});tab=0}
+ else {const item=latest.find(x=>x.id===o.id);if(item){if(tab===2&&latest.some(x=>!x.closed&&(o.product?x.product===o.product:x.name===o.name&&x.ar===o.ar&&x.q===o.q)))return;item.closed=tab===0;item.closedAt=Date.now();if(tab===2)tab=0}}
+ save(latest)};
+ row.append(action);sections.get(cat).append(row)
+ }
+ if(!sections.size){const empty=document.createElement('p');empty.textContent=[T('السلة فاضية','Basket empty'),T('ما فيه نواقص جديدة','No new suggestions'),T('ما فيه مشتريات','Nothing bought yet')][tab];panel.append(empty)}
+ if(!tab)for(const o of all.filter(x=>x.ready).slice(0,3)){const msg=document.createElement('small');msg.textContent='✓ '+o.name+T(' جاهز',' ready');panel.append(msg)}
+ }
+ head.onclick=()=>{tab=0;panel.showModal();paint();panel.querySelector('button').focus()};
+ panel.onclick=e=>{if(e.target===panel){const r=panel.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right)panel.close()}};
+ window.addEventListener('storage',paint);window.addEventListener('hashchange',()=>panel.close());document.addEventListener('mj-stock-change',paint);paint()
 }
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',basket);else basket();
 function list(){
   const count=fn=>D.recipes.filter(fn).length;
 
