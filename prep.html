@@ -101,7 +101,7 @@ function request(i,qty){
 function progress(){const foot=document.querySelector('footer'),meter=document.createElement('progress');finish.disabled=done.size!==count;meter.max=count;meter.value=done.size;foot.textContent=done.size===count?t(14):'\u2066'+done.size+' / '+count+'\u2069';foot.append(meter);try{sessionStorage.setItem(key,JSON.stringify([...done]))}catch{}}
 function line(x,i,q,h){
 const el=add('label',''),id=count++,check=document.createElement('input');check.type='checkbox';check.checked=done.has(id);check.onchange=()=>{if(check.checked)done.add(id);else done.delete(id);progress()};el.append(check);
-if(i!=null)needed.add(i);const z=idx[i];if(z!=null){const b=document.createElement('b');b.className='mjFruit mjPic'+Math.floor(z/25);b.style.backgroundPosition=z%5*25+'% '+Math.floor(z%25/5)*25+'%';el.append(b)}
+if(i!=null)needed.add(i);const z=idx[i];if([58,59].includes(i)){const b=document.createElement('b');b.className='mjFruit';b.style.cssText='background-image:url(version-21/assets/juice-spice-icons.webp);background-size:200% 100%;background-position:'+(i===58?'0':'100%')+' center';el.append(b)}else if(z!=null){const b=document.createElement('b');b.className='mjFruit mjPic'+Math.floor(z/25);b.style.backgroundPosition=z%5*25+'% '+Math.floor(z%25/5)*25+'%';el.append(b)}
 const span=document.createElement('span');span.textContent=x;if(i!=null&&l>1){const en=document.createElement("small");en.textContent=names[i][1];span.append(en)}if(h){const info=document.createElement('small');info.textContent=h;span.append(info)}el.append(span);if(q)el.append(displayAmount(i,q));
 if(i!=null&&view===panes[0]){
  const frame=document.createElement('div');frame.className='stock';el.before(frame);
