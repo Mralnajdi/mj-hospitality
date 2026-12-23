@@ -34,18 +34,19 @@ ui.push(...[
 ["انضاف لسلة المعصرة في هالمتصفح","Added to this browser’s basket","इस ब्राउज़र की सूची में जोड़ा","මෙම බ්‍රවුසරයේ ලැයිස්තුවට එක් කළා","यो ब्राउजरको सूचीमा थपियो","এই ব্রাউজারের তালিকায় যোগ হয়েছে","இந்த உலாவியின் பட்டியலில் சேர்த்தது"],
 ["تم تجهيز العصير","Juice ready","जूस तैयार है","යුෂ සූදානම්","जुस तयार छ","জুস তৈরি","சாறு தயார்"]
 ]);
+names.push(["فلفل كايين مطحون","Ground cayenne","पिसी कायेन मिर्च","කුඩු කේයන් ගම්මිරිස්","पिसेको कायेन खुर्सानी","গুঁড়া কায়েন মরিচ","அரைத்த கெய்ன் மிளகாய்"],["فلفل حار","Chili pepper","मिर्च","මිරිස්","खुर्सानी","মরিচ","மிளகாய்"]);
 const model=JSON.parse(decodeURIComponent(location.hash.slice(1))),{a,w,j,n}=model;
 if(!Array.isArray(a)||!a.length||a.length>80||a.some(([i,q])=>!Number.isInteger(i)||!names[i]||!Number.isFinite(q)||q<=0))throw Error('Invalid recipe');
 const more=document.querySelector('#more'),form=document.querySelector('#editor'),shareLink=document.querySelector('#shareLink');
 const needed=new Set(),cols=[...names,...ui],base=names.length;
 const filipino=["Berdeng mansanas","Granada","Pinya","Pulang mansanas","Peras","Pakwan","Melon","Kiwi","Berdeng ubas","Pulang ubas","Strawberry","Blueberry","Peach","Plum","Pipino","Kintsay","Kamatis","Pulang bell pepper","Dilaw na bell pepper","Zucchini","Haras","Brokoli","Espinaka","Letsugas na romaine","Letsugas na iceberg","Arugula","Kale","Pulang repolyo","Puting repolyo","Swiss chard","Dahon ng beet","Kahel","Lemon","Dayap","Mandarin orange","Pulang kahel","Suha","Karot","Beetroot","Luya","Luyang dilaw","Dilaw na beet","Parsnip","Puting labanos","Pulang labanos","Dahon ng mint","Balanoy","Parsley","Wansoy","Dill","Mansanas","Asul na spirulina","Tubig na may gas","Bawang","Asing natuklap mula sa Iceland","Repolyo","Gintong kiwi","Malamig na tubig","Ihanda ang juice","Hugasan ang mga sangkap. Timbangin pagkatapos ihanda.","Balatan at hiwain","Alisin ang matitigas na buto at hiwain","Mga butil lang ng granada","Manipis na hiwa","Hiwain nang pahaba","Hiwain nang maliliit","Pagkatapos lang mag-juice","Pigain at ihain","Ikabit ang salaan. Ilagay ang pitsel sa ilalim ng labasan ng juice.","Unahin ang malalambot at ipatong ang matitigas. Huwag lumampas sa guhit.","Isara ang takip at paandarin ang juicer. Bantayan ang pitsel. Patayin kapag tapos na.","Haluin at ihain.","Handa nang ihain","I-print / I-save bilang PDF","Magsimulang muli","g","ml","Balatan at hiwain nang pakuwadrado","Sukatin ang juice bago magdagdag ng tubig","Sa baso lang idagdag","Mga sukat ng hiwa","Mga panukat na kutsara at tasa","kutsarita","kutsara","tasa","Gramo bawat pantay na takal","Hayaang buo","Balatan at paghiwa-hiwalayin ang mga piraso","Balatan at hiwain nang manipis","Mga dahon at halamang pampalasa","Malalambot","Katamtaman ang tigas","Matitigas","Ilagay sa juicer mula sa ilalim pataas ayon sa pagkakasunod","Hiwain nang pahalang ang mga tangkay","Kulang","Handa na ang juice","Na-save sa device na ito","Subukan muli","Mga sangkap","Paghahanda","Idinagdag sa basket ng browser na ito","Handa na ang juice"];
-cols.forEach((row,i)=>row.push(filipino[i]));
+filipino.splice(58,0,'Dinurog na cayenne','Siling maanghang');cols.forEach((row,i)=>row.push(filipino[i]));
 const customIndex=codes.length;
 function install(pack){
  if(!pack||typeof pack.name!=='string'||!Array.isArray(pack.values))return;
  const i=customIndex;
  if(!codes[i]){codes.push('custom');lang.add(new Option(pack.name,i))}else lang.options[i].textContent=pack.name;
- cols.forEach((row,k)=>row[i]=typeof pack.values[k]==='string'&&pack.values[k].trim()?pack.values[k].slice(0,220):row[1]);
+ cols.forEach((row,k)=>row[i]=typeof pack.values[k-(pack.values.length===cols.length-2&&k>=60?2:0)]==='string'&&!(pack.values.length===cols.length-2&&[58,59].includes(k))&&pack.values[k-(pack.values.length===cols.length-2&&k>=60?2:0)].trim()?pack.values[k-(pack.values.length===cols.length-2&&k>=60?2:0)].slice(0,220):row[1]);
 }
 install(model.pack);
 lang.value=codes.includes(model.l)?codes.indexOf(model.l):1;
@@ -107,7 +108,7 @@ if(i!=null&&view===panes[0]){
  const btn=request(i,q);btn.title=t(37)+' · '+x;btn.setAttribute('aria-label',btn.title);
  btn.textContent='+ '+x+' · '+q;menu.append(btn);frame.append(el)
 }}
-const post=[51,52,54,57];
+const post=[51,52,54,57,58,59];
 function group(i){
  if([22,23,24,25,26,29,30,45,46,47,48,49].includes(i))return 0;
  if([1,2,5,7,8,9,10,11,12,13,16,31,32,33,34,35,36,56].includes(i))return 1;
