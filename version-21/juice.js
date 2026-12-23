@@ -19,9 +19,65 @@ const groups=[
 ['🥬 ورقيات','🥬 Greens','سبانخ|Spinach|leaf,خس روماني|Romaine|leaf,خس آيسبرغ|Iceberg|leaf,جرجير|Rocket|leaf,كرنب أجعد|Kale|leaf,ملفوف أحمر|Red cabbage|leaf,ملفوف أبيض|White cabbage|leaf,سلق|Chard|leaf,أوراق شمندر|Beet greens|leaf'],
 ['🍊 حمضيات','🍊 Citrus','برتقال|Orange|orange,ليمون|Lemon|lemon,ليم أخضر|Lime|lemon,يوسفي|Mandarin|orange,برتقال دموي|Blood orange|orange,بوملي|Pomelo|greenApple'],
 ['🥕 جذور','🥕 Roots','جزر|Carrot|carrot,شمندر|Beetroot|beet,زنجبيل|Ginger|ginger,كركم|Turmeric|turmeric,شمندر ذهبي|Golden beet|beet,جزر أبيض|Parsnip|carrot,فجل أبيض طويل|Daikon|herb,فجل أحمر|Radish|herb'],
-['🌿 أعشاب','🌿 Herbs','نعناع|Mint|herb,ريحان|Basil|herb,بقدونس|Parsley|herb,كزبرة|Coriander|herb,شبت|Dill|herb']];
+['🌿 أعشاب','🌿 Herbs','نعناع|Mint|herb,ريحان|Basil|herb,بقدونس|Parsley|herb,كزبرة|Coriander|herb,شبت|Dill|herb'],['بهارات','Spices','فلفل كايين مطحون|Ground cayenne|cayenne,فلفل حار|Chili pepper|chili']];
 const catalog=groups.flatMap((g,i)=>g[2].split(',').map(v=>{const [name,en,kind]=v.split('|');return {name,en,kind,i,key:Object.keys(MIXER).find(k=>MIXER[k].ar===name)}}));
 const normalize=v=>v.toLowerCase().replace(/[أإآ]/g,'ا').replace(/ة/g,'ه').replace(/[\sـً-ْ]/g,'');
+// Local natural-language recipe brief. No external requests or embedded API keys.
+function briefRecipe(raw,pantry=[],current=500){
+ const clean=s=>String(s).toLowerCase().replace(/[٠-٩]/g,c=>'٠١٢٣٤٥٦٧٨٩'.indexOf(c)).replace(/[۰-۹]/g,c=>'۰۱۲۳۴۵۶۷۸۹'.indexOf(c)).replace(/[أإآ]/g,'ا').replace(/ة/g,'ه').replace(/[ً-ْـ]/g,'').replace(/٫/g,'.');
+ const s=clean(raw), names=catalog;
+ const alt={'ليم أخضر':['لايم','ليم','lime'],'أناناس':['اناناس','pineapple'],'رقي':['بطيخ','جح','watermelon'],'فراولة':['فريز','strawberries'],'شمندر':['بنجر','beet'],'فلفل كايين مطحون':['كاين','كايين','كاين مطحون','cayenne'],'فلفل حار':['تشيلي','chili','chilli'],'تفاح أخضر':['تفاح','apple'],'برتقال':['orange'],'نعناع':['mint'],'زنجبيل':['جنجر','ginger']};
+ const all=names.flatMap(x=>[x.name,x.en,...(alt[x.name]||[])].map(v=>({x,term:clean(v)}))).sort((a,b)=>b.term.length-a.term.length), used=[],matched=[],excluded=new Set(),fixed={};
+ for(const {x,term} of all){
+  const pattern=new RegExp('(^|[^\\p{L}\\p{N}])(?:و|ال|وال)?('+term.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')+')(?=$|[^\\p{L}\\p{N}])','gu');
+  for(const m of s.matchAll(pattern)){
+   const a=m.index+m[1].length,b=m.index+m[0].length;if(used.some(([l,r])=>a<r&&b>l))continue;used.push([a,b]);
+   const before=s.slice(Math.max(0,a-38),a),after=s.slice(b,b+34);
+   if(/(?:بدون|بلا|استبعد|ما ابي|لا تضيف|without|no|exclude)\s*(?:اي\s*)?$/.test(before)){excluded.add(x.name);continue}
+   if(!matched.includes(x))matched.push(x);
+   const n=before.match(/(\d+(?:\.\d+)?)\s*(?:غرام|جرام|قرام|غ|جم|g|grams?)\s*(?:من\s*)?$/)||after.match(/^\s*(?:[:=]\s*)?(\d+(?:\.\d+)?)\s*(?:غرام|جرام|قرام|غ|جم|g|grams?)(?![\p{L}])/u);
+   if(n&&+n[1]>0&&+n[1]<=5000)fixed[x.name]=+n[1];
+  }
+ }
+ const tastes=[];if(/حلو|حلاوه|sweet|سويت/.test(s))tastes.push('sweet');if(/حامض|حموضه|ساور|sour|tart/.test(s))tastes.push('tart');if(/سبايسي|spicy|حراره|حر[قك]|لسعه|زنجبيل قوي|ginger kick/.test(s))tastes.push('spicy');if(/ترابي|earthy/.test(s))tastes.push('earthy');if(!tastes.length)tastes.push('sweet','tart');
+ const mild=/خفيف|ناعم|mild|gentle/.test(s),strong=/قوي|طعم قوي|bold|strong/.test(s);
+ const goal=/بعد الاكل|after meal/.test(s)?'meal':/فيتامين c|vitamin c/.test(s)?'citrus':'refresh';
+ const litres=s.match(/(\d+(?:\.\d+)?)\s*(?:لتر|liters?|litres?|l)(?![\p{L}])/u), litersWord=/(?:لتر كامل|واحد لتر|لتر واحد|ابي لتر|ابغى لتر|اريد لتر|one liter|one litre)/.test(s);
+ const ml=[...s.matchAll(/(\d+)\s*(?:مل(?:م|ليلتر)?|ملي|ml)(?![\p{L}])/gu)].filter(m=>!/(?:ماي|ماء|water)\s*$/.test(s.slice(Math.max(0,m.index-12),m.index))&&!/^\s*(?:ماي|ماء|water)/.test(s.slice(m.index+m[0].length)));
+ const volume=litres?Math.round(+litres[1]*1000):litersWord?1000:ml.length?+ml[0][1]:current;
+ const noWater=/(?:بدون|بلا|ما ابي|without|no)\s*(?:ماي|ماء|water)|صافي|pure juice/.test(s);
+ const fluid=noWater?0:/غازي|فوار|sparkling/.test(s)?52:/ماي|ماء|water/.test(s)?57:0;
+ const waterMatch=s.match(/(?:ماي|ماء|water)(?:\s*(?:بارد|غازي|فوار|cold|sparkling))?\s*(\d+)\s*(?:مل|ml)/)||s.match(/(\d+)\s*(?:مل|ml)\s*(?:ماي|ماء|water)/);
+ const water=fluid?(waterMatch?+waterMatch[1]:Math.round(volume*.1)):0;
+ const base=x=>!['ginger','turmeric','lemon','leaf','herb','cayenne','chili'].includes(x.kind);
+ const byName=n=>names.find(x=>x.name===n);
+ const chosen=matched.filter(x=>!excluded.has(x.name));
+ const only=/فقط|بس من|only|nothing else/.test(s);
+ function add(n){const x=byName(n);if(x&&!excluded.has(n)&&!chosen.includes(x))chosen.push(x)}
+ if(!chosen.length){const pool=pantry.filter(n=>base(byName(n)||{}));for(const n of pool.slice(0,2))add(n)}
+ if(!only){if(!chosen.some(base))for(const n of /استوائي|tropical/.test(s)?['أناناس','برتقال']:['تفاح أخضر','برتقال','خيار']){add(n);if(chosen.some(base))break}
+ if(chosen.filter(base).length===1&&chosen.filter(base).every(x=>fixed[x.name])&&chosen.filter(base).reduce((sum,x)=>sum+fixed[x.name],0)<(volume-water)*1.35)for(const n of ['برتقال','تفاح أخضر','خيار']){add(n);if(chosen.filter(base).length>1)break}
+ if(chosen.length<2)for(const n of ['برتقال','تفاح أخضر','خيار','جزر']){add(n);if(chosen.length>=2)break}
+ if(tastes.includes('tart')&&!chosen.some(x=>x.kind==='lemon'))add('ليم أخضر');
+ if(tastes.includes('spicy')&&!chosen.some(x=>['ginger','cayenne','chili'].includes(x.kind)))add('زنجبيل');
+ }
+ return {chosen,excluded:[...excluded],fixed,tastes,goal,volume,fluid,water,noWater,ginger:strong?25:mild?8:18,explicit:matched.map(x=>x.name),unsupported:!chosen.length||!chosen.some(base)||chosen.length<2||volume<150||volume>1000||water>=volume};
+}
+function installBrief(mix,{getPantry,apply}){
+ const btn=document.createElement('button');btn.type='button';btn.className='mjBriefButton';btn.innerHTML='<svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l2.4 6.6L21 12l-6.6 2.4L12 21l-2.4-6.6L3 12l6.6-2.4L12 3zM20 2v6M17 5h6"/></svg><span>'+T('وصف خلطتك','Describe your blend')+'</span>';
+ mix.querySelector('.mjAuto').before(btn);
+ const dlg=document.createElement('dialog');dlg.className='mjBriefDialog';dlg.setAttribute('aria-label',T('ألف خلطتك','Create your blend'));
+ dlg.innerHTML=`<style>
+ .mjBriefButton{display:inline-flex;align-items:center;gap:8px;min-height:44px;margin:8px 5px 0 0;padding:8px 14px;border:1px solid #b3945c;border-radius:9px;background:#e9c68a;color:#21170d;font:inherit;font-weight:700;cursor:pointer}
+ .mjBriefDialog{width:min(500px,94vw);max-height:86dvh;box-sizing:border-box;overflow:auto;margin:auto;padding:20px;border:1px solid #8b7046;border-radius:18px;background:#15120e;color:#fff0dc;box-shadow:0 20px 85px #0009;direction:inherit;text-align:start}
+ .mjBriefDialog::backdrop{background:#000b;backdrop-filter:blur(4px)}.mjBriefDialog header{display:flex;align-items:center;justify-content:space-between;gap:10px}.mjBriefDialog h2{font-size:23px;margin:0}.mjBriefDialog textarea{display:block;width:100%;min-height:110px;resize:vertical;box-sizing:border-box;margin:15px 0 8px;padding:13px;background:#0e0c09;color:#fff0dc;border:1px solid #78603d;border-radius:10px;font:inherit;font-size:16px}.mjBriefDialog button{background:#1d170f;border:1px solid #725937;color:#f4d49b;padding:10px;border-radius:9px;font:inherit;cursor:pointer;min-height:44px}.mjBriefDialog button[data-generate],.mjBriefDialog button[data-apply]{background:#e9c68a;color:#201408;font-weight:700;width:100%}.mjBriefDialog small{color:#bea989;display:block;line-height:1.5}.mjBriefDialog [hidden]{display:none!important}.mjBriefTiles{display:grid;grid-template-columns:repeat(auto-fill,minmax(86px,1fr));gap:6px;margin:12px 0}.mjBriefTiles div{background:#20190f;border:1px solid #4e3e29;border-radius:8px;display:grid;justify-items:center;padding:8px;text-align:center;font-size:12px}.mjBriefTiles .mjFruit{width:42px;height:42px}.mjBriefDialog [data-result]{border-top:1px solid #6c5432;margin-top:16px;padding-top:12px}.mjBriefDialog [data-example]{font-size:12px;margin-bottom:9px;min-height:36px}.mjBriefDialog p{margin:8px 0;font-size:14px}
+ </style><header><h2>${T('وصف خلطتك','Describe your blend')}</h2><button type="button" data-close aria-label="${T('إغلاق','Close')}">×</button></header><textarea maxlength="800" aria-label="${T('وصف الخلطة','Blend description')}" placeholder="${T('مثلاً: أبي لتر أناناس حلو وحامض، زنجبيل واضح ولمسة نعناع، بدون ماي…','e.g. One litre of sweet and sour pineapple, ginger and mint, no water…')}"></textarea><button type="button" data-example>${T('جرّب مثال','Try an example')}</button><small>${T('اقتراح محلي من مكتبة المكونات: المكونات والطعم والكمية والسائل. ليس ChatGPT متصلاً.','Local suggestions: ingredients, taste, yield and liquid. Not connected to ChatGPT.')}</small><button type="button" data-generate>${T('✦ اقترح لي خلطة','✦ Suggest a blend')}</button><p role="status"></p><section data-result hidden></section>`;
+ mix.append(dlg);const field=dlg.querySelector('textarea'),status=dlg.querySelector('[role=status]'),result=dlg.querySelector('[data-result]');
+ btn.onclick=()=>{dlg.showModal();field.focus()};dlg.querySelector('[data-close]').onclick=()=>dlg.close();dlg.querySelector('[data-example]').onclick=()=>{field.value=T('أبي لتر أناناس حلو وحامض مع لايم ونعناع و20 غرام زنجبيل، بدون ماي','1 litre pineapple sweet and sour with lime, mint and 20 g ginger, no water');field.focus();result.hidden=true};
+ field.oninput=()=>{result.hidden=true;status.textContent=''};
+ dlg.querySelector('[data-generate]').onclick=()=>{if(!field.value.trim()){status.textContent=T('اكتب وصف الخلطة أولاً.','Describe the blend first.');return}const proposal=briefRecipe(field.value,getPantry(),Number(mix.querySelector('#juiceMixMl').value));if(proposal.unsupported){status.textContent=T('راجع المكونات والكمية: اختر أساساً للعصير ومكوّنين على الأقل، من 150 إلى 1000 مل.','Set a juice base, at least two ingredients, and a yield of 150–1000 ml.');result.hidden=true;return}status.textContent='';result.hidden=false;result.innerHTML='<b>'+T('الخلطة المقترحة','Suggested blend')+' · '+proposal.volume+T(' مل',' ml')+'</b><p>'+esc(proposal.tastes.map(k=>TASTES[k][ar()?'ar':'en']).join(' · '))+' · '+(proposal.water?proposal.water+T(' مل سائل بعد العصر',' ml liquid after pressing'):T('بدون ماي','No water'))+'</p><div class="mjBriefTiles">'+proposal.chosen.map(x=>'<div>'+fruit(x.name)+'<span>'+esc(title(x))+'</span>'+(proposal.fixed[x.name]?'<b>'+proposal.fixed[x.name]+T(' غ',' g')+'</b>':'')+'</div>').join('')+'</div><small>'+T('راجع المكونات المقترحة؛ الأوزان والناتج تقديريان.','Review the suggested ingredients; quantities and yield are estimated.')+'</small><button type="button" data-apply>'+T('اعتمد المقترح وشوف المقادير','Apply and see quantities')+'</button>';result.querySelector('[data-apply]').onclick=()=>{apply(proposal);dlg.close();mix.querySelector('#juiceMixResult').scrollIntoView({block:'start',behavior:'smooth'})}};
+}
+
 function fruit(n){
  const i=prepIndex(n);
  if(i===50)return fruit(T('تفاح أخضر','Green apple'));if(i===56)return fruit(T('كيوي','Kiwi'));if(i===55)return fruit(T('ملفوف أبيض','White cabbage'));if(i===58||i===59)return '<b aria-hidden="true" class="mjFruit mjSpiceIcon" style="background-image:url('+ROOT+'juice-spice-icons.webp);background-size:200% 100%!important;background-position:'+(i===58?'0':'100%')+' center"></b>';
@@ -72,7 +128,7 @@ function prepShare(host,get){
  function link(){
  const x=get(),a=x.items.map(([name,v])=>[prepIndex(name),parseFloat(v)]);
  if(a.some(([i,q])=>i<0||!(q>0))){status.textContent=T('راجع المقادير قبل النشر. مكوّن غير مدعوم.','Check ingredients before sharing.');return}
- const url=new URL('prep.html?v=21540',location.href);
+ const url=new URL('prep.html?v=21541',location.href);
  url.hash=encodeURIComponent(JSON.stringify({l:sel.value,n:x.title,a,fluid:x.fluid,w:x.water,j:x.total-x.water}));
  return url.href
  }
@@ -164,7 +220,7 @@ function refreshLiquid(){
  const dose=Math.round(volume*Number(out.dataset.pct)/100);
  liquid.lastChild.textContent=invalid?T('اكتب من 1 إلى ','Enter 1–')+manual.max+T(' مل',' ml'):!dose?T('عصير صافي بدون إضافات','Pure juice, no additions'): (volume-dose)+T(' مل عصير · أضف بعد العصر ',' ml juice · after pressing add ')+dose+T(' مل · ',' ml · ')+(fluid.value==='52'?T('فوران خفيف ونكهة أخف. صبّه ببطء قبل التقديم.','Lighter with bubbles. Pour slowly before serving.'):T('يخفّ تركيز الطعم والحلاوة.','Less intense and less sweet.'));
  }
- mix.refreshDose=refreshLiquid;liquid.onchange=e=>{if(e.target===manual)return;refreshLiquid();makeMix();sync()};
+ mix.setBriefLiquid=(f,w)=>{fluid.value=String(f);portion.value=w?'custom':'10';manual.value=w||'';refreshLiquid();sync();show(-1)};mix.refreshDose=refreshLiquid;liquid.onchange=e=>{if(e.target===manual)return;refreshLiquid();makeMix();sync()};
  const titles=ar()?['السائل','الهدف','الطعم','المكوّن','الكمية']:['Liquid','Goal','Taste','Items','Yield'];
  let current=-1;
  const buttons=titles.map((title,i)=>{const b=document.createElement('button');b.type='button';b.innerHTML='<small>'+title+' ⌄</small><b></b>';strip.append(b);b.onclick=()=>show(current===i?-1:i);return b});
@@ -172,7 +228,7 @@ function refreshLiquid(){
  const idea=document.createElement('button');idea.type='button';idea.className='mjDoseIdea';idea.style.cssText='width:100%;border:none;border-bottom:1px solid #624b2b;display:block;text-align:start;font:inherit;font-size:13px;color:#f0ce94;background:none;padding:10px 3px;cursor:pointer';
  steps.after(idea);idea.hidden=true;
  mix.doseHint=(keys,tastes,volume,goal)=>{
- idea.hidden=!keys||keys.length<2;if(idea.hidden)return;
+ idea.hidden=!keys||keys.length<2||!!mix.brief?.noWater;if(idea.hidden)return;
  const kinds=keys,hot=kinds.includes('ginger')&&!tastes.includes('spicy'),acid=kinds.includes('lemon')&&!tastes.includes('tart');
  const dilute=hot||acid,percent=hot&&acid?10:5;
  const why=hot&&acid?T('لتهدئة الزنجبيل والحموضة','Soften ginger and tartness'):hot?T('لتخفيف حدّة الزنجبيل','Soften the ginger'):acid?T('لتخفيف الحموضة','Soften tartness'):T('حافظ على نكهة المكونات','Keep the full flavour');
@@ -190,9 +246,9 @@ function refreshLiquid(){
  mix.addEventListener('change',e=>{sync();if(e.target.name==='juiceGoal')show(-1)});
  mix.addEventListener('input',sync);mix.addEventListener('click',e=>{if(e.target.closest('[data-juice-ml],#mjSuggest,#fullLoad'))show(-1);sync()});
  mix.addEventListener('keydown',e=>{if(e.key==='Escape')show(-1)});
- const auto=document.createElement('button');auto.type='button';auto.className='mjAuto';auto.textContent=T('✦ اقترح خلطة','✦ Suggest blend');auto.onclick=()=>mix.querySelector('#mjSuggest').click();steps.after(auto);
+ const auto=document.createElement('button');auto.type='button';auto.className='mjAuto';auto.textContent=T('✦ اقترح خلطة','✦ Suggest blend');auto.onclick=()=>{mix.brief=null;mix.querySelector('#mjSuggest').click()};steps.after(auto);
  const clear=document.createElement('button');clear.className='mjAuto';clear.textContent=T('إزالة الكل','Clear all');auto.after(clear);
- clear.onclick=()=>{mix.querySelectorAll('[data-mix-ingredient]').forEach(b=>b.checked=false);mix.querySelectorAll('[data-juice-taste]').forEach(b=>b.checked=b.value==='sweet');mix.querySelector('[name=juiceGoal][value=refresh]').checked=true;fluid.value=0;manual.value='';portion.value=10;out.dataset.full='0';mix.querySelector('[data-juice-ml="500"]').click();const search=mix.querySelector('#mjNew input');search.value='';search.dispatchEvent(new Event('input'));show(-1);sync()};
+ clear.onclick=()=>{mix.brief=null;mix.querySelectorAll('[data-mix-ingredient]').forEach(b=>b.checked=false);mix.querySelectorAll('[data-juice-taste]').forEach(b=>b.checked=b.value==='sweet');mix.querySelector('[name=juiceGoal][value=refresh]').checked=true;fluid.value=0;manual.value='';portion.value=10;out.dataset.full='0';mix.querySelector('[data-juice-ml="500"]').click();const search=mix.querySelector('#mjNew input');search.value='';search.dispatchEvent(new Event('input'));show(-1);sync()};
  clear.click();show(-1);sync()
 }
 function tier(n){
@@ -574,29 +630,40 @@ function serving(host,r,mix){
  embedPrep(host,r);mount();const box=hopper(host,collect().items,total-Math.round(total*(mix?.pct||0)/100)-(r?.id==='hawaii-sunrise'?(r.ingredients[5][1]??100):0));if(mix&&host.dataset.full==='1')box.open=true;box.ontoggle=()=>{if(mix&&box.isConnected)host.dataset.full=box.open?'1':'0'};if(r)field.onchange=()=>{update();embedPrep(host,r);mount()};
 }
 function exportBar(){return `<style>.mjLoad{border:1px solid #866536;background:#19140e;padding:12px;margin:10px 0;border-radius:10px;color:#ffe3aa}.mjLoad summary{cursor:pointer;font-weight:bold}.mjLoad label{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:8px 0}.mjLoad :is(select,input){width:105px;padding:9px;background:#100e0b;border:1px solid #876638;color:#ffe6bd;font:inherit}.juiceMixYieldPresets{display:flex!important;overflow-x:auto;white-space:nowrap}.juiceMixYieldPresets button{flex:none!important;width:auto!important;padding-inline:10px!important}</style><div style="padding:16px 0;border-block:1px solid #574426;margin:16px 0;color:#f2d498"><label>${T('ماي بعد العصر','Water after pressing')} <select data-water style="background:#211b12;color:#ffe4ad;border:1px solid #896939;padding:9px;border-radius:7px;font:inherit"><option value="0">${T('صافي','Pure')}</option><option value="10">${T('خفيف · 10%','Light · 10%')}</option><option value="20">${T('مخفف · 20%','Diluted · 20%')}</option></select></label><p data-serving style="font-weight:bold;margin:12px 0"></p><div style="display:flex;gap:10px;flex-wrap:wrap"><button data-wa style="flex:1;background:#193c30;color:#edfff3;padding:11px;border:1px solid #46765b;border-radius:8px;font:inherit">↗ ${T('واتساب','WhatsApp')}</button><button data-pdf style="flex:1;background:#e7c386;color:#1b1308;padding:11px;border:0;border-radius:8px;font:inherit">↓ ${T('طباعة / حفظ PDF','Print / Save PDF')}</button></div></div>`}
-function makeMix(){ctx.main.querySelector('.juiceMixer')?.refreshDose?.();const out=ctx.main.querySelector('#juiceMixResult'),keys=[...ctx.main.querySelectorAll('[data-mix-ingredient]:checked')].map(x=>x.value),input=ctx.main.querySelector('#juiceMixMl'),requested=Number(input.value);ctx.main.querySelector('.juiceMixer').doseHint?.([]);if(keys.length<2){out.innerHTML=`<div class="juiceMixLiveEmpty"><span>✦</span><b>${T('ابدأ بمكوّنين على الأقل','Start with at least two ingredients')}</b><p>${T('كل ما تختار مكوّنًا، نحدّث اقتراحك مباشرة.','Your blend updates as you choose ingredients.')}</p></div>`;return}if(!Number.isFinite(requested)||requested<150||requested>1000){out.hidden=false;out.innerHTML=`<p class="juiceMixEmpty">${T('اختر كمية من 150 إلى 1000 مل.','Choose an amount between 150 and 1000 ml.')}</p>`;return}const custom=Object.fromEntries([...ctx.main.querySelectorAll('#mjExtras input:checked')].map(x=>[x.value,x.dataset])),kind=k=>custom[k]?.kind||k;
-const goal=ctx.main.querySelector('[name=juiceGoal]:checked').value,t=[...ctx.main.querySelectorAll('[data-juice-taste]:checked')].map(x=>x.value),base=keys.filter(k=>!['ginger','turmeric','lemon','leaf','herb'].includes(kind(k)));
+function makeMix(){const mixer=ctx.main.querySelector('.juiceMixer'),brief=mixer?.brief;mixer?.refreshDose?.();const out=ctx.main.querySelector('#juiceMixResult'),keys=[...ctx.main.querySelectorAll('[data-mix-ingredient]:checked')].map(x=>x.value),input=ctx.main.querySelector('#juiceMixMl'),requested=Number(input.value);ctx.main.querySelector('.juiceMixer').doseHint?.([]);if(keys.length<2){out.innerHTML=`<div class="juiceMixLiveEmpty"><span>✦</span><b>${T('ابدأ بمكوّنين على الأقل','Start with at least two ingredients')}</b><p>${T('كل ما تختار مكوّنًا، نحدّث اقتراحك مباشرة.','Your blend updates as you choose ingredients.')}</p></div>`;return}if(!Number.isFinite(requested)||requested<150||requested>1000){out.hidden=false;out.innerHTML=`<p class="juiceMixEmpty">${T('اختر كمية من 150 إلى 1000 مل.','Choose an amount between 150 and 1000 ml.')}</p>`;return}const custom=Object.fromEntries([...ctx.main.querySelectorAll('#mjExtras input:checked')].map(x=>[x.value,x.dataset])),kind=k=>custom[k]?.kind||k;
+const goal=ctx.main.querySelector('[name=juiceGoal]:checked').value,t=[...ctx.main.querySelectorAll('[data-juice-taste]:checked')].map(x=>x.value),base=keys.filter(k=>!['ginger','turmeric','lemon','leaf','herb','cayenne','chili'].includes(kind(k)));
 if(!base.length||!Number.isInteger(requested)){out.textContent=T('أضف أساس مثل الخيار أو التفاح، واختَر كمية صحيحة بالمل','Choose a base and whole ml');return}
 const weights=base.map(k=>t.reduce((n,v)=>n+(TASTES[v].profile[kind(k)]||30),0)*(GOALS[goal].weights[kind(k)]||1)),q={};
 if(out.dataset.bad==='1'){out.replaceChildren();return}
 ctx.main.querySelector('.juiceMixer').doseHint?.(keys.map(kind),t,requested,goal);const pct=Number(out.dataset.pct||0),net=requested-Math.round(requested*pct/100);let left=net;
-for(const [k,n] of Object.entries({leaf:45,herb:5,ginger:t.includes('spicy')?10:goal==='meal'?1:4,turmeric:2,lemon:t.includes('tart')?40:goal==='meal'?5:15})){const group=keys.filter(x=>kind(x)===k);for(const x of group){q[x]=Math.max(1,Math.round(n*net/500/group.length));left-=q[x]}}
+for(const [k,n] of Object.entries({leaf:45,herb:5,ginger:brief?brief.ginger/3.067:t.includes('spicy')?10:goal==='meal'?1:4,turmeric:2,lemon:t.includes('tart')?40:goal==='meal'?5:15})){const group=keys.filter(x=>kind(x)===k);for(const x of group){q[x]=Math.max(1,Math.round(n*net/500/group.length));left-=q[x]}}
 if(left<base.length){out.textContent=T('قلّل عدد المكوّنات','Select fewer ingredients');return}
 let rem=left-base.length,total=weights.reduce((x,y)=>x+y);base.forEach((k,i)=>{const v=i===base.length-1?rem:Math.round(rem*weights[i]/total);q[k]=1+v;rem-=v;total-=weights[i]});
 const name=k=>custom[k]?.title||MIXER[k][ar()?'ar':'en'],main=base.slice().sort((x,y)=>q[y]-q[x])[0],hint=[goal==='citrus'&&!q.orange&&!q.lemon?'orange':null,goal==='carrot'&&!q.carrot?'carrot':null,t.includes('spicy')&&!q.ginger?'ginger':null,t.includes('tart')&&!q.lemon?'lemon':null].filter(Boolean);
 const signature='mj-fresh-v1:'+JSON.stringify([goal,t.slice().sort(),keys.map(k=>[custom[k]?.title||k,kind(k)]).sort()]),rate=read(signature,null);
 const factor=rate||453.59237/295.7353;
-const grams=Object.fromEntries(keys.map(k=>[k,Math.max(1,Math.round(q[k]*factor))]));
+const grams=Object.fromEntries(keys.map(k=>[k,kind(k)==='cayenne'?0.1:kind(k)==='chili'?1:Math.max(1,Math.round(q[k]*factor))]));
+const freshKeys=keys.filter(k=>!['cayenne','chili'].includes(kind(k)));
+let estimateNote='',estimatedTotal=requested;
+if(brief){
+ const pinned=keys.filter(k=>Object.hasOwn(brief.fixed,custom[k]?.saved||MIXER[k]?.ar)||Object.hasOwn(brief.fixed,lookup(custom[k]?.saved||'')?.name));
+ const fixedValue=k=>brief.fixed[custom[k]?.saved||MIXER[k]?.ar]??brief.fixed[lookup(custom[k]?.saved||'')?.name];
+ const free=base.filter(k=>!pinned.includes(k)),budget=freshKeys.reduce((sum,k)=>sum+grams[k],0),fixedTotal=freshKeys.filter(k=>!free.includes(k)).reduce((sum,k)=>sum+(pinned.includes(k)?fixedValue(k):grams[k]),0),freeTotal=free.reduce((sum,k)=>sum+grams[k],0);
+ if(freeTotal&&pinned.length){const scale=Math.max(.10,(budget-fixedTotal)/freeTotal);free.forEach(k=>grams[k]=Math.max(1,Math.round(grams[k]*scale)))}
+ pinned.forEach(k=>grams[k]=fixedValue(k));
+ const estimated=Math.round(freshKeys.reduce((sum,k)=>sum+grams[k],0)/factor)+requested-net;
+ if(pinned.length&&Math.abs(estimated-requested)>25){estimatedTotal=estimated;estimateNote=T('مع الأوزان المثبّتة، الناتج المتوقع تقريباً ','With fixed weights, estimated yield is ')+estimated+T(' مل بدل الهدف.',' ml instead of the target.');}
+}
 const calibration='<details class="mjCal" style="padding:12px;color:#e8c989"><summary style="cursor:pointer">'+(rate?T('✓ تمت معايرة الخلطة','✓ Calibrated'):T('تقديري · عاير بعصارتك','Estimate · calibrate'))+'</summary><p>'+T('قبل إضافة الماي، سجّل ناتج العصر لتعديل أوزان المرة الجاية لنفس الخلطة.','Enter the actual yield from these weights for your next batch.')+'</p><input style="width:100px;padding:8px" type="number" min="1" max="5000" required placeholder="'+T('الناتج بالمل','Actual ml')+'"> <button type="button">'+T('حفظ المعايرة','Save calibration')+'</button> '+(rate?'<button type="button" data-clear-rate>'+T('مسح المعايرة','Reset')+'</button>':'<a href="https://www.goodnature.com/blog/calculating-juice-profit-margin" target="_blank" rel="noopener">'+T('متوسط عام لمكبس آخر','General estimate for another press')+'</a>')+'</details>';
 const items=keys.map(k=>[name(k),grams[k]+T(' غ',' g')]).sort((a,b)=>tier(a[0])-tier(b[0]));
 const fluid=Number(out.dataset.fluid),water=requested-net;
 const steps=plan(items);if(water)steps.push(T('بالكأس فقط · ','Glass only · ')+liquidName(fluid)+' '+water+T(' مل',' ml'));
-const data={total:requested,pct,t,main:name(main),taste:t.map(x=>TASTES[x][ar()?'ar':'en']).join(' + '),items,fluid,steps};
-out.innerHTML='<div class="mjTop"><div><b>'+esc(blendName(data))+'</b><small> ≈ '+requested+T(' مل',' ml')+'</small></div></div><div class="mjViews"><button aria-pressed="true">'+T('☷ المقادير','☷ Ingredients')+'</button><button aria-pressed="false">'+T('✓ التحضير','✓ Prepare')+'</button></div><section data-list>'+freshTable(keys,name,grams)+(hint.length?'<small>'+T('جرّب إضافة ','Try adding ')+[...new Set(hint)].map(name).join(' + ')+'</small>':'')+'</section><section data-process hidden><small>'+T('اغسل وزِن · عبّ الحاوية بهالترتيب','Wash, weigh and load in order')+'</small>'+items.filter(([n])=>tier(n)<4).map(guideRow).join('')+'<label class="pressRow"><input type="checkbox"> '+T('تحت خط التعبئة · سكّر الغطاء واعصر','Below fill line · close lid and juice')+'</label>'+items.filter(([n])=>tier(n)===4).map((a,i)=>guideRow(a,items.filter(([n])=>tier(n)<4).length+i)).join('')+(water?'<label class="pressRow"><input type="checkbox"><span>'+liquidName(fluid)+'<small>'+T('بالكأس بعد العصر','In glass after pressing')+'</small></span><strong>'+water+T(' مل',' ml')+'</strong></label>':'')+'</section>'+exportBar()+calibration;
+const data={total:estimatedTotal,pct:estimatedTotal?100*water/estimatedTotal:0,t,main:name(main),taste:t.map(x=>TASTES[x][ar()?'ar':'en']).join(' + '),items,fluid,steps};
+out.innerHTML='<div class="mjTop"><div><b>'+esc(blendName(data))+'</b><small> ≈ '+estimatedTotal+T(' مل',' ml')+'</small></div></div>'+(estimateNote?'<p role="status" style="color:#efc583;font-size:13px">'+esc(estimateNote)+'</p>':'')+'<div class="mjViews"><button aria-pressed="true">'+T('☷ المقادير','☷ Ingredients')+'</button><button aria-pressed="false">'+T('✓ التحضير','✓ Prepare')+'</button></div><section data-list>'+freshTable(keys,name,grams)+(hint.length?'<small>'+T('جرّب إضافة ','Try adding ')+[...new Set(hint)].map(name).join(' + ')+'</small>':'')+'</section><section data-process hidden><small>'+T('اغسل وزِن · عبّ الحاوية بهالترتيب','Wash, weigh and load in order')+'</small>'+items.filter(([n])=>tier(n)<4).map(guideRow).join('')+'<label class="pressRow"><input type="checkbox"> '+T('تحت خط التعبئة · سكّر الغطاء واعصر','Below fill line · close lid and juice')+'</label>'+items.filter(([n])=>tier(n)===4).map((a,i)=>guideRow(a,items.filter(([n])=>tier(n)<4).length+i)).join('')+(water?'<label class="pressRow"><input type="checkbox"><span>'+liquidName(fluid)+'<small>'+T('بالكأس بعد العصر','In glass after pressing')+'</small></span><strong>'+water+T(' مل',' ml')+'</strong></label>':'')+'</section>'+exportBar()+calibration;
 out.querySelectorAll('.mjViews button').forEach((b,i)=>b.onclick=()=>{out.querySelector('[data-list]').hidden=!!i;out.querySelector('[data-process]').hidden=!i;out.querySelectorAll('.mjViews button').forEach(x=>x.setAttribute('aria-pressed',x===b))});
 serving(out,null,data);
 const measured=out.querySelector('.mjCal input[type=number]');
-out.querySelector('.mjCal button').onclick=()=>{if(!measured.value||!measured.reportValidity())return;const ratio=keys.reduce((n,k)=>n+grams[k],0)/Number(measured.value);try{localStorage.setItem(signature,JSON.stringify(ratio))}catch{measured.setCustomValidity(T('تعذر الحفظ','Cannot save'));measured.reportValidity();return}makeMix()};
+out.querySelector('.mjCal button').onclick=()=>{if(!measured.value||!measured.reportValidity())return;const ratio=freshKeys.reduce((n,k)=>n+grams[k],0)/Number(measured.value);try{localStorage.setItem(signature,JSON.stringify(ratio))}catch{measured.setCustomValidity(T('تعذر الحفظ','Cannot save'));measured.reportValidity();return}makeMix()};
 const reset=out.querySelector('[data-clear-rate]');if(reset)reset.onclick=()=>{localStorage.removeItem(signature);makeMix()}}
 function row(n,v,check=false){return '<span style="display:flex;align-items:center;gap:7px;padding:8px 0;border-bottom:1px solid #493b27;font-size:14px;color:#fff2dc">'+(check?'<input type="checkbox" style="accent-color:#cfab65">':'')+fruit(n)+esc(n)+'<strong style="margin-inline-start:auto;color:#f2ca81;white-space:nowrap">'+esc(v)+'</strong></span>'}
 function deviceTip(){return '<p style="color:#eac786;font-size:14px"><a href="https://kuvings-europe.com/products/auto10s" target="_blank" rel="noopener" style="color:inherit">AUTO10S ↗</a> · '+T('حاوية المكونات 3 لتر. لا تتعدّى علامة التعبئة، وقسّم الكمية إذا زادت.','3 L hopper. Stay below the fill mark and split larger batches.')+'</p>'}
@@ -745,7 +812,14 @@ draw();
 ctx.main.querySelector('#mjSuggest').onclick=()=>{const g=ctx.main.querySelector('[name=juiceGoal]:checked').value,ks=new Set(({meal:['carrot','greenApple'],refresh:['greenApple','orange'],carrot:['carrot','orange'],citrus:['orange','greenApple'],variety:['pomegranate','greenApple']})[g]);ctx.main.querySelectorAll('[data-juice-taste]:checked').forEach(x=>ks.add(({spicy:'ginger',sweet:'carrot',earthy:'beet',tart:'lemon'})[x.value]));ctx.main.querySelectorAll('[data-mix-ingredient]').forEach(x=>x.checked=x.dataset.kind?x.checked:ks.has(x.value));updateMix();draw()};
   const bindFilterOptions=()=>{const host=ctx.main.querySelector('#juiceFilterOptions');for(const k of ['serve','event','flavour','ingredient','benefit','collection'])host.querySelectorAll('[data-'+k+']').forEach(b=>b.onclick=()=>{S[k]=b.dataset[k];host.querySelectorAll('[data-'+k+']').forEach(x=>{x.classList.toggle('active',x===b);x.setAttribute('aria-pressed',x===b)});cards()})};
   const renderFilterOptions=()=>{const host=ctx.main.querySelector('#juiceFilterOptions');host.innerHTML=filterOptions()[activeFilterCategory]||filterOptions().collection;bindFilterOptions()};
-  ctx.main.querySelectorAll('[data-filter-category]').forEach(b=>b.onclick=()=>{activeFilterCategory=b.dataset.filterCategory;ctx.main.querySelectorAll('[data-filter-category]').forEach(x=>{const active=x===b;x.classList.toggle('active',active);x.setAttribute('aria-selected',String(active))});renderFilterOptions()});bindFilterOptions();setupShelf();compact(ctx.main.querySelector('.juiceMixer'));
+  ctx.main.querySelectorAll('[data-filter-category]').forEach(b=>b.onclick=()=>{activeFilterCategory=b.dataset.filterCategory;ctx.main.querySelectorAll('[data-filter-category]').forEach(x=>{const active=x===b;x.classList.toggle('active',active);x.setAttribute('aria-selected',String(active))});renderFilterOptions()});bindFilterOptions();setupShelf();const mix=ctx.main.querySelector('.juiceMixer');compact(mix);
+ installBrief(mix,{getPantry:()=>[...catalog.filter(x=>boxFor(x)).map(x=>x.name)],apply:p=>{
+   const active=p.chosen.map(x=>x.name);for(const x of p.chosen)if(!x.key&&!extras.some(v=>v.name===x.name))extras.push({name:x.name,kind:x.kind});
+   persist();paintExtras(active);mix.querySelectorAll('[data-mix-ingredient]:not(#mjExtras input)').forEach(b=>b.checked=p.chosen.some(x=>x.key===b.value));
+   mix.querySelectorAll('[data-juice-taste]').forEach(b=>b.checked=p.tastes.includes(b.value));mix.querySelector('[name=juiceGoal][value="'+p.goal+'"]').checked=true;
+   mix.brief=p;mlInput.value=p.volume;mix.querySelector('#juiceMixResult').dataset.full='0';mix.setBriefLiquid(p.fluid,p.water);updateMix();draw();mlInput.dispatchEvent(new Event('input',{bubbles:true}));
+ }});
+
   ctx.main.querySelector('#iceQuery').oninput=e=>{S.query=e.target.value.trim();cards()};
   ctx.main.querySelector('#iceFavourites').onclick=e=>{S.saved=!S.saved;e.currentTarget.classList.toggle('active',S.saved);e.currentTarget.setAttribute('aria-pressed',S.saved);cards()};
   ctx.main.querySelector('#iceReset').onclick=reset;cards();}
