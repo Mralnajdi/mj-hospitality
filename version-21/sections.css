@@ -88,9 +88,9 @@ dialog.mjTaste .tastePage~.tasteStars button,dialog.mjTaste .tastePage~.tasteSta
 #app #sigbook .sigSaved .ucCard{border:0!important;border-radius:0!important}
 #app .mjQuick{position:relative;padding:12px 20px 14px;border-top:1px solid #c9a86a26;color:#f1e5d2;background:linear-gradient(to top,color-mix(in srgb,var(--juice) 9%,transparent),transparent)}
 #app .iceDetailMain .mjQuick{margin:14px 0;border:1px solid #c9a86a33;border-radius:20px}
-#app .mjQuickRow{display:flex;align-items:center;justify-content:space-between;gap:10px}
-#app .mjQuickRow>b{font-weight:600;font-size:15px;color:#dccba9;white-space:nowrap}
-#app .mjQuickRow>div{display:flex}
+:is(#app,.mjTry) .mjQuickRow{display:flex;align-items:center;justify-content:space-between;gap:10px}
+:is(#app,.mjTry) .mjQuickRow>b{font-weight:600;font-size:15px;color:#dccba9;white-space:nowrap}
+:is(#app,.mjTry) .mjQuickRow>div{display:flex}
 #app .mjQuick [data-r]{display:grid;place-items:center;width:46px;height:50px;min-height:0;padding:0!important;border:0!important;background:none!important;cursor:pointer;transition:transform .35s cubic-bezier(.2,1.4,.3,1)}
 #app .mjQuick [data-r] svg{width:25px;height:33px;overflow:visible}
 #app .mjQuick [data-r] path{fill:none;stroke:#8d7a58;stroke-width:1.300;stroke-linejoin:round;transition:stroke .3s}
@@ -209,15 +209,15 @@ html body #app nav.bottomNav button.active>span{view-transition-name:mjdock}
 #app .mjTile small{display:block;color:#a89a80;font-size:12px}
 @media(min-width:800px){#app #main .mjTile{width:150px}#app #main .mjTile.big{width:230px}#app #main .mjTile :is(img,.mjTileIcon){height:150px}}
 /* Stars that fill under the finger */
-#app .mjStarDrag{display:flex;touch-action:pan-y;cursor:pointer;user-select:none;-webkit-user-select:none;padding:6px 0}
-#app .mjStarDrag i{position:relative;display:block;width:42px;height:40px;padding:2px 3px;transition:transform .3s cubic-bezier(.2,1.7,.3,1)}
-#app .mjStarDrag svg{display:block;width:36px;height:36px;fill:#c9a86a12;stroke:#c9a86a90;stroke-width:1;stroke-linejoin:round}
-#app .mjStarDrag b{position:absolute;inset-block:2px;inset-inline-start:3px;width:0;max-width:36px;overflow:hidden;transition:width .28s cubic-bezier(.2,.8,.2,1)}
-#app .mjStarDrag b svg{fill:#f2c86f;stroke:#ffe9b8}
-#app .mjStarDrag i.full{transform:scale(1.07)}
+:is(#app,.mjTry) .mjStarDrag{display:flex;touch-action:pan-y;cursor:pointer;user-select:none;-webkit-user-select:none;padding:6px 0}
+:is(#app,.mjTry) .mjStarDrag i{position:relative;display:block;width:42px;height:40px;padding:2px 3px;transition:transform .3s cubic-bezier(.2,1.7,.3,1)}
+:is(#app,.mjTry) .mjStarDrag svg{display:block;width:36px;height:36px;fill:#c9a86a12;stroke:#c9a86a90;stroke-width:1;stroke-linejoin:round}
+:is(#app,.mjTry) .mjStarDrag b{position:absolute;inset-block:2px;inset-inline-start:3px;width:0;max-width:36px;overflow:hidden;transition:width .28s cubic-bezier(.2,.8,.2,1)}
+:is(#app,.mjTry) .mjStarDrag b svg{fill:#f2c86f;stroke:#ffe9b8}
+:is(#app,.mjTry) .mjStarDrag i.full{transform:scale(1.07)}
 #app .mjQuick.held .mjStarDrag b{transition-duration:.09s;filter:drop-shadow(0 0 7px #f0c77c99)}
 #app .mjQuick.held .mjStarDrag i.full{transform:scale(1.18) translateY(-3px)}
-@media(max-width:380px){#app .mjStarDrag i{width:37px}#app .mjStarDrag svg{width:32px;height:32px}}
+@media(max-width:380px){:is(#app,.mjTry) .mjStarDrag i{width:37px}:is(#app,.mjTry) .mjStarDrag svg{width:32px;height:32px}}
 
 /* One menu for the whole site: always in reach, never repeated */
 html body #app #main .categorySwitcher{display:none!important}
@@ -242,3 +242,14 @@ html body #app #main .categorySwitcher{display:none!important}
 #app .mjPrepRow img{display:block;width:100%;height:128px;object-fit:cover;border-radius:18px;border:1px solid #c9a86a59}
 #app .mjPrepRow b{display:block;margin-top:8px;font-size:15.5px;line-height:1.45}#app .mjPrepRow small{color:#bba982;font-size:13px}
 #app .mjPrepRow .mjFacts li{font-size:12.5px;padding:0 7px!important}
+.mjTry .mjTasteBox{margin-top:20px;padding:14px 14px 10px;border:1px solid #c9a86a40;border-radius:20px;background:linear-gradient(160deg,#1b140c,#100c08)}
+.mjTry .mjAskOne{animation:mjSlide .4s cubic-bezier(.2,.8,.2,1);padding:10px 0 8px}
+.mjTry .mjAskOne small{color:#a89a80;font-size:12.5px}.mjTry .mjAskOne p{margin:2px 0 10px;font:700 19px/1.5 Cairo,sans-serif;color:#fff1d3}
+.mjTry .mjAskOne>div{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.mjTry .mjAskOne button{min-height:50px;border:1px solid #c9a86a50;border-radius:14px;background:#0e0b08;color:#e6d7b8;font:600 15px Cairo,sans-serif;cursor:pointer;transition:background .25s,color .25s,transform .25s}
+.mjTry .mjAskOne button.on{background:linear-gradient(150deg,#f3dba6,#cda258);color:#1b1308;transform:scale(1.04)}
+.mjTry .mjAskEnd{animation:mjSlide .4s cubic-bezier(.2,.8,.2,1)}.mjTry .mjAskEnd p{color:#c7b594;font-size:14px;line-height:1.8}.mjTry .mjAskEnd p b{color:#fff1d3}
+.mjTry .mjAskEnd h4{margin:8px 0 2px;color:#f3dba6;font-size:16px}.mjTry .mjAskEnd ul{margin:0 0 10px}.mjTry .mjAskEnd li{display:block!important;padding:7px 0!important;color:#f1e5d2}
+.mjTry .mjAskEnd textarea{width:100%;min-height:64px;padding:10px 12px;border:1px solid #c9a86a40;border-radius:14px;background:#0a0806;color:#fff1d3;font:500 15px/1.6 Cairo,sans-serif;resize:none}
+.mjTry .mjAskEnd button{min-height:44px;padding:0;border:0;background:none;color:#bba982;font:500 14px Cairo,sans-serif;text-decoration:underline;text-underline-offset:5px;cursor:pointer}
+.mjTry .mjToBloom{width:100%;min-height:52px;margin-top:16px;border:1px solid #f3dba6;border-radius:16px;background:none;color:#f3dba6;font:700 16px Cairo,sans-serif;cursor:pointer}
