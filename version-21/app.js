@@ -171,7 +171,9 @@
     return `<button class="moodTag ${filter ? "filterTag" : ""}" type="button" data-tag="${k}" aria-label="${esc(t(m.en, m.ar))}" title="${esc(t(m.en, m.ar))}"><span aria-hidden="true">${icon(m.icon)}</span><b>${esc(t(m.en, m.ar))}</b></button>`;
   }
   function categorySwitcher(active) {
-    return `<nav class="categorySwitcher" aria-label="${esc(t("Collections", "الأقسام"))}">${order.map((k) => `<button type="button" class="${k === active ? "active" : ""}" data-go="/collection/${k}"><span>${esc(t(C[k].en, C[k].ar))}</span><i>${String(P.filter((p) => p.cat === k).length)}</i></button>`).join("")}<button type="button" class="${active === 'icecream' ? 'active' : ''}" data-go="/icecream"><span>${esc(t("Ice Cream","آيسكريم"))}</span><i>${window.MJ_ICE_DATA?.recipes.length||0}</i></button></nav>`;
+    const short={arabic:t("Arabic","عربية"),specialty:t("Specialty","مختصة"),tea:t("Tea","شاي"),sparkling:t("Sparkling","غازية")};
+    const items=[...order.map((k)=>[k,"/collection/"+k,short[k]||t(C[k].en,C[k].ar)]),["icecream","/icecream",t("Ice Cream","آيسكريم")],["juice","/juice",t("Juice","المعصرة")]];
+    return `<nav class="categorySwitcher" aria-label="${esc(t("Collections", "الأقسام"))}">${items.map(([k,go,label])=>`<button type="button" class="${k===active?"active":""}" ${k===active?'aria-current="page" ':""}data-go="${go}"><span>${esc(label)}</span></button>`).join("")}</nav>`;
   }
   function setText() {
     document.documentElement.lang = lang;
@@ -179,8 +181,8 @@
     app.dir = ar() ? "rtl" : "ltr";
     langBtn.textContent = ar() ? "EN" : "عربي";
     document.querySelector(".brandCopy").innerHTML = ar()
-      ? 'مجموعة<br><b>الضيافة الخاصة</b><small class="mjRelease" dir="ltr" aria-label="Version 21.2.4">v21.2.4</small>'
-      : 'PRIVATE<br><b>HOSPITALITY COLLECTION</b><small class="mjRelease" dir="ltr" aria-label="Version 21.2.4">v21.2.4</small>';
+      ? 'مجموعة<br><b>الضيافة الخاصة</b><small class="mjRelease" dir="ltr" aria-label="Version 21.6.0">v21.6.0</small>'
+      : 'PRIVATE<br><b>HOSPITALITY COLLECTION</b><small class="mjRelease" dir="ltr" aria-label="Version 21.6.0">v21.6.0</small>';
     const homeLabel = t("Home", "الرئيسية"),
       brandBtn = document.getElementById("brandBtn");
     brandBtn.setAttribute("aria-label", homeLabel);
@@ -188,7 +190,7 @@
     const map = {
       home: ["Home", "الرئيسية"],
       arabic: ["Arabic", "عربية"],
-      coffee: ["Coffee", "قهوة"],
+      coffee: ["Specialty", "مختصة"],
       tea: ["Tea", "شاي"],
       spark: ["Sparkling", "غازية"],
       ice: ["Ice Cream", "آيسكريم"],

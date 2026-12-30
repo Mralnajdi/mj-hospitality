@@ -661,6 +661,10 @@ window.MJ_JUICE_DATA={
         "colourful"
       ],
       "imageAsset": "juice-recipe-immune-boost.webp",
+      "tuned": [
+        "المصدر نشر أسماء المكونات بدون أوزان، فالمقادير تقديرنا. عدّلناها بعد التذوق: الثوم نزل إلى نص غرام، والكرفس والشمندر أقل، والتفاح والليمون أكثر. أوراق الشمندر اختيارية، والوصفة تمشي بدونها.",
+        "The source published ingredient names without weights, so the amounts are ours. Revised after tasting: garlic down to half a gram, less celery and beet, more apple and lemon. Beet greens are optional."
+      ],
       "isAwardWinner": true,
       "methodNote": [
         "طريقة التحضير غير منشورة في المصدر. لن أضيف خطوات وأصفها بأنها أصلية.",
