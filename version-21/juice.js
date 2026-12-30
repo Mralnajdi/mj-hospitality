@@ -319,8 +319,8 @@ const infusionDoses=v=>v.rev===2?[
  {ml:60,label:T('قوية','Strong'),notes:[T('ريحة عشبة الليمون هي الأوضح','Lemongrass leads the aroma'),T('قوام أخف، والأناناس يتراجع','Lighter body, pineapple steps back'),T('نهاية عشبية طويلة تشبه الشاي المثلج','A long herbal finish, like iced tea')]}
 ];
 const infusionML=v=>parseFloat(v.items.find(([n])=>prepIndex(n)===60)?.[1])||infusionDoses(v)[1].ml;
-const infusionSteps=v=>{const ml=infusionML(v);return [
- v.rev===2?T('قبل العصر بساعة: خذ 4 عيدان عشبة ليمون، دقها وقطّعها 2 سم. حطها مع 200 مل ماي على نار هادية 8 دقايق وهي مغطاة، واتركها مغطاة 15 دقيقة. صفّها وبرّد المنقوع بالثلاجة. لا تدخل العشبة بالعصارة، أليافها قاسية.','An hour ahead: bruise four lemongrass stalks and cut into 2 cm pieces. Simmer covered in 200 ml water for 8 minutes, rest covered 15 minutes, strain and chill. Keep the stalks out of the juicer; the fibres are tough.'):T('قبل العصر: دق عودين عشبة ليمون وانقعهم في 200 مل ماي مغلي ومغطى 10 دقايق. صفّهم وبرّد المنقوع بالثلاجة. لا تدخل العشبة بالعصارة، أليافها قاسية.','Before pressing: bruise two lemongrass stalks, steep covered in 200 ml boiling water for 10 minutes, strain and chill. Keep the stalks out of the juicer; the fibres are tough.'),
+const infusionSteps=(v,k=1)=>{const ml=k===1?infusionML(v):nice(infusionML(v)*k),n=Math.max(1,Math.ceil((v.rev===2?4:2)*k-.01)),ways=nice(200*k),stalks=n===1?'عود':n===2?'عودين':n<11?n+' عيدان':n+' عود';return [
+ v.rev===2?T('قبل العصر بساعة: خذ '+stalks+' عشبة ليمون، دقها وقطّعها 2 سم. حطها مع '+ways+' مل ماي على نار هادية 8 دقايق وهي مغطاة، واتركها مغطاة 15 دقيقة. صفّها وبرّد المنقوع بالثلاجة. لا تدخل العشبة بالعصارة، أليافها قاسية.','An hour ahead: bruise '+n+' lemongrass stalks and cut into 2 cm pieces. Simmer covered in '+ways+' ml water for 8 minutes, rest covered 15 minutes, strain and chill. Keep the stalks out of the juicer; the fibres are tough.'):T('قبل العصر: دق '+stalks+' عشبة ليمون وانقعهم في '+ways+' مل ماي مغلي ومغطى 10 دقايق. صفّهم وبرّد المنقوع بالثلاجة. لا تدخل العشبة بالعصارة، أليافها قاسية.','Before pressing: bruise '+n+' lemongrass stalks, steep covered in '+ways+' ml boiling water for 10 minutes, strain and chill. Keep the stalks out of the juicer; the fibres are tough.'),
  T('عبّ العصارة: الكيل والنعناع تحت، فوقهم الأناناس والليمون، ثم الخيار والتفاح، والزنجبيل فوق. لا تتجاوز خط التعبئة، واعصر.','Load the juicer: kale and mint first, then pineapple and lemon, then cucumber and apple, with ginger on top. Stay below the fill line and press.'),
  T('صفّ العصير.','Strain the juice.'),
  T('الحين زيد '+ml+' مل من المنقوع البارد ورشة ملح صغيرة، وحرّك.','Now stir in '+ml+' ml of the chilled infusion and a small pinch of salt.'),
@@ -338,7 +338,7 @@ function ownerRecipes(){
  items:[['خيار','220 غ'],['أناناس','120 غ'],['تفاح أخضر','100 غ'],['كرنب أجعد','60 غ'],['ليمون','25 غ'],['زنجبيل','5 غ'],['نعناع','5 غ'],[INFUSION_NAME,'40 مل']]},40)]
 }
 /* Every personal recipe gets a real poster: the site photograph whose ingredients are closest to its own. */
-const POSTERS=[['juice-recipe-mj-green.webp',[2,14,0,26,32,39,45,60]]];
+const POSTERS=[['juice-recipe-mj-green-iced.webp',[2,14,0,26,32,39,45,60]]];
 const LEAF=[22,23,24,25,26,29,30,45,46,47,48];
 function posterFor(v){
  const mine=new Map();for(const [n,g] of v.items){const i=prepIndex(n);if(i>=0)mine.set(i===50?0:i,(mine.get(i)||0)+(parseFloat(western(g))||0))}
@@ -352,7 +352,20 @@ function flavourTags(v){
  const has=(...k)=>v.items.some(([n])=>k.includes(prepIndex(n)));
  return [has(2)&&T('استوائي','Tropical'),has(60)&&T('عطري','Aromatic'),has(22,26,29,47)&&T('أخضر','Green'),has(38,41)&&T('ترابي','Earthy'),has(58,59)&&T('حار','Hot'),has(31,32,33,34,35,36)&&T('حمضي','Citrus'),has(45)&&T('منعش','Fresh'),has(39)&&T('زنجبيل','Ginger')].filter(Boolean).slice(0,3)
 }
-function infusionPicker(v,box,again){
+/* How much do you want to make? Every amount follows. */
+const nice=x=>x<2?+x.toFixed(1):x<10?Math.round(x*2)/2:x<100?Math.round(x):Math.round(x/5)*5;
+const scaleText=(s,k)=>k===1?s:s.replace(/(\d+(?:\.\d+)?)(\s*)(مل|غ|ml|g)(?![\u0621-\u064aa-z])/g,(_,n,gap,u)=>nice(n*k)+gap+u);
+function makeAmount(v,ml){
+ const k=ml?ml/v.total:1;if(k===1)return{...v,k};
+ return {...v,k,total:ml,water:v.water?nice(v.water*k):v.water,items:v.items.map(([n,g])=>[n,nice(parseFloat(western(g))*k)+(/مل|ml/i.test(g)?' مل':' غ')]),steps:v.infusion?infusionSteps(v,k):(v.steps||[]).map(s=>scaleText(western(s),k))}
+}
+let pourKeep=null;
+function amountPicker(key,items,ml,own,live,pick){
+ if(!window.MJ_POUR)return document.createElement('i');
+ if(pourKeep?.key!==key)pourKeep={key,el:MJ_POUR.mount({colour:MJ_POUR.colourOf(items),ml,own,ar:ar(),input:v=>pourKeep.live(v),commit:v=>pourKeep.pick(v)})};else pourKeep.el.rebase(own,ml);
+ pourKeep.live=live;pourKeep.pick=pick;return pourKeep.el
+}
+function infusionPicker(v,box,again,k=1,total=v.total){
  const doses=infusionDoses(v),now=infusionML(v),picked=doses.find(d=>d.ml===now)||doses[1];
  const wrap=document.createElement('section');wrap.className='mjInfusion';wrap.style.cssText='margin:4px 0 16px;color:#f1e5d2;text-align:start';
  const head=document.createElement('b');head.style.cssText='display:block;color:#eac789;font-size:15px';head.textContent=T('كمية منقوع عشبة الليمون','Lemongrass infusion amount');
@@ -360,13 +373,12 @@ function infusionPicker(v,box,again){
  const bar=document.createElement('div');bar.style.cssText='display:flex;gap:6px;margin:10px 0 14px';bar.setAttribute('role','group');bar.setAttribute('aria-label',head.textContent);
  for(const d of doses){const on=d.ml===picked.ml,b=document.createElement('button');b.type='button';b.dataset.infusion=d.ml;b.setAttribute('aria-pressed',String(on));
   b.style.cssText='flex:1;min-width:0;min-height:52px;padding:6px 4px;border:1px solid #926f41;border-radius:12px;font:inherit;line-height:1.4;cursor:pointer;'+(on?'background:#ebc786;color:#18120b':'background:#18120b;color:#ebc786');
-  b.innerHTML='<span style="display:block">'+esc(d.label)+'</span><small style="display:block;color:inherit">'+d.ml+T(' مل',' ml')+'</small>';
+  b.innerHTML='<span style="display:block">'+esc(d.label)+'</span><small style="display:block;color:inherit">'+(k===1?d.ml:nice(d.ml*k))+T(' مل',' ml')+'</small>';
   b.onclick=()=>{if(on)return;setInfusion(v,d.ml);again();box.querySelector('[data-infusion="'+d.ml+'"]')?.focus({preventScroll:true})};bar.append(b)}
  const list=document.createElement('div');list.setAttribute('role','status');
  picked.notes.forEach((text,i)=>{const line=document.createElement('p'),key=document.createElement('b');line.style.cssText='margin:0 0 8px;line-height:1.65;font-size:15px';key.style.cssText='display:block;color:#dcbc83;font-size:12px;font-weight:600';key.textContent=[T('أول رشفة','First sip'),T('توازن النكهات','On the palate'),T('الأثر الأخير','Finish')][i];line.append(key,text);list.append(line)});
- const foot=document.createElement('small');foot.style.cssText='display:block;color:#cdb58c;line-height:1.7';foot.textContent=T('الناتج التقديري ','Estimated yield ')+v.total+T(' مل. الإيحاءات متوقعة، تتأكد بعد التذوق.',' ml. Expected notes, to be confirmed by tasting.');
- wrap.append(head,when,bar,list,foot);if(v.rev===2&&v.tip){const why=document.createElement('p');why.className='mjTuned';why.textContent=v.tip;wrap.prepend(why)}box.prepend(wrap);
- const old=box.dataset.old,total=old?null:box.parentElement?.querySelector('[data-total]');if(total)total.textContent=v.total+T(' مل',' ml');const dose=old?null:box.parentElement?.querySelector('[data-card-dose] strong');if(dose)dose.textContent=infusionML(v)+T(' مل',' ml')
+ const foot=document.createElement('small');foot.style.cssText='display:block;color:#cdb58c;line-height:1.7';foot.textContent=T('الناتج التقديري ','Estimated yield ')+total+T(' مل. الإيحاءات متوقعة، تتأكد بعد التذوق.',' ml. Expected notes, to be confirmed by tasting.');
+ wrap.append(head,when,bar,list,foot);if(v.rev===2&&v.tip){const why=document.createElement('p');why.className='mjTuned';why.textContent=v.tip;wrap.prepend(why)}box.prepend(wrap)
 }
 async function allVersions(){
  const items=new Map([...ownerRecipes(),...legacy()].map(v=>[v.id,v]));
@@ -447,13 +459,16 @@ function setupShelf(){
  all.onclick=()=>open(0);
  function present(v,box){
  if(v.infusion)v.steps=infusionSteps(v);
- const items=v.items.map(([n,g])=>[prepNames[prepIndex(n)]?L(prepNames[prepIndex(n)]):n,western(g).replace(/(غ|g)$/i,T('غ','g')).replace(/(مل|ml)$/i,T('مل','ml'))]);
- box.innerHTML='<div class="mjPersonalTabs"><button type="button" data-pane="ingredients" aria-pressed="true">'+T('المقادير','Ingredients')+'</button><button type="button" data-pane="method" aria-pressed="false">'+T('التحضير','Preparation')+'</button><button type="button" data-pane="taste" aria-pressed="false">'+T('التذوق','Tasting')+'</button></div><div data-personal-pane="ingredients">'+items.slice().sort((a,b)=>tier(a[0])-tier(b[0])).map(([n,g],i)=>guideRow([n,g],i)).join('')+(v.water?guideRow([liquidName(v.fluid),v.water+T(' مل',' ml')],items.length):'')+'</div><div data-personal-pane="method" hidden>'+items.slice().sort((a,b)=>tier(a[0])-tier(b[0])).map(([n,g],i)=>guideRow([n,g],i)).join('')+(v.water?guideRow([liquidName(v.fluid),v.water+T(' مل',' ml')],items.length):'')+'<details'+(v.infusion?' open':'')+'><summary>'+T('خطوات التحضير','Preparation steps')+'</summary><ol>'+(v.steps||[]).map(x=>'<li>'+esc(x)+'</li>').join('')+'</ol></details></div><div data-personal-pane="taste" hidden>'+starsHTML(v.rating)+(v.actual?'<p>'+western(v.actual)+T(' مل فعلي',' ml actual')+'</p>':'')+(v.notes?'<p>'+esc(v.notes)+'</p>':'')+(v.answers||[]).map(x=>'<p class="mjTasteBrief">'+esc(x)+'</p>').join('')+'</div><div class="mjPersonalActions"><button data-edit-personal>'+T('تعديل المقادير','Edit amounts')+'</button></div>';
+ const m=makeAmount(v,+box.dataset.ml||0),label=x=>x.items.map(([n,g])=>[prepNames[prepIndex(n)]?L(prepNames[prepIndex(n)]):n,western(g).replace(/(غ|g)$/i,T('غ','g')).replace(/(مل|ml)$/i,T('مل','ml'))]);
+ const items=label(m),own=label(v);
+ box.innerHTML='<div class="mjPersonalTabs"><button type="button" data-pane="ingredients" aria-pressed="true">'+T('المقادير','Ingredients')+'</button><button type="button" data-pane="method" aria-pressed="false">'+T('التحضير','Preparation')+'</button><button type="button" data-pane="taste" aria-pressed="false">'+T('التذوق','Tasting')+'</button></div><div data-personal-pane="ingredients">'+items.slice().sort((a,b)=>tier(a[0])-tier(b[0])).map(([n,g],i)=>guideRow([n,g],i)).join('')+(m.water?guideRow([liquidName(v.fluid),m.water+T(' مل',' ml')],items.length):'')+'</div><div data-personal-pane="method" hidden>'+items.slice().sort((a,b)=>tier(a[0])-tier(b[0])).map(([n,g],i)=>guideRow([n,g],i)).join('')+(m.water?guideRow([liquidName(v.fluid),m.water+T(' مل',' ml')],items.length):'')+'<details'+(v.infusion?' open':'')+'><summary>'+T('خطوات التحضير','Preparation steps')+'</summary><ol>'+(m.steps||[]).map(x=>'<li>'+esc(x)+'</li>').join('')+'</ol></details></div><div data-personal-pane="taste" hidden>'+starsHTML(v.rating)+(v.actual?'<p>'+western(v.actual)+T(' مل فعلي',' ml actual')+'</p>':'')+(v.notes?'<p>'+esc(v.notes)+'</p>':'')+(v.answers||[]).map(x=>'<p class="mjTasteBrief">'+esc(x)+'</p>').join('')+'</div><div class="mjPersonalActions"><button data-edit-personal>'+T('تعديل المقادير','Edit amounts')+'</button></div>';
  box.querySelectorAll('[data-pane]').forEach(b=>b.onclick=()=>{box.querySelectorAll('[data-pane]').forEach(x=>x.setAttribute('aria-pressed',String(x===b)));box.querySelectorAll('[data-personal-pane]').forEach(x=>x.hidden=x.dataset.personalPane!==b.dataset.pane)});
  const edit=box.querySelector('[data-edit-personal]');edit.hidden=v.items.some(([n])=>[51,52,54,57,60].includes(prepIndex(n))||prepIndex(n)<0);
  edit.onclick=()=>editor(v,updated);
- const action=box.querySelector('.mjPersonalActions');prepShare(action,()=>({...v,items}));tastePanel(action,{...v,personal:true,items},updated);
- if(v.infusion)infusionPicker(v,box,()=>present(v,box))
+ const action=box.querySelector('.mjPersonalActions');prepShare(action,()=>({...m,items}));tastePanel(action,{...v,personal:true,items:own},updated);
+ if(v.infusion)infusionPicker(v,box,()=>present(v,box),m.k,m.total);
+ const card=box.dataset.old?null:box.parentElement;const paint=q=>{const list=label(q),amount=new Map(list);for(const r of box.querySelectorAll('.pressRow')){const n=[...r.querySelector('span').childNodes].find(c=>c.nodeType===3)?.textContent,s=r.querySelector('strong');if(amount.has(n))s.textContent=amount.get(n);else if(q.water)s.textContent=q.water+T(' مل',' ml')}if(card){card.querySelector('[data-total]').textContent=q.total+T(' مل',' ml');const cells=card.querySelectorAll('[data-rows] strong');[...list.map(x=>x[1]),q.water+T(' مل',' ml')].forEach((x,i)=>{if(cells[i])cells[i].textContent=x})}};
+ box.prepend(amountPicker(box,v.items.map(([n,g])=>[prepIndex(n),parseFloat(western(g))]),m.total,v.total,n=>paint(makeAmount(v,n)),n=>{box.dataset.ml=n;const seat=document.activeElement;present(v,box);if(pourKeep.el.contains(seat))seat.focus({preventScroll:true})}));paint(m)
  }
  function draw(){
  const term=normalize(q.value).replace(/لايم/g,'ليماخضر').replace(/^كيل$/,normalize('كرنب أجعد'));
@@ -464,10 +479,10 @@ function setupShelf(){
  for(const group of hits.slice(0,limit)){
  const v=group[0],d=document.createElement('details');d.className='sigSaved';
  const rows=v.items.map(([n,g])=>[prepNames[prepIndex(n)]?L(prepNames[prepIndex(n)]):n,western(g).replace(/(غ|g)$/i,T('غ','g')).replace(/(مل|ml)$/i,T('مل','ml')),prepIndex(n)]);
- d.innerHTML='<summary class="mjPersonalCard"><div class="iceCard ucCard"><div class="productImage ucRecipeImage"><img src="'+posterFor(v)+'" alt="" loading="lazy" width="1448" height="1086"></div><div class="productBody"><div class="mjCardRating">'+starsHTML(v.rating)+(v.rating?'':'<span>'+T('ذوقها وقيّمها','Taste it, then rate it')+'</span>')+'</div><p class="ucMaker">'+esc(v.category||T('خلطاتي','My blends'))+'</p><h3 class="ucTitle">'+esc(western(v.title))+'</h3><small>'+T('قبل العصر · الناتج ','Before pressing · yields ')+'<b data-total>'+western(v.total)+T(' مل',' ml')+'</b></small><div>'+rows.map(([n,g,i])=>'<div'+(i===60?' data-card-dose':'')+'>'+row(n,g)+'</div>').join('')+(v.water?row(liquidName(v.fluid),v.water+T(' مل',' ml')):'')+'</div><div class="ucFacts">'+flavourTags(v).map(x=>'<span>'+esc(x)+'</span>').join('')+'</div><div class="ucFooter"><span class="ucDetails">'+T('المكونات والتحضير','Ingredients & method')+'</span><span class="ucRecipeStock">'+(group.length>1?group.length+T(' إصدارات',' versions'):v.items.length+T(' مكونات',' ingredients'))+'</span></div></div></div></summary><div class="mjPersonalDetail"></div>';
+ d.innerHTML='<summary class="mjPersonalCard"><div class="iceCard ucCard"><div class="productImage ucRecipeImage"><img src="'+posterFor(v)+'" alt="" loading="lazy" width="1448" height="1086"></div><div class="productBody"><div class="mjCardRating">'+starsHTML(v.rating)+(v.rating?'':'<span>'+T('ذوقها وقيّمها','Taste it, then rate it')+'</span>')+'</div><p class="ucMaker">'+esc(v.category||T('خلطاتي','My blends'))+'</p><h3 class="ucTitle">'+esc(western(v.title))+'</h3><small>'+T('قبل العصر · الناتج ','Before pressing · yields ')+'<b data-total>'+western(v.total)+T(' مل',' ml')+'</b></small><div data-rows>'+rows.map(([n,g,i])=>'<div'+(i===60?' data-card-dose':'')+'>'+row(n,g)+'</div>').join('')+(v.water?row(liquidName(v.fluid),v.water+T(' مل',' ml')):'')+'</div><div class="ucFacts">'+flavourTags(v).map(x=>'<span>'+esc(x)+'</span>').join('')+'</div><div class="ucFooter"><span class="ucDetails">'+T('المكونات والتحضير','Ingredients & method')+'</span><span class="ucRecipeStock">'+(group.length>1?group.length+T(' إصدارات',' versions'):v.items.length+T(' مكونات',' ingredients'))+'</span></div></div></div></summary><div class="mjPersonalDetail"></div>';
  d.ontoggle=()=>{if(!d.open||d.lastChild.childElementCount)return;
  const panel=d.lastChild;present(v,panel);
- if(group.length>1){const history=document.createElement('select');history.setAttribute('aria-label',T('الإصدارات','Versions'));group.forEach((x,i)=>history.add(new Option('#'+(group.length-i)+' · '+x.title+' · '+x.total+T(' مل',' ml'),i)));history.onchange=()=>{panel.dataset.old=+history.value||'';present(group[+history.value],panel)};d.insertBefore(history,panel)}};
+ if(group.length>1){const history=document.createElement('select');history.setAttribute('aria-label',T('الإصدارات','Versions'));group.forEach((x,i)=>history.add(new Option('#'+(group.length-i)+' · '+x.title+' · '+x.total+T(' مل',' ml'),i)));history.onchange=()=>{panel.dataset.old=+history.value||'';panel.dataset.ml='';present(group[+history.value],panel)};d.insertBefore(history,panel)}};
  results.append(d)
  }
  }
@@ -973,6 +988,9 @@ ctx.main.querySelector('#mjSuggest').onclick=()=>{const g=ctx.main.querySelector
    <button type="button">${T('المقادير الأصلية','Original amounts')}</button>
   </form>`;
   ctx.main.querySelector('#recipeShare').before(scale);
+  {const big=weights.reduce((m,w,i)=>w[1]!=='ml'&&w[0]>weights[m][0]?i:m,0),liquid=ctx.main.querySelector('[data-water]')?.value;
+  const cells=[...ctx.main.querySelectorAll('.iceIngredientRow b')];
+  scale.before(amountPicker(base.id+strong,weights.map(([w],i)=>[prepIndex(base.ingredients[i][0][0]),w]),ml,target,n=>weights.forEach(([w,u],i)=>{if(cells[i])cells[i].textContent=(n===target?w:scaled(w,n/target))+(u==='ml'?T(' مل',' ml'):T(' غ',' g'))}),n=>{const seat=document.activeElement;detail(base,strong,n===target?null:{index:big,value:scaled(weights[big][0],n/target)},liquid);if(pourKeep.el.contains(seat))seat.focus({preventScroll:true})}))}
   const form=scale.querySelector('form'),pick=form.querySelector('select'),amount=form.querySelector('input'),preview=form.querySelector('output'),apply=form.querySelector('[type=submit]');
   for(const el of form.querySelectorAll('button,select,input'))el.style.cssText='min-width:0;max-width:100%;padding:8px;border-radius:9px;border:1px solid #846742;min-height:44px;color:#f8deb0;background:#181410;font:inherit;font-size:16px';
   pick.style.flex='1 1 40%';amount.style.width='28%';apply.style.cssText+=';background:#eac789;color:#20160d;flex:1';

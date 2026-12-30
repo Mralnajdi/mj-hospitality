@@ -55,3 +55,29 @@ dialog.mjTaste .tastePage~.tasteStars button,dialog.mjTaste .tastePage~.tasteSta
 #app #sigbook .ucCard .ucFacts{margin-top:16px!important}
 #app #sigbook .sigSaved>select{display:block;width:100%;min-height:46px;margin:0;border-radius:0}
 .mjTaste .mjScore small{display:block;margin-top:6px;font-size:13px;color:#a89a80}
+
+/* Amount: the glass that fills */
+#app .mjPour{display:grid;grid-template-columns:minmax(130px,42%) 1fr;align-items:center;gap:10px;margin:0 0 22px;padding:18px 14px;border:1px solid #c9a86a33;border-radius:26px;background:radial-gradient(75% 60% at 78% 55%,color-mix(in srgb,var(--juice) 15%,transparent),transparent),#110d08;color:#f1e5d2}
+#app .mjPourGlass{touch-action:none;cursor:ns-resize;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;border-radius:20px}
+#app .mjPourGlass svg{display:block;width:100%;max-height:290px;overflow:visible}
+#app .mjPour .w1{animation:mjWave 5s linear infinite}
+#app .mjPour .w2{animation:mjWave 8s linear infinite reverse}
+@keyframes mjWave{from{translate:0}to{translate:80px}}
+#app .mjPour [data-ice] rect{fill:#ffffff40;stroke:#ffffff80;stroke-width:1.2}
+#app .mjPour [data-ice] path{stroke:#ffffffa0;stroke-width:1.6;stroke-linecap:round;fill:none}
+#app .mjPour .tick path{stroke:#fff3d4;stroke-opacity:.5;stroke-width:1.3;stroke-linecap:round}
+#app .mjPour .tick text{font:600 11px Cairo,sans-serif;fill:#fff3d4;fill-opacity:.72;text-anchor:end;direction:ltr}
+#app .mjPourSide{display:grid;justify-items:center;text-align:center;min-width:0}
+#app .mjPourSide small{color:#bba982;font-size:14px}
+#app .mjPourSide strong{font:700 clamp(32px,9.4vw,46px)/1.25 Cairo,sans-serif;color:#fff1d3;font-variant-numeric:tabular-nums;white-space:nowrap}
+#app .mjPourSide>span{color:color-mix(in srgb,var(--juice) 55%,#fff1d3);font-weight:600;font-size:17px}
+#app .mjSeats{display:grid;grid-template-columns:repeat(3,48px);gap:4px 6px;justify-content:center;margin:14px 0 4px}
+#app .mjSeats button{display:grid;place-items:center;width:48px;height:52px;min-height:0;padding:0!important;border:0!important;background:none!important;cursor:pointer}
+#app .mjSeats svg{width:28px;height:38px;overflow:visible}
+#app .mjSeats path{fill:none;stroke:#8d7a58;stroke-width:1.300;stroke-linejoin:round;transition:stroke .3s}
+#app .mjSeats .in{fill:var(--juice);stroke:none;transform-box:fill-box;transform-origin:50% 100%;transform:scaleY(var(--f,0));transition:transform .5s cubic-bezier(.2,.8,.2,1)}
+#app .mjSeats button[aria-pressed=true] path:not(.in){stroke:#f3dba6;stroke-width:1.900}
+#app .mjPour .mjPourOwn{min-height:44px;padding:0 8px!important;border:0!important;background:none!important;color:#bba982!important;font:500 13.5px Cairo,sans-serif!important;text-decoration:underline;text-underline-offset:5px;cursor:pointer}
+@media(min-width:800px){#app .mjPour{grid-template-columns:200px 1fr;padding:24px}}
+@media(prefers-reduced-motion:reduce){#app .mjPour .w1,#app .mjPour .w2{animation:none}}
+#app #sigbook .ucCard [data-total]{color:#f3dba6;font-size:19px;margin-inline-start:4px}
