@@ -184,8 +184,8 @@
     app.dir = ar() ? "rtl" : "ltr";
     langBtn.textContent = ar() ? "EN" : "عربي";
     document.querySelector(".brandCopy").innerHTML = ar()
-      ? 'مجموعة<br><b>الضيافة الخاصة</b><small class="mjRelease" dir="ltr" aria-label="Version 21.8.1">v21.8.1</small>'
-      : 'PRIVATE<br><b>HOSPITALITY COLLECTION</b><small class="mjRelease" dir="ltr" aria-label="Version 21.8.1">v21.8.1</small>';
+      ? 'مجموعة<br><b>الضيافة الخاصة</b><small class="mjRelease" dir="ltr" aria-label="Version 21.9.0">v21.9.0</small>'
+      : 'PRIVATE<br><b>HOSPITALITY COLLECTION</b><small class="mjRelease" dir="ltr" aria-label="Version 21.9.0">v21.9.0</small>';
     const homeLabel = t("Home", "الرئيسية"),
       brandBtn = document.getElementById("brandBtn");
     brandBtn.setAttribute("aria-label", homeLabel);
@@ -213,15 +213,19 @@
       tea: "assets/home-v2/tea-mj.webp",
       sparkling: "assets/home-v2/sparkling-mj-v2.webp",
     };
-    const cards = ["coffee","tea","sparkling"]
-      .map((k, i) => {
-        const c = k==="coffee"?{en:"Coffee",ar:"القهوة",subEn:"Arabic and specialty",subAr:"عربية ومختصة"}:k==="tea"?{en:"Tea",ar:"الشاي",subEn:"Specialty and everyday",subAr:"مختص وعادي"}:C[k],
-          image = homeCategoryImages[k==="coffee"?"arabic":k];
-        return `<article class="categoryCard tiltCard " tabindex="0" role="button" data-go="${k==="sparkling"?"/collection/sparkling":"/"+k}"><img src="${image}" alt="${esc(t(c.en, c.ar))}" loading="eager" decoding="async"><div class="cardGlow" aria-hidden="true"></div><div class="cardCopy"><h3>${esc(t(c.en, c.ar))}</h3><p>${esc(t(c.subEn, c.subAr))}</p></div></article>`;
-      })
-      .join("");
-    const iceCard=`<article class="categoryCard iceHomeCard" tabindex="0" role="button" data-go="/icecream"><img src="assets/ice-category-approved.webp" alt="${esc(t("Ice Cream","الآيسكريم"))}" loading="lazy"><div class="cardCopy"><h3>${esc(t("Ice Cream","الآيسكريم"))}</h3></div></article>`;
-    const juiceCard=`<article class="categoryCard juiceHomeCard" tabindex="0" role="button" data-go="/juice"><img src="version-21/assets/juice-banner-press-v4.webp?rev=21.4.0" alt="${esc(t("Fresh juice with Kuvings AUTO10S","عصائر طازجة بعصارة كوفينغز"))}" loading="lazy"><div class="cardGlow" aria-hidden="true"></div><div class="cardCopy"><div class="eyebrow">KUVINGS AUTO10S</div><h3>${esc(t("The Press","المعصرة"))}</h3><p>${esc(t("Recipes for your machine.","وصفات على مقاس عصارتك."))}</p></div></article>`;
+    /* One shelf per section, built from the catalogue: new kinds add tiles, never page length. */
+    const tile=(go,img,name,sub="",big=false,extra="")=>`<button type="button" class="mjTile${big?" big":""}" data-go="${go}" ${extra}>${img?`<img src="${img}" alt="" loading="lazy" decoding="async">`:`<span class="mjTileIcon">${document.querySelector('.bottomNav [data-go="/tea"] svg')?.outerHTML||""}</span>`}<b>${esc(name)}</b>${sub?`<small>${esc(sub)}</small>`:""}</button>`;
+    const kinds=(k)=>groupProducts(P.filter((p)=>p.cat===k)).sort((a,b)=>b.items.length-a.items.length).map((g)=>tile("/collection/"+k+"/"+slug(g.en),imageFor(g.items[0]),t(g.en,g.ar),t(g.items.length+" kinds",g.items.length===1?"نوع واحد":g.items.length===2?"نوعين":g.items.length+(g.items.length<11?" أنواع":" نوع"))));
+    const pic=(r)=>r.image==="mango-slush-review"?"assets/mango-slush-review.webp":"version-21/assets/ice-"+r.image+".webp";
+    const ices=(window.MJ_ICE_DATA?.recipes||[]).filter((r)=>r.image&&r.devices?.length),presses=window.MJ_JUICE_DATA?.recipes||[];
+    const shelf=(name,tiles)=>`<section class="mjShelf"><h3>${esc(name)}</h3><div>${tiles.join("")}</div></section>`;
+    const shelves=[
+      shelf(t("Coffee","القهوة"),[tile("/collection/arabic",homeCategoryImages.arabic,t("Arabic","عربية"),"",true),tile("/collection/specialty",homeCategoryImages.specialty,t("Specialty","مختصة"),"",true),...kinds("specialty")]),
+      shelf(t("Tea","الشاي"),[tile("/collection/tea",homeCategoryImages.tea,t("Specialty","مختص"),"",true),tile("/collection/tea-daily","",t("Everyday","عادي"),"",true),...kinds("tea")]),
+      shelf(t("Sparkling","الغازية"),[tile("/collection/sparkling",homeCategoryImages.sparkling,t("All sparkling","كل الغازية"),"",true),...kinds("sparkling")]),
+      shelf(t("Ice Cream","الآيسكريم"),[tile("/icecream","assets/ice-category-approved.webp",t("All recipes","كل الوصفات"),"",true),...ices.slice(0,10).map((r)=>tile("/icecream/"+r.id,pic(r),t(r.title[1],r.title[0])))]),
+      shelf(t("The Press","المعصرة"),[tile("/juice","version-21/assets/juice-banner-press-v4.webp",t("All recipes","كل الوصفات"),"",true),tile("/juice","version-21/assets/juice-recipe-mj-green-iced.webp",t("My recipes","وصفاتي"),"",true,"data-mine"),...presses.map((r)=>tile("/juice/"+r.id,"version-21/assets/"+r.imageAsset,t(r.title[1],r.title[0])))]),
+    ].join("");
     const moods = ["morning", "evening", "caffeine", "caffeinefree", "iced"]
       .map((k) => {
         const m = tagMeta[k];
@@ -238,7 +242,7 @@
         ),
         true,
       ) +
-      `<section class="homeMoodBar" aria-label="${esc(t("Discover by mood", "اكتشف حسب المزاج"))}"><div class="eyebrow">${esc(t("Discover by mood", "اكتشف حسب المزاج"))}</div><div class="homeMoodChoices">${moods}</div></section><section class="section" id="catalog"><div class="sectionHead"><div><div class="eyebrow">${esc(t("The collection", "المجموعة"))}</div><h2 class="title">${esc(t("Choose your experience", "اختر تجربتك"))}</h2></div></div><p class="desc">${esc(t("Enter one collection and discover every product without unnecessary steps.", "ادخل المجموعة واكتشف جميع منتجاتها من دون خطوات زائدة."))}</p><div class="categoryGrid">${cards}${iceCard}${juiceCard}</div></section>`;
+      `<section class="homeMoodBar" aria-label="${esc(t("Discover by mood", "اكتشف حسب المزاج"))}"><div class="eyebrow">${esc(t("Discover by mood", "اكتشف حسب المزاج"))}</div><div class="homeMoodChoices">${moods}</div></section><section class="section" id="catalog"><div class="sectionHead"><div><div class="eyebrow">${esc(t("The collection", "المجموعة"))}</div><h2 class="title">${esc(t("Choose your experience", "اختر تجربتك"))}</h2></div></div><div class="mjShelves">${shelves}</div></section>`;
     bindCommon();
   }
   function groupProducts(items) {
@@ -705,14 +709,14 @@
     back.hidden = r === "/";
     document.querySelectorAll(".bottomNav button").forEach((b) => {
       const x = b.dataset.active;
-      b.classList.toggle("active", x === "/" ? r === "/" : FAMILY[x.slice(1)] ? r === x || FAMILY[x.slice(1)].all.some((f) => r === "/collection/" + f[0]) : r.startsWith(x));
+      b.classList.toggle("active", x === "/" ? r === "/" : FAMILY[x.slice(1)] ? r === x || FAMILY[x.slice(1)].all.some((f) => r === "/collection/" + f[0] || r.startsWith("/collection/" + f[0] + "/")) : r.startsWith(x));
     });
     document.documentElement.classList.remove("iceRoute","juiceRoute");
     if (a[0] === "juice") window.MJ_JUICE.render({lang,main,go,categorySwitcher},a[1]);
     else if (a[0] === "icecream") window.MJ_ICE.render({lang,main,go,categorySwitcher},a[1]);
     else if (r === "/") home();
     else if (FAMILY[a[0]] && !a[1]) collection(FAMILY[a[0]].def);
-    else if (a[0] === "collection" && a[1]) collection(a[1]);
+    else if (a[0] === "collection" && a[1]) { collection(a[1]); if (a[2]) setTimeout(() => { const g=groupProducts(P.filter((p)=>p.cat===a[1])).find((x)=>slug(x.en)===a[2]),d=g&&[...main.querySelectorAll("[data-group]")].find((x)=>x.querySelector("h2")?.textContent===t(g.en,g.ar)); if(d){d.open=true;scrollTo({top:d.getBoundingClientRect().top+scrollY-90,behavior:"smooth"});} }, 260); }
     else if (a[0] === "discover" && a[1]) all(a[1]);
     else if (a[0] === "all") all();
     else home();

@@ -444,20 +444,29 @@ document.head.insertAdjacentHTML('beforeend','<style id=mjV40>\n#app .mjBrowseHi
 const TASTE=[['ما ناسبتني','Not for me'],['يبيلها شغل','Needs work'],['زينة','Good'],['حلوة','Lovely'],['كيّفتني','Loved it']];
 function quickTaste(v,extra={}){
  const s=document.createElement('section');s.className='mjQuick';s.style.setProperty('--juice',window.MJ_POUR?MJ_POUR.colourOf(v.items.map(([n,g])=>[prepIndex(n),parseFloat(western(g))])):'#d9b26a');
- let rate=Math.ceil(v.rating||0),over=new Set(v.why?.over||[]),lost=new Set(v.why?.lost||[]),note=v.notes||'',timer=0,own=!!note&&note!==say();
+ let rate=Math.round((v.rating||0)*2)/2,over=new Set(v.why?.over||[]),lost=new Set(v.why?.lost||[]),note=v.notes||'',timer=0,own=!!note&&note!==say();
  const name=n=>prepNames[prepIndex(n)]?L(prepNames[prepIndex(n)]):n,and=a=>a.length<2?a.join(''):a.slice(0,-1).join(T('، ',', '))+T(' و',' and ')+a.at(-1);
  const the=n=>ar()&&!/ال|عشبة/.test(n)?'ال'+n.split(' ')[0]:n;
- function say(){const o=[...over].map(n=>the(name(n))),l=[...lost].map(n=>the(name(n)));if(!rate)return'';let t=L(TASTE[rate-1]),b=[];if(o.length)b.push(and(o)+T(o.length>1?' طغوا على الباقي':' طغى على الباقي',' took over'));if(l.length)b.push(and(l)+T(l.length>1?' ما بانوا':' ما بان',' got lost'));return t+(b.length?T('، ',': ')+b.join(T('، و',', ')):'')}
- const glass=i=>'<svg viewBox="0 0 24 32" aria-hidden="true"><path class="in" d="M5.4 5h13.200L17 27.500H7z" style="transform:scaleY('+[.14,.34,.55,.78,1][i]+')"/><path d="M4 3h16l-1.900 25a1.500 1.500 0 0 1-1.500 1.400H7.400A1.500 1.500 0 0 1 5.900 28z"/></svg>';
+ function say(){const o=[...over].map(n=>the(name(n))),l=[...lost].map(n=>the(name(n)));if(!rate)return'';let t=L(TASTE[Math.ceil(rate)-1]),b=[];if(o.length)b.push(and(o)+T(o.length>1?' طغوا على الباقي':' طغى على الباقي',' took over'));if(l.length)b.push(and(l)+T(l.length>1?' ما بانوا':' ما بان',' got lost'));return t+(b.length?T('، ',': ')+b.join(T('، و',', ')):'')}
  async function save(){const saved={...v,...extra,rating:rate,why:{over:[...over],lost:[...lost]},notes:note,date:Date.now(),answers:v.answers||[],actual:v.actual||0};if(!saved.id)saved.id=v.id=uniqueID();if(!v.steps?.length)saved.steps=v.steps||[];try{await versions([saved]);Object.assign(v,{rating:rate,why:saved.why,notes:note});s.dataset.saved='1';setTimeout(()=>delete s.dataset.saved,1400)}catch{s.querySelector('output').textContent=T('ما انحفظ، جرّب مرة ثانية','Not saved, try again')}}
  const later=()=>{clearTimeout(timer);timer=setTimeout(save,350)};
- s.innerHTML='<div class="mjQuickRow"><b>'+T('عجبتك؟','Liked it?')+'</b><div role="group" aria-label="'+T('التقييم','Rating')+'">'+TASTE.map((w,i)=>'<button type="button" data-r="'+(i+1)+'" aria-label="'+L(w)+'">'+glass(i)+'</button>').join('')+'</div></div><output aria-live="polite"></output><div class="mjWhy"><div><p></p><div class="mjWhyList">'+v.items.map(([n])=>'<button type="button" data-n="'+esc(n)+'">'+fruit(n)+'<span>'+esc(name(n))+'</span></button>').join('')+'</div></div></div>';
+ s.innerHTML='<div class="mjQuickRow"><b>'+T('عجبتك؟','Liked it?')+'</b><div class="mjStarDrag" role="slider" tabindex="0" aria-label="'+T('التقييم','Rating')+'" aria-valuemin="0" aria-valuemax="5">'+Array.from({length:5},(_,i)=>'<i>'+STAR+'<b>'+STAR+'</b></i>').join('')+'</div></div><output aria-live="polite"></output><div class="mjWhy"><div><p></p><div class="mjWhyList">'+v.items.map(([n])=>'<button type="button" data-n="'+esc(n)+'">'+fruit(n)+'<span>'+esc(name(n))+'</span></button>').join('')+'</div></div></div>';
  const out=s.querySelector('output'),why=s.querySelector('.mjWhy');let ask='over',open=false;
- function paint(){s.classList.toggle('rated',!!rate);s.querySelectorAll('[data-r]').forEach(b=>{b.setAttribute('aria-pressed',String(+b.dataset.r===rate))});if(!own)note=say();out.textContent=note;why.classList.toggle('open',open&&!!rate);
+ const drag=s.querySelector('.mjStarDrag'),cells=[...drag.children];let held=false,was=rate;
+ function fill(v){cells.forEach((c,i)=>{const f=Math.max(0,Math.min(1,v-i));c.lastChild.style.width=f*100+'%';c.classList.toggle('full',f===1)});drag.setAttribute('aria-valuenow',v);drag.setAttribute('aria-valuetext',v?T(v+' من 5','' +v+' out of 5'):T('بدون تقييم','Not rated'))}
+ const at=e=>{const b=drag.getBoundingClientRect(),q=(ar()?b.right-e.clientX:e.clientX-b.left)/b.width*5;return Math.max(.5,Math.min(5,Math.ceil(q*2)/2))};
+ const live=v=>{if(v===rate)return;rate=v;own=false;fill(v);s.classList.add('rated');note=say();out.textContent=note};
+ const end=()=>{ask='over';open=true;paint();later()};
+ drag.onpointerdown=e=>{if(!e.isPrimary)return;held=true;s.classList.add('held');drag.setPointerCapture?.(e.pointerId);live(at(e))};
+ drag.onpointermove=e=>{if(held)live(at(e))};
+ drag.onpointerup=()=>{if(held){held=false;s.classList.remove('held');end()}};
+ drag.onpointercancel=()=>{if(held){held=false;s.classList.remove('held');paint();later()}};
+ drag.onkeydown=e=>{const d={ArrowUp:.5,ArrowDown:-.5,ArrowLeft:ar()?.5:-.5,ArrowRight:ar()?-.5:.5}[e.key];if(d){e.preventDefault();live(Math.max(.5,Math.min(5,rate+d)));end()}};
+ function paint(){s.classList.toggle('rated',!!rate);fill(rate);if(!own)note=say();out.textContent=note;why.classList.toggle('open',open&&!!rate);
   why.querySelector('p').textContent=ask==='over'?T('شنو طغى على الباقي؟','What took over?'):T('وشنو ما بان؟','What got lost?');
   s.querySelectorAll('[data-n]').forEach(b=>{const n=b.dataset.n;b.setAttribute('aria-pressed',String((ask==='over'?over:lost).has(n)));b.hidden=ask==='lost'&&over.has(n)});step.textContent=ask==='over'?(over.size?T('التالي','Next'):T('ولا شي','Nothing')):T('تم','Done')}
  const step=document.createElement('button');step.type='button';step.className='mjWhyNext';why.firstChild.append(step);
- s.onclick=e=>{const b=e.target.closest('button');if(!b)return;if(b.dataset.r){rate=+b.dataset.r;own=false;ask='over';open=true;later()}else if(b.dataset.n){const set=ask==='over'?over:lost,n=b.dataset.n;set.has(n)?set.delete(n):set.add(n);if(ask==='over')lost.delete(n);own=false;later()}else if(ask==='over'){ask='lost';why.classList.remove('turn');void why.offsetWidth;why.classList.add('turn')}else open=false;paint();if(b===step||b.dataset.n||b.dataset.r)later()};
+ s.onclick=e=>{const b=e.target.closest('button');if(!b)return;if(b.dataset.n){const set=ask==='over'?over:lost,n=b.dataset.n;set.has(n)?set.delete(n):set.add(n);if(ask==='over')lost.delete(n);own=false;later()}else if(ask==='over'){ask='lost';why.classList.remove('turn');void why.offsetWidth;why.classList.add('turn')}else open=false;paint();if(b===step||b.dataset.n)later()};
  out.onclick=()=>{if(!rate||out.querySelector('textarea'))return;const a=document.createElement('textarea');a.maxLength=180;a.value=note;a.setAttribute('aria-label',T('رايك بكلامك','In your words'));out.replaceChildren(a);a.focus();a.onblur=()=>{note=a.value.trim();own=!!note;paint();save()}};
  paint();return s
 }

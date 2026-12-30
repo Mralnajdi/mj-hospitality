@@ -118,17 +118,28 @@ dialog.mjTaste .tastePage~.tasteStars button,dialog.mjTaste .tastePage~.tasteSta
 #app .mjWhyList button[aria-pressed=true]{border-color:var(--juice)!important;background:color-mix(in srgb,var(--juice) 26%,transparent)!important;color:#fff!important;transform:scale(1.04)}
 #app .mjWhyNext{min-height:44px;margin-top:6px;padding:0 4px!important;border:0!important;background:none!important;color:#f3dba6!important;font:700 15px Cairo,sans-serif!important;cursor:pointer}
 
-/* Banner: the section, then a recipe worth trying */
+/* Banner: half picture, half poster. Words never touch the picture. */
 #app #main .hero{overflow:hidden}
-.mjSug{position:absolute;inset:0;z-index:4;opacity:0;visibility:hidden;cursor:pointer;transition:opacity 1s,visibility 1s}
-.onSug .mjSug{opacity:1;visibility:visible}
-#app #main .mjSug img{position:absolute;inset:0;width:100%!important;height:100%!important;object-fit:cover!important;object-position:50% 50%!important;transform:scale(1.02)}
-.onSug .mjSug img{animation:mjDrift 9s ease-out both}
-@keyframes mjDrift{from{transform:scale(1.12)}to{transform:scale(1.02)}}
+#app #main .hero:not(.x){min-height:264px}
+#app #main .mjAd{position:absolute;inset:0;z-index:4;display:grid;grid-template-columns:minmax(0,47%) minmax(0,53%);background:#0d0a07;cursor:pointer;visibility:hidden;clip-path:inset(0 0 0 100%);transition:clip-path .9s cubic-bezier(.65,0,.15,1),visibility .9s}
+[dir=ltr] #main .mjAd{clip-path:inset(0 100% 0 0)}
+#app #main .mjAd.on{visibility:visible;clip-path:inset(0);z-index:5}
+#app .mjAdText{display:flex;flex-direction:column;align-items:flex-start;justify-content:center;gap:4px;min-width:0;padding:14px 18px 26px;background:radial-gradient(120% 90% at 100% 0,color-mix(in srgb,var(--c) 62%,#0d0a07),#0d0a07 78%);color:#fff4dd;text-align:start}
+#app .mjAdText small{color:#f3dba6;font:600 13px/1.5 Cairo,sans-serif}
+#app .mjAdText strong{font:800 clamp(23px,6.8vw,50px)/1.28 Cairo,sans-serif;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+#app .mjAdText p{margin:0;color:#e2d2b3;font:500 clamp(12.5px,3.5vw,17px)/1.55 Cairo,sans-serif;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+#app #main .mjAdText button{min-height:42px;margin-top:8px;padding:0 22px;border:0;border-radius:99px;background:linear-gradient(150deg,#f3dba6,#cda258);color:#1b1308;font:700 15px Cairo,sans-serif;cursor:pointer}
+#app .mjAdPic{position:relative;overflow:hidden;border-inline-start:2px solid #d9b26a}
+#app #main .mjAdPic img{position:absolute;inset:0;width:100%!important;height:100%!important;object-fit:cover!important;object-position:50% 50%!important;transform:scale(1.02)}
+#app .mjAd.on .mjAdPic img{animation:mjDrift 7s ease-out both}
+@keyframes mjDrift{from{transform:scale(1.16)}to{transform:scale(1.02)}}
+#app .mjAd.on .mjAdText>*{animation:mjArrive .7s cubic-bezier(.2,.8,.2,1) both}
+#app .mjAd.on .mjAdText>:nth-child(1){animation-delay:.35s}#app .mjAd.on .mjAdText>:nth-child(2){animation-delay:.43s}#app .mjAd.on .mjAdText>:nth-child(3){animation-delay:.51s}#app .mjAd.on .mjAdText>:nth-child(4){animation-delay:.6s}
+@media(min-width:800px){#app .mjAdText{padding:30px 6vw 40px;gap:10px}}
 #app #main .mjDots{position:absolute;z-index:6;top:auto;bottom:4px;left:50%;transform:translateX(-50%);display:flex;gap:0}
-#app #main .mjDots button{width:34px;height:24px;padding:0;border:0;background:none;cursor:pointer}
+#app #main .mjDots button{width:24px;height:24px;padding:0;border:0;background:none;cursor:pointer}
 #app #main .mjDots button:before{content:"";display:block;width:8px;height:4px;margin:auto;border-radius:4px;background:#ffffff70;transition:width .5s,background .5s}
-#app #main .mjDots button[aria-current=true]:before{width:26px;background:#f3dba6}
+#app #main .mjDots button[aria-current=true]:before{width:20px;background:#f3dba6}
 .onSug .heroCopy,.onSug .heroExplore,.onSug .shade{opacity:0!important;transition:opacity .5s}
 #app .mjKept{display:flex;gap:10px;overflow-x:auto;scrollbar-width:none;padding:12px 16px 4px;max-width:1100px;margin:auto}
 #app .mjKept button{flex:none;display:flex;align-items:center;gap:10px;min-height:64px;padding:6px 8px 6px 18px;border:1px solid #c9a86a40;border-radius:18px;background:#14100b;color:#fff1d3;font:700 16px/1.35 Cairo,sans-serif;text-align:start;cursor:pointer}
@@ -169,11 +180,6 @@ html body #app nav.bottomNav button.active>span{view-transition-name:mjdock}
 ::view-transition-old(root),::view-transition-new(root){animation-duration:.3s}
 @media(prefers-reduced-motion:reduce){.mjIn,.mjSug *,#app .mjQuick *,#app .sigSaved[open] .mjPersonalDetail>*,dialog.mjTry[open]{animation:none!important}}
 
-/* Suggested recipe: words sit under the picture, never on it */
-#app #main .mjTryBar{display:flex;align-items:center;justify-content:space-between;gap:14px;width:calc(100% - 32px);max-width:1068px;min-height:62px;margin:12px auto;padding:8px 18px;border:1px solid #c9a86a40;border-radius:18px;background:#14100b;color:#fff1d3;text-align:start;font-family:Cairo,sans-serif;cursor:pointer}
-#app .mjTryBar small{display:block;color:#bba982;font-size:12.5px}
-#app .mjTryBar b{font-size:18px;line-height:1.4}
-#app .mjTryBar i{flex:none;padding:8px 20px;border-radius:99px;background:linear-gradient(150deg,#f3dba6,#cda258);color:#1b1308;font:700 15px Cairo,sans-serif}
 /* Branches of coffee and tea */
 #app #main .mjBranch{display:grid;grid-template-columns:1fr 1fr;gap:4px;width:calc(100% - 32px);max-width:520px;margin:12px auto 0;padding:4px;border:1px solid #c9a86a40;border-radius:16px;background:#14100b}
 #app #main .mjBranch button{min-height:48px;border:0;border-radius:12px;background:none;color:#c7b594;font:600 16px Cairo,sans-serif;cursor:pointer}
@@ -185,3 +191,37 @@ html body #app nav.bottomNav button.active>span{view-transition-name:mjdock}
 .mjFan svg{width:50px;height:50px;color:#d9b26a}
 #app #main .mjSoon{padding:44px 24px;text-align:center;color:#c7b594;font-size:16px}
 @media(prefers-reduced-motion:reduce){.mjFan{animation:none}}
+
+/* Home shelves */
+#app #main .mjShelves{display:grid;gap:26px;margin-top:18px}
+#app .mjShelf{min-width:0}
+#app .mjShelf h3{margin:0 0 10px;font:700 21px/1.4 Cairo,sans-serif;color:#f6e7c8}
+#app .mjShelf>div{display:flex;align-items:flex-start;gap:12px;overflow-x:auto;scroll-snap-type:x proximity;scrollbar-width:none;margin-inline:-18px;padding:2px 18px 6px;scroll-padding-inline:18px;overscroll-behavior-x:contain}
+#app .mjShelf>div::-webkit-scrollbar{display:none}
+#app #main .mjTile{flex:none;width:112px;padding:0;border:0;background:none;color:#e6d7b8;text-align:center;scroll-snap-align:start;cursor:pointer;font-family:Cairo,sans-serif;transition:transform .35s cubic-bezier(.2,1.4,.3,1)}
+#app #main .mjTile.big{width:152px}
+#app .mjTile:active{transform:scale(.95)}
+#app #main .mjTile :is(img,.mjTileIcon){display:grid;place-items:center;width:100%;height:104px;object-fit:cover;border-radius:20px;border:1px solid #c9a86a2e;background:#14100b}
+#app #main .mjTile.big :is(img,.mjTileIcon){border-color:#c9a86a80}
+#app .mjTileIcon svg{width:44px;height:44px;color:#d9b26a}
+#app .mjTile b{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;margin-top:7px;font-size:14px;font-weight:600;line-height:1.45}
+#app .mjTile.big b{font-size:16px;font-weight:700;color:#f6dfae}
+#app .mjTile small{display:block;color:#a89a80;font-size:12px}
+@media(min-width:800px){#app #main .mjTile{width:150px}#app #main .mjTile.big{width:230px}#app #main .mjTile :is(img,.mjTileIcon){height:150px}}
+/* Stars that fill under the finger */
+#app .mjStarDrag{display:flex;touch-action:pan-y;cursor:pointer;user-select:none;-webkit-user-select:none;padding:6px 0}
+#app .mjStarDrag i{position:relative;display:block;width:42px;height:40px;padding:2px 3px;transition:transform .3s cubic-bezier(.2,1.7,.3,1)}
+#app .mjStarDrag svg{display:block;width:36px;height:36px;fill:#c9a86a12;stroke:#c9a86a90;stroke-width:1;stroke-linejoin:round}
+#app .mjStarDrag b{position:absolute;inset-block:2px;inset-inline-start:3px;width:0;max-width:36px;overflow:hidden;transition:width .28s cubic-bezier(.2,.8,.2,1)}
+#app .mjStarDrag b svg{fill:#f2c86f;stroke:#ffe9b8}
+#app .mjStarDrag i.full{transform:scale(1.07)}
+#app .mjQuick.held .mjStarDrag b{transition-duration:.09s;filter:drop-shadow(0 0 7px #f0c77c99)}
+#app .mjQuick.held .mjStarDrag i.full{transform:scale(1.18) translateY(-3px)}
+@media(max-width:380px){#app .mjStarDrag i{width:37px}#app .mjStarDrag svg{width:32px;height:32px}}
+
+/* One menu for the whole site: always in reach, never repeated */
+html body #app #main .categorySwitcher{display:none!important}
+#app #main .mjBranch{margin-top:14px}
+@media(min-width:800px){html body #app nav.bottomNav{inset:auto 0 16px 0!important;width:min(680px,calc(100% - 40px))!important;margin:auto!important;border:1px solid #c9a86a4d!important;border-radius:26px!important;padding:8px!important;box-shadow:0 18px 50px #000c}.mjFan{bottom:104px}html body #app{padding-bottom:110px!important}}
+.mjTry .mjWatch{width:100%;min-height:54px;margin-top:16px;border:1px solid #c9a86a66;border-radius:16px;background:#1a130b;color:#f3dba6;font:700 16px Cairo,sans-serif;cursor:pointer}
+.mjTry .mjFilm{display:block;width:100%;aspect-ratio:16/9;margin-top:16px;border:0;border-radius:16px;background:#000}
