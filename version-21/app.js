@@ -184,8 +184,8 @@
     app.dir = ar() ? "rtl" : "ltr";
     langBtn.textContent = ar() ? "EN" : "عربي";
     document.querySelector(".brandCopy").innerHTML = ar()
-      ? 'مجموعة<br><b>الضيافة الخاصة</b><small class="mjRelease" dir="ltr" aria-label="Version 21.9.1">v21.9.1</small>'
-      : 'PRIVATE<br><b>HOSPITALITY COLLECTION</b><small class="mjRelease" dir="ltr" aria-label="Version 21.9.1">v21.9.1</small>';
+      ? 'مجموعة<br><b>الضيافة الخاصة</b><small class="mjRelease" dir="ltr" aria-label="Version 21.10.0">v21.10.0</small>'
+      : 'PRIVATE<br><b>HOSPITALITY COLLECTION</b><small class="mjRelease" dir="ltr" aria-label="Version 21.10.0">v21.10.0</small>';
     const homeLabel = t("Home", "الرئيسية"),
       brandBtn = document.getElementById("brandBtn");
     brandBtn.setAttribute("aria-label", homeLabel);
@@ -220,8 +220,8 @@
     const ices=(window.MJ_ICE_DATA?.recipes||[]).filter((r)=>r.image&&r.devices?.length),presses=window.MJ_JUICE_DATA?.recipes||[];
     const shelf=(name,tiles)=>`<section class="mjShelf"><h3>${esc(name)}</h3><div>${tiles.join("")}</div></section>`;
     const shelves=[
-      shelf(t("Coffee","القهوة"),[tile("/collection/arabic","version-21/assets/mj-zill-set.webp",t("Arabic","عربية"),"",true),tile("/collection/specialty","version-21/assets/mj-specialty-set.webp",t("Specialty","مختصة"),"",true),...kinds("specialty")]),
-      shelf(t("Tea","الشاي"),[tile("/collection/tea",homeCategoryImages.tea,t("Specialty","مختص"),"",true),tile("/collection/tea-daily","version-21/assets/mj-marahib-set.webp",t("Everyday","عادي"),"",true),...kinds("tea")]),
+      shelf(t("Coffee","القهوة"),[tile("/collection/arabic","version-21/assets/mj-zill-set.webp",t("Arabic","عربية"),"",true),tile("/collection/specialty","version-21/assets/mj-corner.webp",t("Specialty","مختصة"),"",true),...kinds("specialty")]),
+      shelf(t("Tea","الشاي"),[tile("/collection/tea",homeCategoryImages.tea,t("Specialty","مختص"),"",true),tile("/collection/tea-daily","version-21/assets/mj-marahib-only.webp",t("Everyday","عادي"),"",true),...kinds("tea")]),
       shelf(t("Sparkling","الغازية"),[tile("/collection/sparkling",homeCategoryImages.sparkling,t("All sparkling","كل الغازية"),"",true),...kinds("sparkling")]),
       shelf(t("Ice Cream","الآيسكريم"),[tile("/icecream","assets/ice-category-approved.webp",t("All recipes","كل الوصفات"),"",true),...ices.slice(0,10).map((r)=>tile("/icecream/"+r.id,pic(r),t(r.title[1],r.title[0])))]),
       shelf(t("The Press","المعصرة"),[tile("/juice","version-21/assets/juice-banner-press-v4.webp",t("All recipes","كل الوصفات"),"",true),tile("/juice","version-21/assets/juice-recipe-mj-green-iced.webp",t("My recipes","وصفاتي"),"",true,"data-mine"),...presses.map((r)=>tile("/juice/"+r.id,"version-21/assets/"+r.imageAsset,t(r.title[1],r.title[0])))]),
@@ -303,7 +303,7 @@
 
   function collection(k, preFilter) {
     if (k === "tea-daily") {
-      main.innerHTML = hero("tea", t("Everyday tea", "الشاي العادي"), t("Marahib hospitality", "ضيافة مراحب")) + categorySwitcher(k) + `<img class="mjSoonPic" src="version-21/assets/mj-marahib-set.webp" alt=""><p class="mjSoon">${esc(t("Marahib teas will appear here.", "أنواع شاي ضيافة مراحب تنضاف هني."))}</p>`;
+      main.innerHTML = hero("tea", t("Everyday tea", "الشاي العادي"), t("Marahib hospitality", "ضيافة مراحب")) + categorySwitcher(k) + `<img class="mjSoonPic" src="version-21/assets/mj-marahib-only.webp" alt=""><p class="mjSoon">${esc(t("Marahib teas will appear here.", "أنواع شاي ضيافة مراحب تنضاف هني."))}</p>`;
       return bindCommon();
     }
     const c = C[k];
