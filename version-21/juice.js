@@ -501,11 +501,10 @@ function setupShelf(){
  const v=group[0],d=document.createElement('details');d.className='sigSaved';d.dataset.family=v.family;
  const rows=v.items.map(([n,g])=>[prepNames[prepIndex(n)]?L(prepNames[prepIndex(n)]):n,western(g).replace(/(غ|g)$/i,T('غ','g')).replace(/(مل|ml)$/i,T('مل','ml')),prepIndex(n)]);
  d.innerHTML='<summary class="mjPersonalCard"><div class="iceCard ucCard"><div class="productImage ucRecipeImage"><img src="'+posterFor(v)+'" alt="" loading="lazy" width="1448" height="1086"></div><div class="productBody"><p class="ucMaker">'+esc(v.category||T('خلطاتي','My blends'))+'</p><h3 class="ucTitle">'+esc(western(v.title))+'</h3><small>'+T('قبل العصر · الناتج ','Before pressing · yields ')+'<b data-total>'+western(v.total)+T(' مل',' ml')+'</b></small><div data-rows>'+rows.map(([n,g,i])=>'<div'+(i===60?' data-card-dose':'')+'>'+row(n,g)+'</div>').join('')+(v.water?row(liquidName(v.fluid),v.water+T(' مل',' ml')):'')+'</div><div class="ucFacts">'+flavourTags(v).map(x=>'<span>'+esc(x)+'</span>').join('')+'</div><div class="ucFooter"><span class="ucDetails">'+T('المكونات والتحضير','Ingredients & method')+'</span><span class="ucRecipeStock">'+(group.length>1?group.length+T(' إصدارات',' versions'):v.items.length+T(' مكونات',' ingredients'))+'</span></div></div></div></summary><div class="mjPersonalDetail"></div>';
- d.querySelector('.mjPersonalCard').after(quickTaste(v));
  d.ontoggle=()=>{if(!d.open||d.lastChild.childElementCount)return;
  const panel=d.lastChild;present(v,panel);
  if(group.length>1){const history=document.createElement('select');history.setAttribute('aria-label',T('الإصدارات','Versions'));group.forEach((x,i)=>history.add(new Option('#'+(group.length-i)+' · '+x.title+' · '+x.total+T(' مل',' ml'),i)));history.onchange=()=>{panel.dataset.old=+history.value||'';panel.dataset.ml='';present(group[+history.value],panel)};d.insertBefore(history,panel)}};
- results.append(d)
+ const w=document.createElement('div');w.className='mjSavedCard';w.append(d,quickTaste(v));results.append(w)
  }
  }
  async function refresh(){

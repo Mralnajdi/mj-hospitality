@@ -170,10 +170,13 @@
     const m = tagMeta[k];
     return `<button class="moodTag ${filter ? "filterTag" : ""}" type="button" data-tag="${k}" aria-label="${esc(t(m.en, m.ar))}" title="${esc(t(m.en, m.ar))}"><span aria-hidden="true">${icon(m.icon)}</span><b>${esc(t(m.en, m.ar))}</b></button>`;
   }
+  /* Five sections. Coffee and tea each hold two branches. */
+  const FAMILY={coffee:{def:"arabic",all:[["arabic","Arabic","عربية"],["specialty","Specialty","مختصة"]]},tea:{def:"tea",all:[["tea","Specialty","مختص"],["tea-daily","Everyday","عادي"]]}};
+  const familyOf=(k)=>Object.keys(FAMILY).find((f)=>FAMILY[f].all.some((b)=>b[0]===k))||k;
   function categorySwitcher(active) {
-    const short={arabic:t("Arabic","عربية"),specialty:t("Specialty","مختصة"),tea:t("Tea","شاي"),sparkling:t("Sparkling","غازية")};
-    const items=[...order.map((k)=>[k,"/collection/"+k,short[k]||t(C[k].en,C[k].ar)]),["icecream","/icecream",t("Ice Cream","آيسكريم")],["juice","/juice",t("Juice","المعصرة")]];
-    return `<nav class="categorySwitcher" aria-label="${esc(t("Collections", "الأقسام"))}">${items.map(([k,go,label])=>`<button type="button" class="${k===active?"active":""}" ${k===active?'aria-current="page" ':""}data-go="${go}"><span>${esc(label)}</span></button>`).join("")}</nav>`;
+    const on=familyOf(active),items=[["coffee","/coffee",t("Coffee","قهوة")],["tea","/tea",t("Tea","شاي")],["sparkling","/collection/sparkling",t("Sparkling","غازية")],["icecream","/icecream",t("Ice Cream","آيسكريم")],["juice","/juice",t("Juice","المعصرة")]];
+    const branch=FAMILY[on]?`<div class="mjBranch" role="group" aria-label="${esc(t("Branches","الفروع"))}">${FAMILY[on].all.map(([k,e,a])=>`<button type="button" data-go="/collection/${k}" aria-pressed="${k===active}">${esc(t(e,a))}</button>`).join("")}</div>`:"";
+    return `<nav class="categorySwitcher" aria-label="${esc(t("Collections", "الأقسام"))}">${items.map(([k,go,label])=>`<button type="button" class="${k===on?"active":""}" ${k===on?'aria-current="page" ':""}data-go="${go}"><span>${esc(label)}</span></button>`).join("")}</nav>${branch}`;
   }
   function setText() {
     document.documentElement.lang = lang;
@@ -181,16 +184,15 @@
     app.dir = ar() ? "rtl" : "ltr";
     langBtn.textContent = ar() ? "EN" : "عربي";
     document.querySelector(".brandCopy").innerHTML = ar()
-      ? 'مجموعة<br><b>الضيافة الخاصة</b><small class="mjRelease" dir="ltr" aria-label="Version 21.7.0">v21.7.0</small>'
-      : 'PRIVATE<br><b>HOSPITALITY COLLECTION</b><small class="mjRelease" dir="ltr" aria-label="Version 21.7.0">v21.7.0</small>';
+      ? 'مجموعة<br><b>الضيافة الخاصة</b><small class="mjRelease" dir="ltr" aria-label="Version 21.8.1">v21.8.1</small>'
+      : 'PRIVATE<br><b>HOSPITALITY COLLECTION</b><small class="mjRelease" dir="ltr" aria-label="Version 21.8.1">v21.8.1</small>';
     const homeLabel = t("Home", "الرئيسية"),
       brandBtn = document.getElementById("brandBtn");
     brandBtn.setAttribute("aria-label", homeLabel);
     brandBtn.title = homeLabel;
     const map = {
       home: ["Home", "الرئيسية"],
-      arabic: ["Arabic", "عربية"],
-      coffee: ["Specialty", "مختصة"],
+      coffee: ["Coffee", "قهوة"],
       tea: ["Tea", "شاي"],
       spark: ["Sparkling", "غازية"],
       ice: ["Ice Cream", "آيسكريم"],
@@ -211,11 +213,11 @@
       tea: "assets/home-v2/tea-mj.webp",
       sparkling: "assets/home-v2/sparkling-mj-v2.webp",
     };
-    const cards = order
+    const cards = ["coffee","tea","sparkling"]
       .map((k, i) => {
-        const c = C[k],
-          image = homeCategoryImages[k];
-        return `<article class="categoryCard tiltCard " tabindex="0" role="button" data-go="/collection/${k}"><img src="${image}" alt="${esc(t(c.en, c.ar))}" loading="eager" decoding="async"><div class="cardGlow" aria-hidden="true"></div><div class="cardCopy"><h3>${esc(t(c.en, c.ar))}</h3><p>${esc(t(c.subEn, c.subAr))}</p></div></article>`;
+        const c = k==="coffee"?{en:"Coffee",ar:"القهوة",subEn:"Arabic and specialty",subAr:"عربية ومختصة"}:k==="tea"?{en:"Tea",ar:"الشاي",subEn:"Specialty and everyday",subAr:"مختص وعادي"}:C[k],
+          image = homeCategoryImages[k==="coffee"?"arabic":k];
+        return `<article class="categoryCard tiltCard " tabindex="0" role="button" data-go="${k==="sparkling"?"/collection/sparkling":"/"+k}"><img src="${image}" alt="${esc(t(c.en, c.ar))}" loading="eager" decoding="async"><div class="cardGlow" aria-hidden="true"></div><div class="cardCopy"><h3>${esc(t(c.en, c.ar))}</h3><p>${esc(t(c.subEn, c.subAr))}</p></div></article>`;
       })
       .join("");
     const iceCard=`<article class="categoryCard iceHomeCard" tabindex="0" role="button" data-go="/icecream"><img src="assets/ice-category-approved.webp" alt="${esc(t("Ice Cream","الآيسكريم"))}" loading="lazy"><div class="cardCopy"><h3>${esc(t("Ice Cream","الآيسكريم"))}</h3></div></article>`;
@@ -296,6 +298,10 @@
   }
 
   function collection(k, preFilter) {
+    if (k === "tea-daily") {
+      main.innerHTML = hero("tea", t("Everyday tea", "الشاي العادي"), t("Marahib hospitality", "ضيافة مراحب")) + categorySwitcher(k) + `<p class="mjSoon">${esc(t("Marahib teas will appear here.", "أنواع شاي ضيافة مراحب تنضاف هني."))}</p>`;
+      return bindCommon();
+    }
     const c = C[k];
     if (!c) return home();
     const items = P.filter((p) => p.cat === k),
@@ -699,12 +705,13 @@
     back.hidden = r === "/";
     document.querySelectorAll(".bottomNav button").forEach((b) => {
       const x = b.dataset.active;
-      b.classList.toggle("active", x === "/" ? r === "/" : r.startsWith(x));
+      b.classList.toggle("active", x === "/" ? r === "/" : FAMILY[x.slice(1)] ? r === x || FAMILY[x.slice(1)].all.some((f) => r === "/collection/" + f[0]) : r.startsWith(x));
     });
     document.documentElement.classList.remove("iceRoute","juiceRoute");
     if (a[0] === "juice") window.MJ_JUICE.render({lang,main,go,categorySwitcher},a[1]);
     else if (a[0] === "icecream") window.MJ_ICE.render({lang,main,go,categorySwitcher},a[1]);
     else if (r === "/") home();
+    else if (FAMILY[a[0]] && !a[1]) collection(FAMILY[a[0]].def);
     else if (a[0] === "collection" && a[1]) collection(a[1]);
     else if (a[0] === "discover" && a[1]) all(a[1]);
     else if (a[0] === "all") all();
