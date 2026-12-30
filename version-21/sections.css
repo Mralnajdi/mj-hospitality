@@ -223,5 +223,12 @@ html body #app nav.bottomNav button.active>span{view-transition-name:mjdock}
 html body #app #main .categorySwitcher{display:none!important}
 #app #main .mjBranch{margin-top:14px}
 @media(min-width:800px){html body #app nav.bottomNav{inset:auto 0 16px 0!important;width:min(680px,calc(100% - 40px))!important;margin:auto!important;border:1px solid #c9a86a4d!important;border-radius:26px!important;padding:8px!important;box-shadow:0 18px 50px #000c}.mjFan{bottom:104px}html body #app{padding-bottom:110px!important}}
-.mjTry .mjWatch{width:100%;min-height:54px;margin-top:16px;border:1px solid #c9a86a66;border-radius:16px;background:#1a130b;color:#f3dba6;font:700 16px Cairo,sans-serif;cursor:pointer}
-.mjTry .mjFilm{display:block;width:100%;aspect-ratio:16/9;margin-top:16px;border:0;border-radius:16px;background:#000}
+/* The numbers of a recipe, and its champion */
+.mjFacts{display:flex!important;flex-wrap:wrap;gap:4px 0;margin:4px 0 2px!important;padding:0!important;list-style:none}
+.mjFacts li{display:block!important;padding:0 9px!important;border:0!important;border-inline-start:1px solid #d9b26a80!important;color:#f3dba6;font:700 14px/1.4 Cairo,sans-serif}
+.mjFacts li:first-child{padding-inline-start:0!important;border:0!important}
+.mjTry .mjFacts{margin:10px 0 14px!important}.mjTry .mjFacts li{font-size:20px;padding:0 16px!important}.mjTry .mjFacts li:first-child{padding-inline-start:0!important}
+.mjChampion{display:flex;align-items:center;gap:14px;margin:0 0 12px;padding:10px;border:1px solid #c9a86a40;border-radius:18px;background:#17110a;text-decoration:none}
+.mjChampion img{flex:none;width:84px;height:84px;border-radius:14px;object-fit:cover}
+.mjChampion b{display:block;color:#fff1d3;font-size:17px;line-height:1.5}.mjChampion small{display:block;color:#bba982;line-height:1.55}
+.mjSoonPic{display:block;width:calc(100% - 32px);max-width:620px;margin:18px auto 0;border-radius:22px;border:1px solid #c9a86a40}
