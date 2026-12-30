@@ -89,7 +89,8 @@ function installBrief(mix,{getPantry,apply}){
 function fruit(n){
  const i=prepIndex(n);
  if(i===50)return fruit(T('تفاح أخضر','Green apple'));if(i===56)return fruit(T('كيوي','Kiwi'));if(i===55)return fruit(T('ملفوف أبيض','White cabbage'));if(i===58||i===59)return '<b aria-hidden="true" class="mjFruit mjSpiceIcon" style="background-image:url('+ROOT+'juice-spice-icons.webp);background-size:200% 100%!important;background-position:'+(i===58?'0':'100%')+' center"></b>';
- if([51,52,54,57,60].includes(i))return '<b aria-hidden="true" class="mjFruit mjExtraSymbol">'+({51:'🥄',52:'💧',54:'🧂',57:'💧',60:'🌾'}[i])+'</b>';
+ if(i===60)return '<b aria-hidden="true" class="mjFruit" style="background-image:url('+ROOT+'juice-lemongrass.webp);background-size:100% 100%!important;background-position:center"></b>';
+ if([51,52,54,57].includes(i))return '<b aria-hidden="true" class="mjFruit mjExtraSymbol">'+({51:'🥄',52:'💧',54:'🧂',57:'💧'}[i])+'</b>';
  const idx=catalog.findIndex(x=>x.name===n||x.en===n||(i>=0&&prepNames[i]?.includes(x.name)));
  if(idx<0)return '';
  const j=[0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,25,26,27,28,29,30,31,32,33,34,35,36,37,38,39,40,15,16,17,18,19,41,20,21,22,23,42,43,44,45,24,46,47,48,49][idx];
@@ -136,7 +137,7 @@ function prepShare(host,get){
  function link(){
  const x=get(),a=x.items.map(([name,v])=>[prepIndex(name),parseFloat(v)]);
  if(a.some(([i,q])=>i<0||!(q>0))){status.textContent=T('راجع المقادير قبل النشر. مكوّن غير مدعوم.','Check ingredients before sharing.');return}
- const url=new URL('prep.html?v=21542',location.href);
+ const url=new URL('prep.html?v=21543',location.href);
  url.hash=encodeURIComponent(JSON.stringify({l:sel.value,n:x.title,a,fluid:x.fluid,w:x.water,j:x.total-x.water}));
  return url.href
  }
