@@ -229,7 +229,6 @@ html body #app #main .categorySwitcher{display:none!important}
 .mjFacts li:first-child{padding-inline-start:0!important;border:0!important}
 .mjTry .mjFacts{margin:10px 0 14px!important}.mjTry .mjFacts li{font-size:20px;padding:0 16px!important}.mjTry .mjFacts li:first-child{padding-inline-start:0!important}
 .mjSoonPic{display:block;width:calc(100% - 32px);max-width:620px;margin:18px auto 0;border-radius:22px;border:1px solid #c9a86a40}
-.mjTry .mjTryPic.face{height:auto;aspect-ratio:16/9;background:#111}.mjTry .mjTryPic.face+.mjTryBody{margin-top:min(56.25vw,292px)}
 .mjTry .mjWho{margin:0 0 10px;padding:10px 14px;border-inline-start:3px solid #d9b26a;background:#17110a;border-radius:10px}.mjTry .mjWho b{display:block;font-size:18px;color:#fff1d3}.mjTry .mjWho span{color:#bba982;font-size:14px}
 /* Brewing methods: approved recipes live here */
 #app #main .mjPrep{width:calc(100% - 32px);max-width:1068px;margin:22px auto 6px;color:#f1e5d2}
@@ -253,3 +252,12 @@ html body #app #main .categorySwitcher{display:none!important}
 .mjTry .mjAskEnd textarea{width:100%;min-height:64px;padding:10px 12px;border:1px solid #c9a86a40;border-radius:14px;background:#0a0806;color:#fff1d3;font:500 15px/1.6 Cairo,sans-serif;resize:none}
 .mjTry .mjAskEnd button{min-height:44px;padding:0;border:0;background:none;color:#bba982;font:500 14px Cairo,sans-serif;text-decoration:underline;text-underline-offset:5px;cursor:pointer}
 .mjTry .mjToBloom{width:100%;min-height:52px;margin-top:16px;border:1px solid #f3dba6;border-radius:16px;background:none;color:#f3dba6;font:700 16px Cairo,sans-serif;cursor:pointer}
+/* Champions in black and gold */
+.mjFace{position:absolute;inset:0;display:block;overflow:hidden;background:radial-gradient(90% 80% at 60% 30%,#e9c27c,#9a6c30 60%,#2a1a0a)}
+#app #main .mjFace img,.mjTry .mjTryPic .mjFace img{position:absolute;inset:0;width:100%!important;height:100%!important;object-fit:cover!important;object-position:var(--x) var(--y)!important;transform:scale(var(--z))!important;transform-origin:var(--x) var(--y);filter:grayscale(1) contrast(1.18) brightness(.96);mix-blend-mode:multiply;-webkit-mask:none!important;mask:none!important;border:0!important;border-radius:0!important;animation:none!important}
+.mjFace:after{content:"";position:absolute;inset:0;background:linear-gradient(to top,#0a0806 2%,#0a080600 45%),radial-gradient(85% 85% at 50% 42%,#0a080600 55%,#0a0806cc)}
+#app .mjPrepRow .mjFace{position:relative;inset:auto;height:128px;border-radius:18px;border:1px solid #c9a86a59}
+/* Champion portrait stands centred in the recipe, melting into the page */
+.mjTry .mjTryPic .mjFace{inset:0 20%;-webkit-mask:linear-gradient(to right,#0000,#000 22%,#000 78%,#0000);mask:linear-gradient(to right,#0000,#000 22%,#000 78%,#0000)}
+.mjTry .mjTryPic{background:#0e0b08}
+@media(max-width:600px){#app .mjAdText{padding:12px 14px 24px 8px;gap:2px}#app .mjAdText strong{font-size:clamp(20px,5.9vw,27px)}#app .mjAdText .mjFacts li{padding:0 7px!important;font-size:13px}#app .mjAdText .mjFacts{flex-wrap:nowrap;white-space:nowrap}#app #main .mjAdText button{min-height:40px;margin-top:6px}}

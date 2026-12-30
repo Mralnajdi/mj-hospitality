@@ -184,8 +184,8 @@
     app.dir = ar() ? "rtl" : "ltr";
     langBtn.textContent = ar() ? "EN" : "عربي";
     document.querySelector(".brandCopy").innerHTML = ar()
-      ? 'مجموعة<br><b>الضيافة الخاصة</b><small class="mjRelease" dir="ltr" aria-label="Version 21.11.0">v21.11.0</small>'
-      : 'PRIVATE<br><b>HOSPITALITY COLLECTION</b><small class="mjRelease" dir="ltr" aria-label="Version 21.11.0">v21.11.0</small>';
+      ? 'مجموعة<br><b>الضيافة الخاصة</b><small class="mjRelease" dir="ltr" aria-label="Version 21.11.1">v21.11.1</small>'
+      : 'PRIVATE<br><b>HOSPITALITY COLLECTION</b><small class="mjRelease" dir="ltr" aria-label="Version 21.11.1">v21.11.1</small>';
     const homeLabel = t("Home", "الرئيسية"),
       brandBtn = document.getElementById("brandBtn");
     brandBtn.setAttribute("aria-label", homeLabel);
@@ -220,7 +220,7 @@
     const ices=(window.MJ_ICE_DATA?.recipes||[]).filter((r)=>r.image&&r.devices?.length),presses=window.MJ_JUICE_DATA?.recipes||[];
     const shelf=(name,tiles)=>`<section class="mjShelf"><h3>${esc(name)}</h3><div>${tiles.join("")}</div></section>`;
     const shelves=[
-      shelf(t("Coffee","القهوة"),[tile("/collection/arabic","version-21/assets/mj-zill-set.webp",t("Arabic","عربية"),"",true),tile("/collection/specialty","version-21/assets/mj-corner.webp",t("Specialty","مختصة"),"",true),...kinds("specialty")]),
+      shelf(t("Coffee","القهوة"),[tile("/collection/arabic","version-21/assets/mj-zill-set.webp",t("Arabic","عربية"),"",true),tile("/collection/specialty","version-21/assets/mj-corner-dark.webp",t("Specialty","مختصة"),"",true),...kinds("specialty")]),
       shelf(t("Tea","الشاي"),[tile("/collection/tea",homeCategoryImages.tea,t("Specialty","مختص"),"",true),tile("/collection/tea-daily","version-21/assets/mj-marahib-only.webp",t("Everyday","عادي"),"",true),...kinds("tea")]),
       shelf(t("Sparkling","الغازية"),[tile("/collection/sparkling",homeCategoryImages.sparkling,t("All sparkling","كل الغازية"),"",true),...kinds("sparkling")]),
       shelf(t("Ice Cream","الآيسكريم"),[tile("/icecream","assets/ice-category-approved.webp",t("All recipes","كل الوصفات"),"",true),...ices.slice(0,10).map((r)=>tile("/icecream/"+r.id,pic(r),t(r.title[1],r.title[0])))]),
